@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIAH · Protocolos em Hematologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico, sóbrio, ferramenta de trabalho do hematologista
+   IDEA: uma ficha de triagem de pesquisa clínica, preenchida campo a campo
+   PICTURE: o próprio questionário progressivo, no topo, com o perfil do paciente ao lado
+   COLOUR and TYPE: branco, vermelho-sangue dominante, rosa pálido de apoio, verde-petróleo para "elegível"; Instrument Sans
+   LAYOUT: barra com abas; questionário + perfil; resultados em cartões; cadastro em coluna única */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140b0e);--ink:light-dark(#1b1215,#f4ecee);--mut:light-dark(#6b5a5f,#b9a8ad);
+--red:light-dark(#a3122a,#ff6b81);--redInk:#fff;--rose:light-dark(#fbeaed,#2a151a);--line:light-dark(#ead7db,#3a2228);
+--card:light-dark(#ffffff,#1d1115);--ok:light-dark(#0b6e62,#4fd1bd);--okBg:light-dark(#e3f4f1,#0f2b27);
+--warn:light-dark(#8a5a00,#f3c260);--warnBg:light-dark(#fdf3dc,#2e2410);--no:light-dark(#7a6a6e,#9e8e93);--noBg:light-dark(#f3eeef,#221a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,3.4vw,40px);font-weight:700}h2{font-size:22px;font-weight:600}h3{font-size:18px;font-weight:600}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:var(--redInk)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px max(4vw,16px)}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:transparent;color:inherit;border:1px solid transparent;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+nav button[aria-current=true]{background:#fff;color:#a3122a;font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.intro{background:var(--rose)}.intro p{max-width:70ch;margin:10px 0 0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--mut);font-size:14px}
+.prog{height:6px;background:var(--rose);border-radius:9px;margin:10px 0 22px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qtext{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin:0 0 6px}
+.help{color:var(--mut);font-size:14px;margin:0 0 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer;background:var(--card);color:var(--ink);font:inherit;text-align:left}
+.opt:hover{border-color:var(--red)}.opt[aria-pressed=true]{border-color:var(--red);background:var(--rose);font-weight:600}
+.opt .box{width:18px;height:18px;border:2px solid var(--mut);border-radius:4px;flex:none}.opt[aria-pressed=true] .box{background:var(--red);border-color:var(--red)}
+.opt.radio .box{border-radius:50%}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.btn{border:0;border-radius:10px;padding:11px 18px;min-height:46px;font:inherit;font-weight:600;cursor:pointer;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.ok{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px}
+.prof h3{margin-bottom:12px}
+.prof dl{margin:0;display:grid;gap:2px}
+.prof .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.prof dt{color:var(--mut)}.prof dd{margin:0;font-weight:600}
+.prof .it button{grid-column:2;grid-row:1/3;align-self:center;background:none;border:0;color:var(--red);font:inherit;font-size:13px;cursor:pointer;min-height:36px;text-decoration:underline}
+.empty{color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.res{display:grid;gap:14px;margin-top:18px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);display:grid;gap:10px}
+.pc.v-ok{border-left:6px solid var(--ok)}.pc.v-maybe{border-left:6px solid var(--warn)}.pc.v-no{border-left:6px solid var(--no);opacity:.85}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--rose);white-space:nowrap}
+.tag.ok{background:var(--okBg);color:var(--ok);font-weight:600}.tag.maybe{background:var(--warnBg);color:var(--warn);font-weight:600}.tag.no{background:var(--noBg);color:var(--no);font-weight:600}
+.tag.ex{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:14px}
+.crit h4{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}
+.crit ul{margin:0;padding-left:18px}
+details.ref{background:var(--rose);border-radius:10px;padding:10px 14px}
+details.ref summary{cursor:pointer;font-weight:600;min-height:32px}
+.ref p{margin:6px 0}
+pre.sum{white-space:pre-wrap;background:var(--noBg);padding:12px;border-radius:8px;font-size:13px;max-height:220px;overflow:auto}
+.form{display:grid;gap:16px;max-width:860px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mut)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0}
+legend{font-weight:600;padding:0 6px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px}.checks label{display:flex;gap:8px;align-items:center;font-weight:400}
+.checks input{width:20px;min-height:20px}
+.status{padding:10px 14px;border-radius:10px;background:var(--warnBg);color:var(--warn);font-size:14px}
+.status.okk{background:var(--okBg);color:var(--ok)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.toolbar label{min-width:220px}
+[hidden]{display:none!important}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.prog i{transition:none}}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.count{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.count b{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:var(--red);color:#fff;font-size:15px}
+.count.zero b{background:var(--no)}
+.stop{border:2px solid var(--red);background:var(--rose)}
+.stop ul{margin:8px 0 0;padding-left:20px}
+.crow{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px;background:var(--card)}
+.crow .top{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.crow .top label{flex:1 1 260px}
+.acc{background:var(--rose);border-radius:10px;padding:12px 14px}.acc h4,.pc h4{margin:0 0 6px;font-size:14px}
+.cens{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cen{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.cn{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.cd{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px}.cd strong{white-space:nowrap}.near{color:var(--ok)}.obs{color:var(--warn);font-weight:600}
+.srcs b{font-weight:600;margin-right:10px;white-space:nowrap}.srcs .on{color:var(--ok)}.srcs .off{color:var(--mut);font-weight:400}
+.tag.gray{background:var(--noBg);color:var(--mut);font-weight:600}.dot.k-gray{background:var(--mut)}.why-gray{background:var(--noBg)}
+pre.elig{white-space:pre-wrap;font:13px/1.5 inherit;font-family:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:360px;overflow:auto;margin:0}
+.why{border-radius:10px;padding:10px 14px}.why h4{margin:0 0 4px}.why ul{margin:0;padding-left:20px;font-size:14px}.why-no{background:var(--noBg)}.why-maybe{background:var(--warnBg)}.why em{font-style:normal;color:var(--mut)}
+.pc.v-no{border-left-color:var(--red);opacity:1}.tag.no{background:var(--rose);color:var(--red)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}.dot.k-com{background:var(--ok)}.dot.k-inc{background:var(--warn)}.dot.k-sem{background:var(--red)}
+.cmp{border-radius:10px;padding:12px 14px;border:1.5px dashed var(--line)}.cmp-no{border-color:var(--red)}.cmp-ok{border-color:var(--ok)}.cmp em{font-style:normal;color:var(--mut)}
+.refp{border:2px solid var(--red);border-radius:12px;padding:14px 16px;display:grid;gap:12px}.refp h4{margin:0}.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}.chk input{width:20px;min-height:20px}.out{display:grid;gap:8px}a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:2px;border-top:6px solid var(--ink)}.kpi span{font-size:14px;color:var(--mut)}.kpi b{font-size:clamp(28px,4vw,40px);line-height:1.1}.kpi small{font-size:13px;color:var(--mut)}
+.kpi.k-inc{border-top-color:var(--warn)}.kpi.k-com{border-top-color:var(--ok)}.kpi.k-sem{border-top-color:var(--red)}
+i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:var(--warn)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:8px}.br{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px}.bt{display:flex;height:18px;border-radius:4px;overflow:hidden;gap:2px}.bt i{display:block;min-width:0}.bn{text-align:right;font-weight:600}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr) 36px}.br .bt{grid-column:1/3;grid-row:2}}
+.tb{border-collapse:collapse;width:100%;font-size:14px}.tb th,.tb td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}.tb .num{text-align:right;font-variant-numeric:tabular-nums}
+.levar{margin:0;padding-left:20px;font-size:14px}
+.opt small{font-weight:400;color:var(--mut);margin-left:auto;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C15 2 5 13 5 19a10 10 0 0 0 20 0C25 13 15 2 15 2z" fill="#fff"/><path d="M15 12.5C15.6 16.8 16.9 18.2 21.2 19C16.9 19.8 15.6 21.2 15 25.5C14.4 21.2 13.1 19.8 8.8 19C13.1 18.2 14.4 16.8 15 12.5Z" fill="#a3122a"/></svg>NIAH · Protocolos em Hematologia</div>
+  <nav aria-label="Seções">
+    <button data-v="buscar" aria-current="true">Buscar protocolo</button>
+    <button data-v="lista">Estudos em andamento</button>
+    <button data-v="encerrados">Estudos encerrados</button>
+    <button data-v="stats">Estatísticas</button>
+  </nav>
+</div></header>
+
+<main>
+<section id="v-buscar">
+  <div class="band intro"><div class="wrap">
+    <h1>Que estudo clínico serve para o seu paciente?</h1>
+    <p>Cada pergunta vem de um critério de inclusão ou exclusão de algum estudo recrutando no Brasil (Fonte: ClinicalTrials.gov e ABHH). Não informe nome, iniciais, prontuário nem data de nascimento.</p>
+  </div></div>
+  <div class="band"><div class="wrap grid">
+    <div class="card" id="qcard" aria-live="polite"></div>
+    <aside class="card prof" id="prof"></aside>
+  </div></div>
+  <div class="band" id="resBand" hidden><div class="wrap">
+    <div class="toolbar" style="justify-content:space-between">
+      <div><h2>Resultado por estudo</h2><p class="note" id="resNote" style="margin:6px 0 0"></p></div>
+      <button class="btn ok" id="aiBtn" hidden>Ler critérios em texto livre com IA</button>
+    </div>
+    <div class="toolbar">
+      <label style="min-width:120px;flex:0 1 140px">UF do paciente<select id="locUf"></select></label>
+      <label style="flex:1 1 200px">Cidade do paciente<input id="locCid" placeholder="Ex.: Campinas"></label>
+      <label style="flex:1 1 220px">Ordenar por<select id="sortSel"><option value="prazo">Fim da seleção mais próximo</option><option value="prox">Centro mais próximo</option></select></label>
+    </div>
+    <div id="aiStatus" class="status" hidden></div>
+    <div class="res" id="res"></div>
+  </div></div>
+</section>
+
+<section id="v-lista" hidden><div class="band"><div class="wrap">
+  <div class="toolbar">
+    <div style="flex:1 1 300px"><h2>Estudos em andamento</h2><p class="note" style="margin:6px 0 0" id="listNote">Estudos recrutando no Brasil segundo o ClinicalTrials.gov e a lista de pesquisa clínica da ABHH, atualizados toda semana. Estudos com seleção encerrada saem automaticamente. Abra “Ver critérios de inclusão e exclusão” em cada estudo; se houver um paciente em andamento na busca, o estudo mostra a comparação critério a critério.</p></div>
+    <label>Doença<select id="fDis"></select></label>
+    <label>Busca<input id="fTxt" type="search" placeholder="sigla, centro, droga…"></label>
+  </div>
+  <div class="res" id="list"></div>
+</div></div></section>
+
+<section id="v-encerrados" hidden><div class="band"><div class="wrap">
+  <div class="toolbar">
+    <div style="flex:1 1 320px"><h2>Estudos encerrados</h2><p class="note" style="margin:6px 0 0" id="encNote">Estudos da lista de pesquisa clínica da ABHH que já fecharam o recrutamento. Servem como referência e não entram na busca.</p></div>
+    <label>Patologia<select id="eDis"></select></label>
+    <label>Busca<input id="eTxt" type="search" placeholder="sigla, droga…"></label>
+  </div>
+  <div class="scroll"><table class="tb stack" id="encTb"><thead><tr><th>Estudo</th><th>Patologia</th><th>Fase</th><th>Situação</th><th>Fonte</th></tr></thead><tbody></tbody></table></div>
+  <p class="empty" id="encEmpty" hidden>Nenhum estudo com esses filtros.</p>
+</div></div></section>
+
+<section id="v-stats" hidden><div class="band"><div class="wrap">
+  <div class="toolbar">
+    <div style="flex:1 1 320px"><h2>Uso do buscador</h2><p class="note" style="margin:6px 0 0">Registro anônimo de cada busca: doença, desfecho e número de protocolos compatíveis. Nenhuma resposta clínica nem dado do paciente é guardado. Busca incompleta é aquela em que a doença foi escolhida, mas o questionário não chegou ao fim (inclui buscas em andamento agora).</p></div>
+    <label>Período<select id="stPer"><option value="0">Todo o período</option><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option></select></label>
+  </div>
+  <div id="stBody"><p class="empty">Carregando…</p></div>
+  <div class="row" id="stReset" hidden style="margin-top:28px"><button class="btn ghost sm" id="stResetBtn" type="button">Zerar estatísticas</button><span class="note" id="stResetMsg"></span></div>
+</div></div></section>
+
+<section id="v-cadastrar" hidden><div class="band"><div class="wrap">
+  <h2 id="formTitle">Cadastrar protocolo</h2>
+  <p class="note" style="max-width:70ch">Os critérios estruturados geram as perguntas que os médicos respondem na busca: só é perguntado o que algum protocolo exige. Se um critério não estiver no banco de perguntas, crie uma pergunta personalizada. Critérios deixados apenas no texto livre não geram perguntas; serão lidos pela IA e confirmados pelo centro.</p>
+  <form class="form" id="pform" novalidate>
+    <div class="f2">
+      <label>Título do estudo<input name="titulo" required></label>
+      <label>Sigla<input name="sigla"></label>
+    </div>
+    <div class="f2">
+      <label>Doença<select name="doenca" id="pDis" required></select></label>
+      <label>Fase / tipo<select name="fase"><option>Fase 1</option><option>Fase 1/2</option><option>Fase 2</option><option>Fase 3</option><option>Fase 4</option><option>Registro / coorte</option><option>Acesso expandido</option></select></label>
+      <label>Patrocínio<select name="tipo"><option>Indústria</option><option>Iniciado pelo investigador</option><option>Cooperativo / acadêmico</option></select></label>
+      <label>Fim da seleção de pacientes<input name="fimSelecao" type="date"></label>
+      <label>Status<select name="status"><option>Recrutando</option><option>Ainda não recrutando</option><option>Suspenso</option><option>Encerrado</option></select></label>
+    </div>
+    <fieldset><legend>Critérios estruturados (geram as perguntas)</legend>
+      <div id="critRows" style="display:grid;gap:10px"></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost sm" type="button" id="addCrit">Adicionar critério</button></div>
+    </fieldset>
+    <label>Critérios de inclusão (texto completo) <small>um por linha</small><textarea name="incl" required></textarea></label>
+    <label>Critérios de exclusão (texto completo) <small>um por linha</small><textarea name="excl"></textarea></label>
+    <fieldset><legend>Centro e encaminhamento</legend>
+      <div class="f2">
+        <label>Centro<input name="centro" required></label>
+        <label>Cidade<input name="cidade"></label>
+        <label>UF<input name="uf" maxlength="2"></label>
+        <label>Investigador principal<input name="pi"></label>
+        <label>E-mail de contato<input name="email" type="email"></label>
+        <label>Telefone<input name="tel"></label>
+        <label>Registro (NCT / ReBEC)<input name="registro" placeholder="NCT0… ou RBR-…"></label>
+        <label>Link (https)<input name="link" type="url"></label>
+      </div>
+      <label style="margin-top:14px">O que o paciente deve levar <small>um item por linha</small><textarea name="levar"></textarea></label>
+      <label style="margin-top:14px">Como encaminhar <small>quem contatar, documentos e exames necessários, custeio de deslocamento</small><textarea name="encaminhar"></textarea></label>
+    </fieldset>
+    <div id="formMsg" class="status" hidden></div>
+    <div class="row"><button class="btn" type="submit" id="saveBtn">Salvar protocolo</button><button class="btn ghost" type="button" id="cancelEdit" hidden>Cancelar edição</button></div>
+  </form>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">Protótipo NIAH. A triagem é auxiliar e não substitui a avaliação de elegibilidade pela equipe do estudo. Não registre dados identificáveis de pacientes (LGPD).</div></footer>
+
+<script src="config.js"></script>
+<script src="niah-backend.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Banco de perguntas (cada critério estruturado aponta para uma delas) ---------- */
+const YN=['Sim','Não','Desconhecido'];
+const MMD=['Lenalidomida','Pomalidomida','Talidomida','Bortezomibe','Carfilzomibe','Daratumumabe','Isatuximabe','Elotuzumabe','Selinexor','Belantamabe','Biespecífico anti-BCMA','CAR-T anti-BCMA','Anti-GPRC5D (talquetamabe)','TCTH autólogo','TCTH alogênico'];
+const DIS=[
+{id:'mm',n:'Mieloma múltiplo',sit:['Mieloma latente (smoldering)','Recém-diagnosticado','Recidivado/refratário'],q:[
+ {k:'tmo',t:'single',q:'Elegível a TCTH autólogo?',o:['Sim','Não','Indefinido']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias de tratamento',help:'Indução + TCTH + consolidação/manutenção planejada contam como uma linha.'},
+ {k:'expo',t:'multi',q:'Já exposto a',o:MMD},
+ {k:'refr',t:'multi',q:'Refratário a',help:'Progressão em uso ou até 60 dias após a última dose.',o:MMD},
+ {k:'mens',t:'single',q:'Doença mensurável (IMWG)?',o:['Sim — proteína M sérica ≥0,5 g/dL ou urinária ≥200 mg/24h','Sim — apenas cadeia leve livre ≥10 mg/dL','Não']},
+ {k:'drm',t:'single',q:'DRM (citometria/NGS) na última avaliação',o:['Positiva','Negativa','Não avaliada']},
+ {k:'cito',t:'multi',q:'Citogenética de alto risco',o:['del(17p)/TP53','t(4;14)','t(14;16)','Ganho/amplificação 1q','Nenhuma','Desconhecida']},
+ {k:'emd',t:'single',q:'Plasmocitoma extramedular?',o:YN},
+ {k:'amil',t:'single',q:'Amiloidose AL associada?',o:YN},
+ {k:'snc',t:'single',q:'Envolvimento de SNC?',o:YN}]},
+{id:'lma',n:'Leucemia mieloide aguda',sit:['Recém-diagnosticada','Recidivada/refratária','Em remissão com DRM positiva','Em remissão com DRM negativa'],q:[
+ {k:'apto',t:'single',q:'Apto a quimioterapia intensiva?',o:['Sim','Não','Indefinido']},
+ {k:'mut',t:'multi',q:'Alterações moleculares',o:['FLT3-ITD','FLT3-TKD','NPM1','IDH1','IDH2','TP53','KMT2A rearranjado','CBF (RUNX1::RUNX1T1 / CBFB::MYH11)','Nenhuma','Pendente']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['7+3 / intensiva','Venetoclax + HMA','Midostaurina','Gilteritinibe','Quizartinibe','Ivosidenibe/olutasidenibe','Enasidenibe','Inibidor de menina','TCTH alogênico']},
+ {k:'tmo_rec',t:'single',q:'TCTH alogênico há menos de 3 meses ou DECH ativa?',o:YN}]},
+{id:'lla',n:'Leucemia linfoblástica aguda',sit:['Recém-diagnosticada','Recidivada/refratária','Em remissão com DRM positiva','Em remissão com DRM negativa'],q:[
+ {k:'lin',t:'single',q:'Linhagem',o:['B','T']},
+ {k:'ph',t:'single',q:'Status Philadelphia',o:['Ph+','Ph-like','Ph-negativa','Desconhecido']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['Blinatumomabe','Inotuzumabe','CAR-T anti-CD19','Imatinibe/dasatinibe','Ponatinibe','Nelarabina','TCTH alogênico']},
+ {k:'cd19',t:'single',q:'CD19 expresso na recaída?',o:YN}]},
+{id:'linf',n:'Linfomas',sit:['Recém-diagnosticado','Recidivado/refratário'],q:[
+ {k:'sub',t:'single',q:'Subtipo',o:['Difuso de grandes células B','Folicular','Células do manto','Zona marginal','Hodgkin clássico','T periférico','SNC primário','Burkitt','Outro']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'prim',t:'single',q:'Refratário primário ou recaída < 12 meses da 1ª linha?',o:YN},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['Anti-CD20','Antraciclina','Polatuzumabe','Brentuximabe','Anti-PD-1','Inibidor de BTK','Biespecífico CD20×CD3','CAR-T','TCTH autólogo','TCTH alogênico']},
+ {k:'mens',t:'single',q:'Doença mensurável em PET/TC?',o:['Sim','Não']}]},
+{id:'llc',n:'Leucemia linfocítica crônica',sit:['Sem indicação de tratamento','Indicação de 1ª linha','Recidivada/refratária'],q:[
+ {k:'tp53',t:'single',q:'del(17p) ou mutação de TP53?',o:YN},
+ {k:'ighv',t:'single',q:'IGHV',o:['Mutado','Não mutado','Desconhecido']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['iBTK covalente','Pirtobrutinibe','Venetoclax','Quimioimunoterapia','Anti-CD20']},
+ {k:'refr',t:'multi',q:'Progressão em uso de',o:['iBTK covalente','Pirtobrutinibe','Venetoclax','Quimioimunoterapia','Anti-CD20']},
+ {k:'richter',t:'single',q:'Transformação de Richter?',o:YN}]},
+{id:'smd',n:'Síndrome mielodisplásica',sit:['Risco mais baixo','Risco mais alto','Falha a hipometilante'],q:[
+ {k:'ipssm',t:'single',q:'IPSS-M',o:['Muito baixo','Baixo','Moderado-baixo','Moderado-alto','Alto','Muito alto','Não calculado']},
+ {k:'transf',t:'single',q:'Dependente de transfusão de hemácias?',o:['Sim','Não']},
+ {k:'mut',t:'multi',q:'Alterações relevantes',o:['SF3B1','del(5q)','TP53','IDH1','IDH2','Nenhuma','Desconhecida']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['AEE (agente estimulador da eritropoese: eritropoetina ou darbepoetina)','Luspatercepte','Lenalidomida','Imetelstat','Azacitidina/decitabina','Venetoclax','TCTH alogênico']}]},
+{id:'nmp',n:'Neoplasias mieloproliferativas / LMC',sit:['Policitemia vera','Trombocitemia essencial','Mielofibrose','Leucemia mieloide crônica','Mastocitose sistêmica'],q:[
+ {k:'risco',t:'single',q:'DIPSS-plus',o:['Baixo','Intermediário-1','Intermediário-2','Alto','Não se aplica']},
+ {k:'anemia',t:'single',q:'Hb < 10 g/dL ou dependência transfusional?',o:['Sim','Não']},
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['Hidroxiureia','Interferon / ropeginterferon','Ruxolitinibe','Fedratinibe','Pacritinibe','Momelotinibe','Anagrelida','Imatinibe','Dasatinibe','Nilotinibe','Bosutinibe','Ponatinibe','Asciminibe']}]},
+{id:'aag',n:'Anemia aplástica',sit:['Recém-diagnosticada, sem tratamento','Refratária à imunossupressão','Recaída após imunossupressão','Falha de enxerto pós-TCTH'],q:[
+ {k:'grav',t:'single',q:'Gravidade (Camitta)',o:['Moderada','Grave','Muito grave']},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['ATG equina','ATG de coelho','Ciclosporina','Eltrombopague','Romiplostim','Alentuzumabe','TCTH']},
+ {k:'eltro3m',t:'single',q:'Uso de eltrombopague nos últimos 3 meses?',o:['Sim','Não']},
+ {k:'hpn',t:'single',q:'Clone HPN',o:['Presente','Ausente','Não avaliado']},
+ {k:'doador',t:'single',q:'Doador aparentado HLA-idêntico',o:['Disponível','Não disponível','Em busca']},
+ {k:'here',t:'single',q:'Falência medular hereditária',o:['Excluída','Suspeita','Confirmada','Não avaliada']},
+ {k:'clone',t:'single',q:'Clone citogenético anormal?',o:YN}]},
+{id:'hpn',n:'Hemoglobinúria paroxística noturna',sit:['Sem inibidor de complemento','Em anti-C5 com anemia persistente','Em anti-C5 controlada','Em inibidor proximal'],q:[
+ {k:'hev',t:'single',q:'Hemólise extravascular clinicamente relevante?',o:YN},
+ {k:'transf',t:'single',q:'Dependente de transfusão?',o:['Sim','Não']},
+ {k:'trombo',t:'single',q:'Trombose prévia?',o:['Sim','Não']},
+ {k:'aag',t:'single',q:'Falência medular associada?',o:YN}]},
+{id:'falc',n:'Doença falciforme',sit:['Em tratamento clínico','Candidato a TCTH / terapia gênica'],q:[
+ {k:'gen',t:'single',q:'Genótipo',o:['HbSS','HbSβ0','HbSC','HbSβ+']},
+ {k:'cvo',t:'single',q:'Crises vaso-oclusivas no último ano',o:['0–1','2–3','4 ou mais']},
+ {k:'hu',t:'single',q:'Hidroxiureia',o:['Em uso','Uso prévio','Nunca usou']},
+ {k:'avc',t:'single',q:'AVC prévio ou Doppler transcraniano alterado?',o:YN}]},
+{id:'pti',n:'Trombocitopenia imune',sit:['Recém-diagnosticada (< 3 meses)','Persistente (3–12 meses)','Crônica (> 12 meses)'],q:[
+ {k:'linhas',t:'num',q:'Número de linhas prévias'},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['Corticoide','IVIG','Eltrombopague','Romiplostim','Avatrombopague','Rituximabe','Fostamatinibe','Esplenectomia']},
+ {k:'plq',t:'single',q:'Plaquetas atuais',o:['< 20 mil','20–30 mil','30–50 mil','> 50 mil']}]},
+{id:'hemo',n:'Hemofilia e outras coagulopatias',sit:['Hemofilia A','Hemofilia B','Doença de von Willebrand','Outra'],q:[
+ {k:'grav',t:'single',q:'Gravidade',o:['Grave','Moderada','Leve']},
+ {k:'inib',t:'single',q:'Inibidor',o:['Presente','Ausente','Histórico']},
+ {k:'prof',t:'single',q:'Tratamento atual',o:['Profilaxia com fator','Emicizumabe','Fitusiran / concizumabe','Sob demanda']}]},
+{id:'aiha',n:'Anemia hemolítica autoimune',sit:[],q:[]},
+{id:'tma',n:'Microangiopatias trombóticas (SHUa, PTT)',sit:[],q:[]},
+{id:'hdfn',n:'Doença hemolítica do feto e do recém-nascido',sit:[],q:[]},
+{id:'tcth',n:'TCTH e suporte ao paciente onco-hematológico',sit:[],q:[]},
+{id:'outra',n:'Outra doença hematológica',sit:[],q:[]}
+];
+const COMMON=[
+ {k:'idade',t:'num',q:'Idade (anos)'},
+ {k:'ecog',t:'single',q:'ECOG',o:['0','1','2','3','4']},
+ {k:'renal',t:'single',q:'Clearance de creatinina',o:['≥ 60 mL/min','30–59 mL/min','< 30 mL/min ou diálise']},
+ {k:'infec',t:'multi',q:'Infecções crônicas',o:['HIV','Hepatite B ativa','Hepatite C','Nenhuma']}];
+const disById=id=>DIS.find(d=>d.id===id);
+const UNK=/^(Desconhecid[oa]|Não avaliad[oa]|Indefinido|Pendente|Não calculado)$/;
+/* perguntas disponíveis para uma doença (situação primeiro) + personalizadas vindas dos protocolos */
+function bank(dis,prots){
+  const d=disById(dis);if(!d)return[];
+  const b=[];if(d.sit.length)b.push({k:'sit',t:'single',q:'Situação atual da doença',o:d.sit});
+  b.push(...d.q,...COMMON);
+  for(const p of prots||[])for(const c of p.crit||[])if(c.custom&&!b.some(x=>x.k===c.k))b.push({k:c.k,t:c.custom.t||'single',q:c.custom.q,o:c.custom.o,help:c.custom.help,u:c.custom.u,sim:c.custom.sim,qt:c.custom.qt,custom:true});
+  return b;
+}
+
+/* ---------- Avaliação de critérios ---------- */
+const SKIP='__skip__';
+// perguntas aninhadas: só valem quando a resposta da pergunta-mãe torna o critério aplicável
+const DEP={fl3b:{p:'sub',vals:['Folicular']},flipi:{p:'sub',vals:['Folicular']},linf_gelf:{p:'sub',vals:['Folicular']},linf_circ:{p:'sub',vals:['Folicular']},lf_duod:{p:'sub',vals:['Folicular']},
+ mcl_leuc:{p:'sub',vals:['Células do manto']},btk_prog:{p:'btk_prev',vals:['Sim, suspenso por intolerância (não zanubrutinibe)','Sim, outra situação (progressão, recaída ou zanubrutinibe)']},btk_prev:{p:'sub',vals:['Células do manto']},c_manto2019:{p:'sub',vals:['Células do manto']},
+ pmbcl:{p:'sub',vals:['Difuso de grandes células B']},ipi:{p:'sub',vals:['Difuso de grandes células B']},oly_sit:{p:'sub',vals:['Difuso de grandes células B']},
+ ecog3lf:{p:'ecog',vals:['3']},dech:{p:'tmoalo_t',num:true},dli1m:{p:'tmoalo_t',num:true},dech2:{p:'dech',vals:['Sim']},
+ snc_isol:{p:'snc2',vals:['Prévio, tratado (sem doença ativa)','Ativo']}};
+const DEPC={};function depOf(k){if(DEP[k])return DEP[k];if(k in DEPC)return DEPC[k];let d=null;for(const p of PROT)for(const c of (p.crit||[]))if(c.k===k&&c.custom&&c.custom.dep){d=c.custom.dep;break}DEPC[k]=d;return d}
+function applies(k,ans){const d=depOf(k);if(!d)return true;const pa=applies(d.p,ans);if(pa===false)return false;if(!(d.p in ans))return null;const v=ans[d.p];if(v===SKIP||(typeof v==='string'&&UNK.test(v)))return true;
+  if(d.num)return typeof v==='number';if(d.min!=null||d.max!=null){const x=Number(v);return !isNaN(x)&&(d.min==null||x>=d.min)&&(d.max==null||x<=d.max)}return Array.isArray(v)?v.some(x=>d.vals.includes(x)):d.vals.includes(v)}
+function evalC(c,ans){
+  if(applies(c.k,ans)===false)return 'ok';
+  if(!(c.k in ans))return 'pending';
+  if(ans[c.k]===SKIP)return 'unk';
+  const v=ans[c.k];
+  if(c.t==='tempo'){if(typeof v==='number'){if(c.min!=null&&v<c.min)return 'fail';if(c.max!=null&&v>c.max)return 'fail';return 'ok'}return (c.vals||[]).includes(v)?'ok':'fail'}
+  if(c.t==='num'){const x=Number(v);if(c.min!=null&&x<c.min)return 'fail';if(c.max!=null&&x>c.max)return 'fail';return 'ok'}
+  if(c.t==='multi'){const a=v||[];if(a.some(x=>UNK.test(x)))return 'unk';const vals=c.vals||[];
+    if(c.modo==='algum')return a.some(x=>vals.includes(x))?'ok':'fail';
+    if(c.modo==='todos')return vals.every(x=>a.includes(x))?'ok':'fail';
+    return a.some(x=>vals.includes(x))?'fail':'ok'}
+  if(UNK.test(v))return (c.vals||[]).includes(v)?'ok':'unk';
+  return (c.vals||[]).includes(v)?'ok':'fail';
+}
+function cText(c,b){
+  const q=b.find(x=>x.k===c.k)||{q:c.custom?.q||c.k};
+  if(c.t==='tempo'){const u=q.u||c.custom?.u||'';const p=[];if((c.vals||[]).length)p.push((c.vals||[]).join(' ou ').toLowerCase());if(c.min!=null&&c.min>=9999){}else if(c.min!=null&&c.max!=null)p.push(`entre ${c.min} e ${c.max} ${u}`);else if(c.min!=null)p.push(`há ${String(c.min).replace('.',',')} ${u} ou mais`);else if(c.max!=null)p.push(`há no máximo ${c.max} ${u}`);return `${q.q}: ${p.join(', ou ')}`}
+  if(c.t==='num')return `${q.q}: ${c.min!=null&&c.max!=null?`entre ${c.min} e ${c.max}`:c.min!=null?`≥ ${c.min}`:`≤ ${c.max}`}`;
+  if(c.t==='multi')return `${q.q}: ${{algum:'ao menos um de',todos:'todos de',nenhum:'nenhum de'}[c.modo]} ${(c.vals||[]).join(', ')}`;
+  return `${q.q}: ${(c.vals||[]).join(' ou ')}`;
+}
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const recruiting=p=>(!p.status||p.status==='Recrutando')&&(!p.fimSelecao||p.fimSelecao>=hoje());
+const REG={N:'AC AM AP PA RO RR TO',NE:'AL BA CE MA PB PE PI RN SE',CO:'DF GO MS MT',SE:'ES MG RJ SP',S:'PR RS SC'};
+const UFS=Object.values(REG).join(' ').split(' ').sort();
+const regOf=uf=>Object.keys(REG).find(r=>REG[r].split(' ').includes(uf));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+let LOC={uf:'',cidade:''},SORT='prazo';
+try{const l=JSON.parse(localStorage.getItem('niah-loc')||'null');if(l)LOC=l}catch(e){}
+function centersOf(p){return Array.isArray(p.centros)&&p.centros.length?p.centros:[{nome:p.centro,cidade:p.cidade,uf:p.uf,pi:p.pi,contato:'',email:p.email,tel:p.tel,whats:''}]}
+function prox(c){if(!LOC.uf)return 4;if(LOC.cidade&&norm(c.cidade)===norm(LOC.cidade)&&c.uf===LOC.uf)return 0;if(c.uf===LOC.uf)return 1;if(c.uf&&regOf(c.uf)===regOf(LOC.uf))return 2;return 3}
+const PROXL=['Mesma cidade','Mesmo estado','Mesma região','Outra região',''];
+const sortedCenters=p=>centersOf(p).map(c=>({...c,_d:prox(c)})).sort((a,b)=>a._d-b._d);
+const pProx=p=>Math.min(...centersOf(p).map(prox));
+const fmtD=d=>d?d.split('-').reverse().join('/'):'';
+const daysTo=d=>d?Math.round((new Date(d+'T12:00:00')-new Date(hoje()+'T12:00:00'))/864e5):null;
+function bySort(a,b){const fa=a.fimSelecao||'9999',fb=b.fimSelecao||'9999';return SORT==='prazo'?(fa<fb?-1:fa>fb?1:pProx(a)-pProx(b)):(pProx(a)-pProx(b)||(fa<fb?-1:fa>fb?1:0))}
+
+/* ---------- Estado ---------- */
+let ENC=[],STATIC=[],DBP=[],TMP=[],TMPK=null,A={},ORD=[],cur=null,PROT=[],UID=null,DB=null,AI=null,lastAI={},loaded=false;
+const forDis=()=>PROT.filter(p=>p.doenca===A.dis&&recruiting(p));
+const isStr=p=>p.estruturado!==false;
+const grayDis=()=>forDis().filter(p=>!isStr(p));
+function alive(ans){return forDis().filter(p=>isStr(p)&&!(p.crit||[]).some(c=>evalC(c,ans)==='fail'))}
+/* próxima pergunta: a usada pelo maior número de estudos ainda compatíveis (critérios comuns primeiro) */
+function nextQ(){
+  const al=alive(A),b=bank(A.dis,forDis());let best=null,bn=0;
+  const need=k=>{const ap=applies(k,A);return ap===true?k:ap===null?need(depOf(k).p):null};
+  const cnt={};al.forEach(p=>{const ks=new Set();(p.crit||[]).forEach(c=>{if(c.k in A&&applies(c.k,A)!==null)return;const k=need(c.k);if(k&&!(k in A))ks.add(k)});ks.forEach(k=>cnt[k]=(cnt[k]||0)+1)});
+  b.forEach(q=>{const n=cnt[q.k]||0;if(n>bn){bn=n;best=q}});
+  return best;
+}
+function remainingQs(){const al=alive(A),b=bank(A.dis,forDis());return b.filter(q=>!(q.k in A)&&applies(q.k,A)!==false&&al.some(p=>(p.crit||[]).some(c=>c.k===q.k))).length}
+function shown(k,v){if(v===SKIP)return 'Não informado';if(k==='dis')return disById(v)?.n;if(typeof v==='number'){const q=A.dis&&bank(A.dis,forDis()).find(x=>x.k===k);if(q&&q.t==='tempo')return `há ${String(v).replace('.',',')} ${q.u||'meses'}`}return Array.isArray(v)?(v.length?v.join(', '):'Nenhum'):v}
+function qByK(k){return k==='dis'?{k:'dis',q:'Doença'}:bank(A.dis,forDis()).find(x=>x.k===k)}
+
+function recruitLine(){
+  const rec=PROT.filter(recruiting),n=new Set(rec.map(p=>p.link||p.id)).size;
+  const ts=STATIC.map(p=>p.atualizado).filter(Boolean).sort().pop();
+  const f=d=>d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
+  if(!ts)return `<b>${n}</b> estudos recrutando no Brasil (ClinicalTrials.gov e ABHH)`;
+  const d0=new Date(ts),d1=new Date(d0.getTime()+7*864e5);
+  return `Entre ${f(d0)} e ${f(d1)}, há <b>${n}</b> estudos recrutando pacientes no Brasil (ClinicalTrials.gov e ABHH)`+updLine();
+}
+let META={};
+const UPD_PROMPT='Rode agora a atualização dos estudos do site NIAH · Protocolos em Hematologia (artifact 4b771a42-c2e5-44ac-89df-b53a71ce6da2), seguindo o arquivo pipeline/LEIAME.md do próprio artifact.';
+function updLine(){
+  const t=META.ctConsultaEm;if(!t)return '';
+  const d=new Date(t),f=d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}),h=d.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).replace(':','h');
+  return `<br><small class="upd">Última consulta ao ClinicalTrials.gov: ${h} de ${f}.`+(OWNER?` Só é preciso atualizar se a última consulta tiver mais de uma semana. <button class="btn ghost" id="updBtn" type="button">Atualizar estudos</button><span id="updMsg"></span>`:'')+`</small>`;
+}
+document.addEventListener('click',async ev=>{
+  if(!ev.target.closest||!ev.target.closest('#updBtn'))return;
+  const m=$('#updMsg');if(!m)return;
+  const dias=Math.floor((Date.now()-new Date(META.ctConsultaEm).getTime())/864e5);
+  if(dias<7){m.innerHTML=` — atualizado há ${dias===0?'menos de 1 dia':dias+(dias===1?' dia':' dias')}; não é preciso atualizar agora.`;return}
+  let ok=false;try{await navigator.clipboard.writeText(UPD_PROMPT);ok=true}catch(e){}
+  m.innerHTML=` — a atualização é feita pelo Claude com o seu computador ligado (o ClinicalTrials.gov só responde pelo navegador do app). ${ok?'O pedido foi copiado: cole':'Copie o pedido abaixo e cole'} numa conversa com o Claude:<br><textarea readonly rows="2" style="width:100%">${esc(UPD_PROMPT)}</textarea>`;
+});
+function renderQ(){
+  const c=$('#qcard');
+  if(!A.dis||cur?.k==='dis'){
+    const cnt=id=>PROT.filter(p=>p.doenca===id&&recruiting(p)).length;
+    c.innerHTML=`<div class="qhead"><span class="count">${recruitLine()}</span></div><div class="prog"><i style="width:0"></i></div>
+    <p class="qtext">Qual é a doença do paciente?</p><p class="help">${loaded?'O número ao lado de cada doença é o de protocolos recrutando.':'Carregando protocolos…'}</p>
+    <div class="opts">${DIS.map(d=>`<button class="opt radio" data-o="${d.id}" aria-pressed="${A.dis===d.id}"><span class="box"></span>${esc(d.n)}<small>${cnt(d.id)}</small></button>`).join('')}</div>`;
+    c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(A.dis!==b.dataset.o){A={dis:b.dataset.o};ORD=['dis'];lastAI={};logStart()}cur=null;renderAll()});
+    return;
+  }
+  const al=alive(A),tot=forDis().length;
+  if(!al.length)return renderStop();
+  const q=cur||nextQ();
+  if(!q)return renderDone();
+  $('#resBand').hidden=true;
+  const val=A[q.k],rem=remainingQs()+(cur&&!(cur.k in A)?0:0);
+  const done=ORD.length-1,pct=Math.round(100*done/(done+Math.max(rem,1)));
+  let body='';
+  if(q.t==='single')body=`<div class="opts">${q.o.map(o=>`<button class="opt radio" data-o="${esc(o)}" aria-pressed="${val===o}"><span class="box"></span>${esc(o)}</button>`).join('')}</div>`;
+  if(q.t==='multi'){if(TMPK!==q.k){TMPK=q.k;TMP=Array.isArray(val)?[...val]:[]}const sel=TMP;body=`<div class="opts">${q.o.map(o=>`<button class="opt" data-o="${esc(o)}" aria-pressed="${sel.includes(o)}"><span class="box"></span>${esc(o)}</button>`).join('')}</div>`}
+  if(q.t==='tempo'){const num=typeof val==='number';body=`<div class="opts">${(q.o||[]).map(o=>`<button class="opt radio" data-o="${esc(o)}" aria-pressed="${val===o}"><span class="box"></span>${esc(o)}</button>`).join('')}<button class="opt radio" id="tsim" aria-pressed="${num}"><span class="box"></span>${esc(q.sim||'Sim')}</button></div><div id="tbox" ${num?'':'hidden'} style="margin-top:10px"><label class="help" for="qin">${esc(q.qt||('Há '+(/^semanas$/.test(q.u)?'quantas ':'quantos ')+(q.u||'meses')+'?'))}</label><br><input id="qin" type="text" inputmode="decimal" placeholder="${esc(q.u||'meses')}" value="${num?val:''}" style="max-width:200px"> <button class="btn" id="next">Continuar</button></div>`}
+  if(q.t==='num')body=`<input id="qin" type="text" inputmode="decimal" placeholder="Número" value="${val===SKIP?'':esc(val??'')}" style="max-width:200px">`;
+  const users=al.filter(p=>(p.crit||[]).some(x=>x.k===q.k)).length;
+  c.innerHTML=`<div class="qhead"><span class="count"><b>${al.length}</b> de ${tot} protocolos ainda compatíveis</span>${done>0?'<button class="btn ghost sm" id="back">Voltar</button>':''}</div>
+  <div class="prog"><i style="width:${pct}%"></i></div>
+  <p class="qtext">${esc(q.q)}</p><p class="help">${q.help?esc(q.help)+' ':''}Critério de ${users} protocolo(s) ainda compatível(is). Até ${rem} pergunta(s) restante(s).</p>${body}
+  <div class="row">${q.t!=='single'&&q.t!=='tempo'?'<button class="btn" id="next">Continuar</button>':''}${q.t==='multi'?'<button class="btn ghost" id="none">Nenhum destes</button>':''}<button class="btn ghost" id="skipq">Não sei / pular</button></div>`;
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=b.dataset.o;
+    if(q.t==='tempo'){if(b.id==='tsim'){$('#tbox').hidden=false;b.closest('.opts').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#qin').focus();return}answer(q.k,o);return}
+    if(q.t==='single'){answer(q.k,o);return}
+    let s=[...TMP];const none=/^(Nenhum|Nenhuma|Desconhecida|Pendente)$/;
+    if(s.includes(o))s=s.filter(x=>x!==o);else s=none.test(o)?[o]:[...s.filter(x=>!none.test(x)),o];
+    TMP=s;
+    b.closest('.opts').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',s.includes(x.dataset.o)))});
+  const inp=$('#qin');if(inp){if(q.t!=='tempo'||typeof val==='number')inp.focus();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#next').click()}}}
+  if($('#next'))$('#next').onclick=()=>{
+    if(q.t==='multi'){answer(q.k,TMP);return}
+    const r=inp.value.trim().replace(/\s/g,'');const v=r.includes(',')?r.replace(/\./g,'').replace(',','.'):(/^\d{1,3}(\.\d{3})+$/.test(r)?r.replace(/\./g,''):r);const x=Number(v);if(v===''||!isFinite(x)){inp.focus();inp.select();return}answer(q.k,x)};
+  if($('#none'))$('#none').onclick=()=>answer(q.k,[]);
+  $('#skipq').onclick=()=>answer(q.k,SKIP);
+  if($('#back'))$('#back').onclick=()=>{const k=ORD.pop();delete A[k];cur=null;TMPK=null;renderAll()};
+}
+function answer(k,v){TMPK=null;A[k]=v;if(!ORD.includes(k))ORD.push(k);cur=null;lastAI={};renderAll()}
+function renderStop(){
+  const b=bank(A.dis,forDis()),tot=forDis().filter(isStr),gr=grayDis();
+  if(loaded)logEnd('sem_protocolo',tot.length?'criterios':gr.length?'sem_perguntas':'sem_estudo',[]);
+  const c=$('#qcard');
+  const reasons=tot.map(p=>{const f=(p.crit||[]).filter(x=>evalC(x,A)==='fail');return `<li><strong>${esc(p.sigla||p.titulo)}</strong> (${esc(centersOf(p)[0].nome)}):${f.map(x=>esc(cText(x,b))+' — paciente: '+esc(shown(x.k,A[x.k]))).join('; ')}</li>`}).join('');
+  c.innerHTML=`<div class="stop card" style="border-radius:12px"><div class="qhead"><span class="count zero"><b>0</b> protocolos compatíveis</span></div>
+  ${tot.length?`<h3 style="margin-top:12px">Nenhum estudo em andamento aceita este paciente pelos critérios estruturados.</h3><p class="help" style="margin-top:6px">O questionário foi interrompido porque as respostas já excluem todos os ${tot.length} protocolo(s) de ${esc(disById(A.dis).n)}:</p><ul>${reasons}</ul>`
+   :gr.length?`<h3 style="margin-top:12px">Ainda não há perguntas para os estudos de ${esc(disById(A.dis).n)}.</h3>`:`<h3 style="margin-top:12px">Não há protocolos recrutando para ${esc(disById(A.dis).n)}.</h3><p class="help" style="margin-top:6px">Nem o ClinicalTrials.gov nem a ABHH têm estudo recrutando no Brasil para esta doença hoje.</p>`}
+  ${gr.length?`<p class="help" style="margin-top:10px"><strong>${gr.length} estudo(s) recrutando para esta doença ainda não tiveram os critérios convertidos em perguntas</strong> e por isso não foram avaliados automaticamente. Confira os critérios deles manualmente.</p>`:''}
+  <div class="row">${ORD.length>1?'<button class="btn ghost" id="back">Corrigir a última resposta</button>':''}${tot.length||gr.length?'<button class="btn ghost" id="seeAll">Conferir os critérios desses estudos</button>':''}<button class="btn ghost" id="chg">Trocar doença</button><button class="btn" id="reset">Novo paciente</button></div></div>`;
+  if($('#seeAll'))$('#seeAll').onclick=seeAll;
+  $('#resBand').hidden=true;
+  if($('#back'))$('#back').onclick=()=>{const k=ORD.pop();delete A[k];renderAll()};
+  $('#chg').onclick=()=>{cur={k:'dis'};renderQ()};$('#reset').onclick=reset;
+}
+function renderDone(){
+  const al=alive(A);
+  logEnd('com_protocolo','',al.map(p=>p.id));
+  $('#qcard').innerHTML=`<div class="qhead"><span class="count"><b>${al.length}</b> de ${forDis().length} protocolos compatíveis</span></div><div class="prog"><i style="width:100%"></i></div>
+  <p class="qtext">Questionário concluído.</p><p class="help">Abaixo, cada estudo da doença aparece como candidato (verde), candidato a depender dos dados que você pulou (amarelo) ou não candidato, com o motivo (vermelho). Critérios que ficaram só no texto livre não geraram perguntas: confira com a IA ou com o centro.</p>
+  <div class="row"><button class="btn ghost" id="seeAll">Ver também os estudos não indicados</button><button class="btn ghost" id="reset">Novo paciente</button></div>`;
+  $('#reset').onclick=reset;$('#seeAll').onclick=seeAll;showResults();
+}
+function renderProf(){
+  const st=ORD.filter(k=>k in A);
+  $('#prof').innerHTML=`<h3>Perfil do paciente</h3>${st.length?`<dl>${st.map(k=>`<div class="it"><dt>${esc(qByK(k)?.q||k)}</dt><dd>${esc(shown(k,A[k]))}</dd><button data-k="${esc(k)}">alterar</button></div>`).join('')}</dl>`:'<p class="empty">As respostas aparecem aqui à medida que você responde.</p>'}
+  ${st.length?'<div class="row"><button class="btn ghost sm" id="copySum">Copiar resumo</button><button class="btn ghost sm" id="reset2">Novo paciente</button></div>':''}`;
+  $('#prof').querySelectorAll('.it button').forEach(b=>b.onclick=()=>{cur=b.dataset.k==='dis'?{k:'dis'}:qByK(b.dataset.k);renderQ();$('#qcard').scrollIntoView({behavior:'smooth',block:'start'})});
+  if($('#copySum'))$('#copySum').onclick=e=>copy(summary(),e.target);
+  if($('#reset2'))$('#reset2').onclick=reset;
+}
+function renderAll(){renderQ();renderProf()}
+function reset(){A={};ORD=[];cur=null;lastAI={};SID=null;LASTW='';ENCL=[];$('#resBand').hidden=true;renderAll()}
+function summary(){return 'Resumo clínico (sem identificação)\n'+ORD.filter(k=>k in A).map(k=>`- ${qByK(k)?.q||k}: ${shown(k,A[k])}`).join('\n')}
+function copy(t,btn){try{navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='Copiado';setTimeout(()=>btn.textContent=o,1500)},()=>{btn.textContent='Selecione e copie manualmente'})}catch(e){btn.textContent='Selecione e copie manualmente'}}
+
+/* ---------- Resultados ---------- */
+function showResults(){
+  const al=alive(A),b=bank(A.dis,forDis());
+  $('#resBand').hidden=false;
+  const ord={ok:0,maybe:1,no:2};
+  const items=forDis().filter(isStr).map(p=>{const f=(p.crit||[]).filter(c=>evalC(c,A)==='fail'),u=(p.crit||[]).filter(c=>evalC(c,A)==='unk');
+    return {p,ai:f.length?null:lastAI[p.id],fails:f.map(c=>esc(cText(c,b))+' — <em>paciente: '+esc(shown(c.k,A[c.k]))+'</em>'),unk:u.map(c=>cText(c,b)),g:f.length?2:u.length?1:0}})
+    .sort((x,y)=>x.g-y.g||(ord[x.ai?.veredito]??1)-(ord[y.ai?.veredito]??1)||bySort(x.p,y.p));
+  grayDis().sort(bySort).forEach(p=>items.push({p,g:3,gray:true}));
+  const n=g=>items.filter(x=>x.g===g).length;
+  $('#resNote').innerHTML=`<span class="dot k-com"></span>${n(0)} candidato(s) &nbsp; <span class="dot k-inc"></span>${n(1)} a depender de dados faltantes &nbsp; <span class="dot k-sem"></span>${n(2)} não candidato(s)${n(3)?` &nbsp; <span class="dot k-gray"></span>${n(3)} ainda sem critérios convertidos em perguntas (conferir manualmente)`:''}`;
+  $('#aiBtn').hidden=!AI||!al.length;$('#aiStatus').hidden=!Object.keys(lastAI).length;
+  renderRes(items,$('#res'),true);
+}
+const VER={ok:['Provavelmente elegível','ok'],maybe:['Possivelmente elegível — confirmar','maybe'],no:['Provavelmente inelegível','no']};
+function card(p,{ai,unk,fails,withRef,cmp,gray}){
+  const b=bank(p.doenca,[p]);
+  const v=gray||!isStr(p)?null:fails&&fails.length?'no':ai?ai.veredito:(withRef?(unk&&unk.length?'maybe':'ok'):null);
+  const skipped=withRef?ORD.filter(k=>A[k]===SKIP&&!(p.crit||[]).some(c=>c.k===k)).map(k=>qByK(k)?.q||k):[];
+  const LAB={ok:'Candidato',maybe:'Candidato a depender de dados faltantes',no:'Não candidato'};
+  const lab=v?`<span class="tag ${VER[v][1]}">${ai&&!(fails&&fails.length)?'IA: '+VER[v][0]:LAB[v]}</span>`:(!isStr(p)?'<span class="tag gray">Critérios ainda não convertidos em perguntas</span>':'');
+  const F=p.fontes||[p.fonte||''];
+  const fontes=`<span class="srcs">Disponível em: ${['ABHH','ClinicalTrials.gov'].map(x=>`<b class="${F.includes(x)?'on':'off'}">${F.includes(x)?'✓':'✗'} ${x}</b>`).join(' ')} <b class="${p.rebec?'on':'off'}">${p.rebec?'✓ ReBEC '+esc(p.rebec):'ReBEC: número não informado'}</b></span>`;
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const reg=esc(p.registro||'');
+  const links=[F.includes('ABHH')&&/abhh/.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Ver na ABHH</a>`:'',/^https:\/\/clinicaltrials\.gov\//.test(p.ctLink||'')?`<a href="${esc(p.ctLink)}" target="_blank" rel="noopener">Ver no ClinicalTrials.gov</a>`:''].filter(Boolean).join(' · ');
+  const src=links;
+  const dd=daysTo(p.fimSelecao);
+  const prazo=p.fimSelecao?`<span class="tag ${dd!=null&&dd<=30?'maybe':''}">Seleção até ${fmtD(p.fimSelecao)}${dd!=null&&dd<=90?` · faltam ${dd} dia${dd===1?'':'s'}`:''}</span>`:'';
+  const cs=sortedCenters(p);
+  const cen=cs.map((c,i)=>`<li class="cen"><div class="cn"><strong>${esc(c.nome)}</strong><span class="note">${esc(c.cidade)}${c.uf?'/'+esc(c.uf):''}${c._d<4&&PROXL[c._d]?' · <b class="near">'+PROXL[c._d]+'</b>':''}</span></div>
+    <div class="cd">${c.pi?`<span>IP: ${esc(c.pi)}</span>`:''}${c.contato?`<span>Contato: ${esc(c.contato)}</span>`:''}${c.email?`<span>E-mail: <strong>${esc(c.email)}</strong></span>`:''}${c.tel?`<span>Telefone: <strong>${esc(c.tel)}</strong></span>`:''}${c.whats&&c.whats!==c.tel?`<span>WhatsApp: <strong>${esc(c.whats)}</strong></span>`:''}${!c.email&&!c.tel&&!c.whats?((p.contatoCentral||[]).length?'<span>Contato não informado para este centro; use o contato central do estudo (abaixo)</span>':'<span>Contato não informado; use outro centro ou pesquisa@abhh.org.br</span>'):''}${c.obs&&!/use o contato central/i.test(c.obs)?`<span class="obs">${esc(c.obs)}</span>`:''}${(c.email||c.tel)&&c.fonteContato?`<span class="note">Fonte do contato: ${esc(c.fonteContato)}</span>`:''}</div></li>`).join('');
+  const mine=UID&&p.owner===UID;
+  return `<article class="pc ${v?'v-'+v:''}">
+  <div class="tags">${withRef?'':`<span class="tag">${esc(disById(p.doenca)?.n||p.doenca)}</span>`}${lab}${prazo}<span class="tag">${esc(p.fase)}</span>${p.patrocinador?`<span class="tag">${esc(p.patrocinador)}</span>`:''}${p.exemplo?'<span class="tag ex">Exemplo fictício</span>':''}</div>
+  <h3>${p.sigla?esc(p.sigla)+' — ':''}${esc(p.titulo)}</h3>
+  <p class="note" style="margin:0">${reg}${reg&&src?' · ':''}${src}</p>
+  <p class="note" style="margin:0">${fontes}</p>
+  ${p.obsFonte?`<p class="note" style="margin:0;color:var(--warn)">${esc(p.obsFonte)}</p>`:''}
+  ${!isStr(p)&&withRef?'<div class="why why-gray"><h4>Ainda não avaliado pelas perguntas</h4><p style="margin:0;font-size:14px">Os critérios deste estudo ainda não foram convertidos em perguntas. Confira os critérios completos abaixo antes de encaminhar.</p></div>':''}
+  ${ai?`<p style="margin:0">${esc(ai.resumo)}</p><div class="crit"><div><h4>Atendidos</h4><ul>${li(ai.atendidos)||'<li>—</li>'}</ul></div><div><h4>Não atendidos</h4><ul>${li(ai.nao_atendidos)||'<li>—</li>'}</ul></div><div><h4>A confirmar</h4><ul>${li(ai.a_confirmar)||'<li>—</li>'}</ul></div></div>`
+   :''}
+  ${fails&&fails.length?`<div class="why why-no"><h4>Motivo da exclusão</h4><ul>${fails.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`
+   :unk&&unk.length?`<div class="why why-maybe"><h4>Depende de dados não informados</h4><ul>${li(unk)}</ul><p class="note" style="margin:6px 0 0">Se tiver esses dados, use “alterar” no perfil do paciente para respondê-los.</p></div>`
+   :withRef&&skipped.length?`<p class="note" style="margin:0">Os dados não informados (${esc(skipped.join(', '))}) não fazem parte dos critérios estruturados deste estudo.</p>`:''}
+  ${v==='no'&&withRef?'':`  <div class="acc"><h4>Como acessar</h4><p style="margin:0 0 8px">${esc(p.encaminhar||'Contato direto com o centro.')}</p>
+   <ul class="cens">${cen}</ul>
+   ${(p.contatoCentral||[]).length?`<h4 style="margin-top:12px">Contato central do estudo</h4><ul class="levar">${p.contatoCentral.map(c=>`<li>${esc(c.nome)}${c.tel?' · Telefone: <strong>'+esc(c.tel)+'</strong>':''}${c.email?' · E-mail: <strong>'+esc(c.email)+'</strong>':''}</li>`).join('')}</ul>`:''}
+   ${(p.responsaveis||[]).length?`<h4 style="margin-top:12px">Responsável pelo estudo</h4><ul class="levar">${p.responsaveis.map(r=>`<li>${esc(r.nome)}${r.afil?' — '+esc(r.afil):''}</li>`).join('')}</ul>`:''}
+   ${(p.levar||[]).length?`<h4 style="margin-top:12px">O que levar ao primeiro contato</h4><ul class="levar">${li(p.levar)}</ul><p class="note" style="margin:4px 0 0">As fontes não listam documentos; esta lista foi montada pelo NIAH a partir dos critérios do estudo. Confirme com o centro.</p>`:''}
+  </div>`}
+  ${cmp?cmpHTML(p):''}
+  <details class="ref"><summary>Ver critérios de inclusão e exclusão</summary>
+   <div class="crit" style="margin-top:8px"><div><h4>Critérios estruturados (geram as perguntas)</h4><ul>${li((p.crit||[]).map(c=>cText(c,b)))||'<li>—</li>'}</ul></div><div><h4>Inclusão</h4><ul>${li((p.incl||'').split('\n').filter(Boolean))}</ul></div><div><h4>Exclusão</h4><ul>${li((p.excl||'').split('\n').filter(Boolean))||'<li>—</li>'}</ul></div></div>
+   ${p.eligCT?`<h4 style="margin:12px 0 4px">Critérios completos no ClinicalTrials.gov (em inglês)${p.idadeCT?' · idade: '+esc(p.idadeCT):''}</h4><pre class="elig">${esc(p.eligCT)}</pre>`:''}
+  </details>
+  ${(withRef&&v==='ok')||(cmp&&!withRef&&(p.crit||[]).every(c=>evalC(c,A)==='ok'))?`<div class="row" style="margin-top:0"><button class="btn sm" data-ref="${esc(p.id)}">Encaminhar paciente a este estudo</button></div><div class="refp" data-panel="${esc(p.id)}" hidden></div>`:(withRef||cmp)?`<p class="note" style="margin:0">${v==='no'||(cmp&&cmpFails(p).length)?'Encaminhamento por e-mail disponível apenas para pacientes que preenchem os critérios do estudo.':'Encaminhamento por e-mail disponível após responder os dados pendentes (exames de triagem a cargo do serviço que encaminha).'}</p>`:''}
+  ${mine&&!withRef?`<div class="row" style="margin-top:0"><button class="btn ghost sm" data-edit="${esc(p.id)}">Editar</button><button class="btn ghost sm" data-del="${esc(p.id)}">Excluir</button></div>`:''}
+  </article>`;
+}
+function renderRes(items,el,withRef){
+  el.innerHTML=items.map(x=>card(x.p,{ai:x.ai,unk:x.unk,fails:x.fails,withRef,gray:x.gray})).join('');
+  bindRef(el);
+  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editP(b.dataset.edit));
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delP(b.dataset.del,b));
+}
+
+function bindRef(el){
+  el.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{const p=PROT.find(x=>x.id===b.dataset.ref);if(!p)return;const box=el.querySelector(`[data-panel="${CSS.escape(p.id)}"]`);
+    if(!box.hidden){box.hidden=true;b.textContent=b.dataset.lab;return}
+    b.dataset.lab=b.dataset.lab||b.textContent;box.innerHTML=panelHTML(p);bindPanel(p,box);box.hidden=false;b.textContent='Fechar encaminhamento'});
+}
+function cmpFails(p){return (p.crit||[]).filter(c=>evalC(c,A)==='fail')}
+function cmpHTML(p){
+  const b=bank(p.doenca,[p]);
+  const f=cmpFails(p),u=(p.crit||[]).filter(c=>evalC(c,A)==='unk'),pe=(p.crit||[]).filter(c=>evalC(c,A)==='pending');
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return `<div class="cmp ${f.length?'cmp-no':'cmp-ok'}"><h4>Comparação com o paciente atual</h4>
+   <p style="margin:0 0 6px">${f.length?`Pelos critérios estruturados, este paciente não seria elegível (${f.length} critério${f.length>1?'s':''} não atendido${f.length>1?'s':''}). Se a sua impressão clínica for diferente, confira com o centro: a decisão final de elegibilidade é da equipe do estudo.`:'Nenhum critério estruturado foi violado pelas respostas dadas.'}</p>
+   <div class="crit">${f.length?`<div><h4>Não atendidos</h4><ul>${li(f.map(c=>esc(cText(c,b))+' — <em>paciente: '+esc(shown(c.k,A[c.k]))+'</em>'))}</ul></div>`:''}${u.length?`<div><h4>A confirmar</h4><ul>${li(u.map(c=>esc(cText(c,b))))}</ul></div>`:''}${pe.length?`<div><h4>Não perguntados nesta busca</h4><ul>${li(pe.map(c=>esc(cText(c,b))))}</ul></div>`:''}</div></div>`;
+}
+function seeAll(){$('#fDis').value=A.dis||'';$('#fTxt').value='';show('lista');window.scrollTo(0,0)}
+
+/* ---------- Registro anônimo das buscas ---------- */
+let SID=null,LASTW='',ENCL=[],WQ=Promise.resolve();
+function wr(fn){WQ=WQ.then(fn).catch(()=>{})}
+function logStart(){
+  if(!DB)return;const now=new Date().toISOString();
+  if(!SID){SID='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);ENCL=[];LASTW='incompleta|'+A.dis;const id=SID,dis=A.dis;
+    wr(()=>DB.collection('buscas').doc(id).set({inicio:now,atualizado:now,doenca:dis,status:'incompleta',motivo:'',nProtocolos:0,protocolos:[],respostas:1,encaminhamentos:[]}))}
+  else{LASTW='incompleta|'+A.dis;const id=SID,dis=A.dis;wr(()=>DB.collection('buscas').doc(id).update({doenca:dis,status:'incompleta',motivo:'',nProtocolos:0,protocolos:[],atualizado:now}))}
+}
+function logEnd(status,motivo,ids){
+  if(!DB||!SID)return;const key=[status,A.dis,motivo,ids.join(',')].join('|');if(key===LASTW)return;LASTW=key;
+  const id=SID,d={status,motivo,doenca:A.dis,nProtocolos:ids.length,protocolos:ids.slice(0,60),respostas:ORD.length,atualizado:new Date().toISOString()};
+  wr(()=>DB.collection('buscas').doc(id).update(d));
+}
+function logEnc(pid){if(!DB||!SID||ENCL.includes(pid))return;ENCL.push(pid);const id=SID,e=[...ENCL];wr(()=>DB.collection('buscas').doc(id).update({encaminhamentos:e,atualizado:new Date().toISOString()}))}
+
+/* ---------- Estatísticas ---------- */
+let STATS=null,stUnsub=null,OWNER=false;
+function openStats(){
+  if(!DB){$('#stBody').innerHTML='<p class="empty">As estatísticas precisam do banco de dados, indisponível nesta visualização.</p>';return}
+  if(!stUnsub){const t=setTimeout(()=>{if(!STATS)$('#stBody').innerHTML='<p class="empty">Não foi possível carregar as estatísticas ainda.</p>'},10000);
+    stUnsub=DB.collection('buscas').onSnapshot(sn=>{clearTimeout(t);STATS=sn.docs.map(d=>d.data());renderStats()},()=>{clearTimeout(t);$('#stBody').innerHTML='<p class="empty">Não foi possível carregar as estatísticas.</p>'})}
+  else renderStats();
+  $('#stReset').hidden=!OWNER;
+}
+$('#stPer').onchange=()=>renderStats();
+$('#stResetBtn').onclick=async()=>{
+  const b=$('#stResetBtn'),m=$('#stResetMsg');
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar: apagar todas as buscas registradas';m.textContent='Esta ação não pode ser desfeita.';return}
+  b.disabled=true;m.textContent='Apagando…';let n=0,fail=0;
+  try{const sn=await DB.collection('buscas').get();
+    for(const d of sn.docs){try{await DB.collection('buscas').doc(d.id).delete();n++}catch(e){fail++;if(e&&e.code==='resource_exhausted'){await new Promise(r=>setTimeout(r,2000))}}}
+    m.textContent=fail?`${n} registros apagados; ${fail} falharam. Tente de novo.`:`Estatísticas zeradas (${n} registros apagados).`;
+  }catch(e){m.textContent='Não foi possível zerar agora.'}
+  SID=null;LASTW='';ENCL=[];b.disabled=false;b.dataset.c='';b.textContent='Zerar estatísticas';
+};
+function renderStats(){
+  if(!STATS)return;const per=Number($('#stPer').value);const lim=per?new Date(Date.now()-per*864e5).toISOString():'';
+  const B=STATS.filter(x=>x&&typeof x.status==='string'&&(!lim||String(x.inicio||'')>=lim));
+  const cnt=(arr,f)=>arr.filter(f).length;
+  const inc=cnt(B,x=>x.status==='incompleta'),com=cnt(B,x=>x.status==='com_protocolo'),sem=cnt(B,x=>x.status==='sem_protocolo');
+  const semE=cnt(B,x=>x.status==='sem_protocolo'&&x.motivo==='sem_estudo'),semC=sem-semE;
+  const enc=B.reduce((a,x)=>a+(Array.isArray(x.encaminhamentos)?x.encaminhamentos.length:0),0);
+  const encB=cnt(B,x=>x.status==='com_protocolo'&&Array.isArray(x.encaminhamentos)&&x.encaminhamentos.length>0);
+  const pct=v=>B.length?Math.round(100*v/B.length)+'%':'—';
+  const byD=DIS.map(d=>{const a=B.filter(x=>x.doenca===d.id);return{n:d.n,t:a.length,inc:cnt(a,x=>x.status==='incompleta'),com:cnt(a,x=>x.status==='com_protocolo'),sem:cnt(a,x=>x.status==='sem_protocolo')}}).filter(x=>x.t).sort((a,b)=>b.t-a.t);
+  const mx=Math.max(1,...byD.map(x=>x.t));
+  const pc={};for(const x of B)for(const id of (Array.isArray(x.encaminhamentos)?x.encaminhamentos:[]))pc[id]=(pc[id]||0)+1;
+  const topEnc=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([id,n])=>{const p=PROT.find(q=>q.id===id);return `<tr><td>${esc(p?(p.sigla||p.titulo):id)}</td><td class="num">${n}</td></tr>`}).join('');
+  $('#stBody').innerHTML=B.length?`<div class="kpis">
+   <div class="kpi"><span>Buscas iniciadas</span><b>${B.length}</b></div>
+   <div class="kpi k-inc"><span>Incompletas</span><b>${inc}</b><small>${pct(inc)}</small></div>
+   <div class="kpi k-com"><span>Concluídas com protocolo</span><b>${com}</b><small>${pct(com)}</small></div>
+   <div class="kpi k-sem"><span>Concluídas sem protocolo</span><b>${sem}</b><small>${pct(sem)} · ${semE} sem estudo na doença, ${semC} excluídas pelos critérios</small></div>
+   <div class="kpi"><span>E-mails de encaminhamento enviados</span><b>${enc}</b><small>${encB} de ${com} busca(s) com protocolo geraram e-mail</small></div></div>
+   <h3 style="margin:28px 0 10px">Por doença</h3>
+   <div class="leg"><span><i class="sw k-com"></i>Com protocolo</span><span><i class="sw k-sem"></i>Sem protocolo</span><span><i class="sw k-inc"></i>Incompleta</span></div>
+   <div class="bars">${byD.map(x=>`<div class="br"><span class="bl">${esc(x.n)}</span><div class="bt" style="width:${Math.max(4,100*x.t/mx)}%"><i class="k-com" style="flex:${x.com}"></i><i class="k-sem" style="flex:${x.sem}"></i><i class="k-inc" style="flex:${x.inc}"></i></div><span class="bn">${x.t}</span></div>`).join('')}</div>
+   <div class="scroll" style="margin-top:18px"><table class="tb"><thead><tr><th>Doença</th><th class="num">Buscas</th><th class="num">Com protocolo</th><th class="num">Sem protocolo</th><th class="num">Incompletas</th></tr></thead><tbody>${byD.map(x=>`<tr><td>${esc(x.n)}</td><td class="num">${x.t}</td><td class="num">${x.com}</td><td class="num">${x.sem}</td><td class="num">${x.inc}</td></tr>`).join('')}</tbody></table></div>
+   ${topEnc?`<h3 style="margin:28px 0 10px">Estudos mais encaminhados</h3><table class="tb"><thead><tr><th>Estudo</th><th class="num">E-mails enviados</th></tr></thead><tbody>${topEnc}</tbody></table>`:''}`
+   :'<p class="empty">Nenhuma busca registrada neste período.</p>';
+}
+
+/* ---------- Encaminhamento: e-mail ao centro e orientação ao paciente ---------- */
+let MED={nome:'',crm:'',email:'',tel:'',serv:''};try{const m=JSON.parse(localStorage.getItem('niah-med')||'null');if(m)MED=m}catch(e){}
+function panelHTML(p){
+  const cs=sortedCenters(p).filter(c=>!/não aceita/i.test(c.obs||''));const em0=(cs[0]&&cs[0].email)||((p.contatoCentral||[]).find(x=>x.email)||{}).email||'';
+  return `<h4>Encaminhar paciente — ${esc(p.sigla||p.titulo)}</h4>
+  <p class="note" style="margin:0 0 8px">Todos os campos são obrigatórios.</p>
+  <div class="f2">${cs.length?`<label>Centro de pesquisa<select data-f="cen">${cs.map((c,i)=>`<option value="${i}">${esc(c.nome)} — ${esc(c.cidade)}/${esc(c.uf)}${c._d<4&&PROXL[c._d]?' ('+PROXL[c._d].toLowerCase()+')':''}</option>`).join('')}</select></label>`:`<label>Centro de pesquisa<input data-f="cenl" placeholder="Nome do centro"></label>`}
+   <label>E-mail do destinatário<input data-f="to" type="email" value="${esc(em0)}" placeholder="e-mail do centro ou do contato central"></label></div>
+  <fieldset><legend>Médico que encaminha</legend><div class="f2">
+   <label>Nome<input data-f="mn" value="${esc(MED.nome)}"></label><label>CRM/UF<input data-f="mc" value="${esc(MED.crm)}"></label>
+   <label>E-mail<input data-f="me" type="email" value="${esc(MED.email)}"></label><label>Telefone<input data-f="mt" value="${esc(MED.tel)}"></label>
+   <label>Centro que encaminha<input data-f="ms" value="${esc(MED.serv||'')}" placeholder="ex.: Hematologia – HC-FMUSP"></label></div></fieldset>
+  <fieldset><legend>Paciente</legend><div class="f2">
+   <label>Nome do paciente<input data-f="pn" autocomplete="off"></label><label>Telefone do paciente<input data-f="pt" autocomplete="off" placeholder="(11) 90000-0000"></label></div>
+   <label class="chk"><input type="checkbox" data-f="ok"> O paciente autorizou o envio do nome e do telefone ao centro de pesquisa</label>
+   <p class="note" style="margin:6px 0 0">Esses dados não são salvos no site; vão apenas no e-mail que você enviar.</p></fieldset>
+  <p class="pmsg status" hidden></p>
+  <div class="row"><button class="btn sm" data-a="mail" type="button">Preparar e-mail para o centro</button><button class="btn ghost sm" data-a="pac" type="button">Preparar orientação para o paciente</button></div>
+  <div class="out" hidden></div>`;
+}
+function bindPanel(p,box){
+  const cs=sortedCenters(p).filter(c=>!/não aceita/i.test(c.obs||''));
+  const g=f=>box.querySelector(`[data-f="${f}"]`);
+  const cent=()=>cs.length?cs[Number(g('cen').value)]:{nome:(g('cenl').value||'').trim(),cidade:'',uf:'',contato:'',pi:'',email:'',tel:'',whats:''};
+  if(g('cen'))g('cen').onchange=()=>{const c=cent();g('to').value=c.email||((p.contatoCentral||[]).find(x=>x.email)||{}).email||''};
+  const msgP=t=>{const m=box.querySelector('.pmsg');m.hidden=!t;m.textContent=t||''};
+  const saveMed=()=>{MED={nome:g('mn').value.trim(),crm:g('mc').value.trim(),email:g('me').value.trim(),tel:g('mt').value.trim(),serv:g('ms').value.trim()};try{localStorage.setItem('niah-med',JSON.stringify(MED))}catch(e){}};
+  const out=box.querySelector('.out');
+  function link(label,href,cls){const a=document.createElement('a');a.className='btn sm '+(cls||'');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener';return a}
+  function cbtn(label,text){const b=document.createElement('button');b.type='button';b.className='btn ghost sm';b.textContent=label;b.onclick=()=>copy(text,b);return b}
+  function show(title,subject,body,acts,note){out.hidden=false;out.innerHTML='';const h=document.createElement('h4');h.textContent=title;out.append(h);
+    if(subject){const s=document.createElement('p');s.className='note';s.textContent='Assunto: '+subject;out.append(s)}
+    const pre=document.createElement('pre');pre.className='sum';pre.textContent=body;out.append(pre);
+    const r=document.createElement('div');r.className='row';acts.forEach(x=>r.append(x));out.append(r);
+    if(note){const n=document.createElement('p');n.className='note';n.textContent=note;out.append(n)}}
+  box.querySelector('[data-a="mail"]').onclick=()=>{
+    saveMed();const c=cent();const to=g('to').value.trim();
+    const pn=g('pn').value.trim(),pt=g('pt').value.trim();
+    const falta=[!c.nome&&'centro de pesquisa',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)&&'e-mail do destinatário',!MED.nome&&'seu nome',!MED.crm&&'seu CRM',!MED.email&&'seu e-mail',!MED.tel&&'seu telefone',!MED.serv&&'centro que encaminha',!pn&&'nome do paciente',!pt&&'telefone do paciente',!g('ok').checked&&'autorização do paciente'].filter(Boolean);
+    if(falta.length){msgP('Preencha: '+falta.join(', ')+'.');return}
+    msgP('');const ai=lastAI[p.id];
+    const bk=bank(A.dis,forDis());
+    const pend=(p.crit||[]).filter(x=>{const r=evalC(x,A);return r==='unk'||r==='pending'}).map(x=>cText(x,bk)).concat(ai&&ai.a_confirmar?.length?ai.a_confirmar:[]);
+    const fails=cmpFails(p).map(x=>cText(x,bk)+' — paciente: '+shown(x.k,A[x.k])).concat(ai&&ai.veredito==='no'?ai.nao_atendidos||[]:[]);
+    const sit=fails.length?`que, na triagem preliminar, não preenche ${fails.length===1?'o critério listado':'os critérios listados'} ao final, mas que encaminho para avaliação da equipe do estudo`:`que, em triagem preliminar, preenche os critérios de inclusão e não apresenta critérios de exclusão do estudo${pend.length?', restando confirmar os itens listados ao final':''}`;
+    const subject=`Encaminhamento de paciente para avaliação de elegibilidade – ${p.sigla||p.titulo}${p.registro?' ('+p.registro+')':''}`;
+    const body=`Prezada equipe de pesquisa clínica do ${c.nome}${c.contato?' (A/C '+c.contato+')':c.pi?' (A/C '+c.pi+')':''},
+
+Encaminho, para avaliação de elegibilidade e possível inclusão no estudo ${p.sigla?p.sigla+' – ':''}${p.titulo}${p.registro?' ('+p.registro+')':''}, o(a) paciente abaixo, ${sit}.
+
+Nome do paciente: ${pn}
+Telefone do paciente: ${pt}
+(O paciente autorizou o compartilhamento destes dados com o centro.)
+
+Peço a gentileza de entrar em contato com o(a) paciente para agendar a avaliação. Fico à disposição para enviar relatório médico e exames.
+
+Dados clínicos informados na triagem:
+${summary()}
+${fails.length?'\nCritério(s) não preenchido(s) na triagem:\n'+fails.map(x=>'• '+x).join('\n')+'\n':''}${pend.length?'\nA confirmar:\n'+pend.map(x=>'• '+x).join('\n')+'\n':''}
+Atenciosamente,
+${MED.nome}${MED.crm?' – CRM '+MED.crm:''}
+${MED.serv?MED.serv+'\n':''}${MED.email?'E-mail: '+MED.email+'\n':''}${MED.tel?'Telefone: '+MED.tel+'\n':''}
+Encaminhamento preparado pelo NIAH – Protocolos em Hematologia.`;
+    const acts=[];const reg=x=>{x.addEventListener('click',()=>logEnc(p.id));return x};
+    if(to){acts.push(reg(link('Abrir no Gmail',`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)));
+      acts.push(reg(link('Abrir no Outlook',`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,'ghost')))}
+    acts.push(reg(cbtn('Copiar e-mail',`Para: ${to}\nAssunto: ${subject}\n\n${body}`)));
+    show(`E-mail para ${c.nome}`,subject,`Para: ${to||'(sem e-mail; use o telefone '+(c.tel||c.whats)+')'}\n\n${body}`,acts,'O site não envia o e-mail: ele abre já preenchido no Gmail ou no Outlook (na conta em que você estiver conectado neste navegador), ou você copia e cola no seu programa de e-mail. O envio sai da sua caixa de e-mail. Revise antes de enviar.');
+  };
+  box.querySelector('[data-a="pac"]').onclick=()=>{
+    saveMed();const c=cent();if(!c.nome){msgP('Preencha o centro de pesquisa.');return}msgP('');
+    const txt=`Orientações para participar de um estudo clínico
+
+Estudo: ${p.sigla?p.sigla+' – ':''}${p.titulo}${p.registro?' ('+p.registro+')':''}
+Centro de pesquisa: ${c.nome} – ${c.cidade}/${c.uf}
+${c.contato?'Falar com: '+c.contato+'\n':''}${c.tel?'Telefone: '+c.tel+'\n':''}${c.whats&&c.whats!==c.tel?'WhatsApp: '+c.whats+'\n':''}${c.email?'E-mail: '+c.email+'\n':''}${c.pi?'Médico responsável pelo estudo no centro: '+c.pi+'\n':''}
+Como funciona: ${MED.nome?'o(a) Dr(a). '+MED.nome:'seu médico'} está enviando seus dados clínicos para o centro avaliar se você pode participar. Você também pode ligar ou escrever para o centro, dizendo que foi encaminhado(a) para avaliação no estudo ${p.sigla||''}. A participação só acontece depois que você conversar com a equipe e assinar o termo de consentimento (TCLE).
+
+O que levar ao primeiro contato:
+${(p.levar||['Relatório médico e exames recentes']).map(x=>'• '+x).join('\n')}
+${p.fimSelecao?`\nAtenção: a seleção de pacientes para este estudo vai até ${fmtD(p.fimSelecao)}.`:''}`;
+    const pt=g('pt').value.replace(/\D/g,'');
+    const acts=[link(pt?'Enviar por WhatsApp ao paciente':'Compartilhar por WhatsApp',`https://wa.me/${pt?(pt.length<=11?'55'+pt:pt):''}?text=${encodeURIComponent(txt)}`),cbtn('Copiar orientação',txt)];
+    show('Orientação para o paciente','',txt,acts,'Você pode enviar pelo WhatsApp, copiar para o e-mail do paciente ou imprimir a partir do texto copiado.');
+  };
+}
+
+/* ---------- IA: lê apenas o texto livre dos protocolos que sobraram ---------- */
+$('#aiBtn').onclick=async()=>{
+  const cand=alive(A).slice(0,15);if(!AI||!cand.length)return;
+  const s=$('#aiStatus');s.hidden=false;s.className='status';s.innerHTML='<span class="spin"></span>A IA está lendo os critérios em texto livre…';$('#aiBtn').disabled=true;
+  const prompt=`Você é um hematologista especialista em pesquisa clínica. O paciente abaixo já passou nos critérios estruturados de cada protocolo. Avalie os critérios de inclusão e exclusão em texto livre, usando somente as informações dadas. Quando um critério depende de dado não informado, coloque-o em "a_confirmar" em vez de assumir. Responda em português.
+
+PACIENTE
+Doença: ${disById(A.dis).n}
+${summary()}
+
+PROTOCOLOS
+${cand.map(p=>`### id=${p.id}
+${p.sigla||''} ${p.titulo} (${p.fase})
+Inclusão:\n${p.incl||''}\nExclusão:\n${p.excl||''}`).join('\n\n')}
+
+Devolva apenas JSON: {"resultados":[{"id":"...","veredito":"ok"|"maybe"|"no","resumo":"1 frase","atendidos":["..."],"nao_atendidos":["..."],"a_confirmar":["..."]}]}. "ok" = critérios conhecidos atendidos e nada crítico a confirmar; "maybe" = nenhum critério violado, mas há pontos a confirmar; "no" = ao menos um critério violado.`;
+  try{
+    const r=await AI.json(prompt,{modelTier:'default'});lastAI={};
+    for(const x of (r&&r.resultados)||[])if(x&&cand.some(p=>p.id===x.id)&&VER[x.veredito])lastAI[x.id]={veredito:x.veredito,resumo:String(x.resumo||''),atendidos:(x.atendidos||[]).map(String),nao_atendidos:(x.nao_atendidos||[]).map(String),a_confirmar:(x.a_confirmar||[]).map(String)};
+    showResults();
+    const k=Object.values(lastAI);s.hidden=false;
+    s.className='status okk';s.textContent=`Análise concluída: ${k.filter(x=>x.veredito==='ok').length} provavelmente elegível(is), ${k.filter(x=>x.veredito==='maybe').length} a confirmar, ${k.filter(x=>x.veredito==='no').length} inelegível(is) pelo texto livre. Confira sempre com a equipe do estudo.`;
+  }catch(e){s.className='status';s.textContent=e&&e.code==='rate_limited'?'Muitas análises seguidas. Aguarde um minuto e tente de novo.':e&&e.code==='not_granted'?'A análise por IA não foi autorizada nesta visualização.':'Não foi possível concluir a análise por IA agora.'}
+  $('#aiBtn').disabled=false;
+};
+
+/* ---------- Lista ---------- */
+function renderList(){
+  const d=$('#fDis').value,t=$('#fTxt').value.trim().toLowerCase();
+  const it=PROT.filter(p=>recruiting(p)&&(!d||p.doenca===d)&&(!t||[p.titulo,p.sigla,p.registro,p.incl,...centersOf(p).map(c=>[c.nome,c.cidade,c.pi].join(' '))].join(' ').toLowerCase().includes(t))).sort(bySort);
+  const has=A.dis&&ORD.length>1;
+  $('#list').innerHTML=it.length?it.map(p=>card(p,{withRef:false,cmp:has&&p.doenca===A.dis})).join(''):'<div class="card"><p class="empty">Nenhum estudo com esses filtros.</p></div>';
+  bindRef($('#list'));
+  $('#list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editP(b.dataset.edit));
+  $('#list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delP(b.dataset.del,b));
+}
+$('#fDis').innerHTML='<option value="">Todas</option>'+DIS.map(d=>`<option value="${d.id}">${esc(d.n)}</option>`).join('');
+$('#fDis').onchange=renderList;$('#fTxt').oninput=renderList;
+
+/* ---------- Cadastro: construtor de critérios ---------- */
+const F=$('#pform');let editing=null,CR=[];
+$('#pDis').innerHTML=DIS.map(d=>`<option value="${d.id}">${esc(d.n)}</option>`).join('');
+function rowQ(r){return r.k==='__new'?null:bank($('#pDis').value,[]).find(x=>x.k===r.k)}
+function renderCrit(){
+  const b=bank($('#pDis').value,[]);
+  const el=$('#critRows');
+  if(!CR.length){el.innerHTML='<p class="note" style="margin:0">Nenhum critério estruturado ainda. Sem critérios, o protocolo só aparece pela doença.</p>';return}
+  el.innerHTML=CR.map((r,i)=>{
+    const q=r.custom?{t:'single',o:r.custom.o}:rowQ(r);
+    let cfg='';
+    if(r.custom)cfg=`<div class="f2"><label>Pergunta<input data-i="${i}" data-f="cq" value="${esc(r.custom.q)}" placeholder="Ex.: Neuropatia periférica grau ≥ 2?"></label><label>Opções de resposta <small>separadas por ;</small><input data-i="${i}" data-f="co" value="${esc(r.custom.o.join('; '))}" placeholder="Sim; Não; Desconhecido"></label></div>`;
+    if(q&&q.t==='num')cfg+=`<div class="f2"><label>Mínimo<input type="number" data-i="${i}" data-f="min" value="${esc(r.min??'')}"></label><label>Máximo<input type="number" data-i="${i}" data-f="max" value="${esc(r.max??'')}"></label></div>`;
+    if(q&&q.t==='multi')cfg+=`<label>Regra<select data-i="${i}" data-f="modo"><option value="algum"${r.modo==='algum'?' selected':''}>Exige ao menos um dos marcados</option><option value="todos"${r.modo==='todos'?' selected':''}>Exige todos os marcados</option><option value="nenhum"${r.modo==='nenhum'?' selected':''}>Exclui se tiver qualquer um dos marcados</option></select></label>`;
+    if(q&&(q.t==='single'||q.t==='multi'))cfg+=`<p class="note" style="margin:0">${q.t==='single'?'Respostas aceitas pelo protocolo:':'Itens:'}</p><div class="checks">${q.o.map(o=>`<label><input type="checkbox" data-i="${i}" data-f="val" value="${esc(o)}" ${(r.vals||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
+    return `<div class="crow"><div class="top"><label>Pergunta do critério<select data-i="${i}" data-f="k"><option value="">Escolha…</option>${b.map(x=>`<option value="${esc(x.k)}"${x.k===r.k?' selected':''}>${esc(x.q)}</option>`).join('')}<option value="__new"${r.custom?' selected':''}>Nova pergunta (personalizada)</option></select></label><button class="btn ghost sm" type="button" data-rm="${i}">Remover</button></div>${cfg}</div>`}).join('');
+}
+$('#critRows').addEventListener('change',e=>{
+  const t=e.target,i=Number(t.dataset.i),f=t.dataset.f;if(isNaN(i)||!CR[i])return;const r=CR[i];
+  if(f==='k'){if(t.value==='__new')CR[i]={k:'c_'+Math.random().toString(36).slice(2,9),t:'single',vals:[],custom:{q:'',o:['Sim','Não','Desconhecido']}};
+    else{const q=bank($('#pDis').value,[]).find(x=>x.k===t.value);CR[i]={k:t.value,t:q?.t||'single',vals:[],modo:q?.t==='multi'?'nenhum':undefined}}renderCrit();return}
+  if(f==='val'){r.vals=[...t.closest('.checks').querySelectorAll('input:checked')].map(x=>x.value)}
+  if(f==='modo')r.modo=t.value;
+  if(f==='min'||f==='max')r[f]=t.value===''?null:Number(t.value);
+  if(f==='cq')r.custom.q=t.value.trim();
+  if(f==='co'){r.custom.o=t.value.split(';').map(x=>x.trim()).filter(Boolean);r.vals=r.vals.filter(v=>r.custom.o.includes(v));renderCrit()}
+});
+$('#critRows').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!=null){CR.splice(Number(i),1);renderCrit()}});
+$('#addCrit').onclick=()=>{CR.push({k:'',vals:[]});renderCrit()};
+$('#pDis').onchange=()=>{CR=CR.filter(r=>r.custom);renderCrit()};
+renderCrit();
+function msg(t,ok){const m=$('#formMsg');m.hidden=false;m.className='status'+(ok?' okk':'');m.textContent=t}
+F.onsubmit=async e=>{
+  e.preventDefault();
+  if(!DB){msg('Banco indisponível nesta visualização: entre com sua conta para cadastrar.');return}
+  const fd=Object.fromEntries(new FormData(F));
+  for(const k of ['titulo','centro','incl'])if(!String(fd[k]||'').trim()){msg('Preencha título, centro e critérios de inclusão.');F.elements[k].focus();return}
+  if(fd.link&&!/^https:\/\//.test(fd.link)){msg('O link precisa começar com https://');return}
+  const crit=[];
+  for(const r of CR){
+    if(!r.k)continue;
+    if(r.custom&&(!r.custom.q||r.custom.o.length<2)){msg('Toda pergunta personalizada precisa de texto e pelo menos duas opções.');return}
+    if(r.t==='num'){if(r.min==null&&r.max==null){msg('Critério numérico sem mínimo nem máximo.');return}crit.push({k:r.k,t:'num',min:r.min??null,max:r.max??null});continue}
+    if(!(r.vals||[]).length){msg('Marque as respostas aceitas (ou os itens) em cada critério.');return}
+    const c={k:r.k,t:r.t,vals:r.vals};if(r.t==='multi')c.modo=r.modo||'nenhum';if(r.custom)c.custom={q:r.custom.q,o:r.custom.o};crit.push(c);
+  }
+  const doc={titulo:fd.titulo.trim(),sigla:fd.sigla.trim(),doenca:fd.doenca,fase:fd.fase,tipo:fd.tipo,status:fd.status,crit,
+    incl:fd.incl.trim(),excl:fd.excl.trim(),fimSelecao:fd.fimSelecao||'',levar:fd.levar.split('\n').map(x=>x.trim()).filter(Boolean),
+    centros:[{nome:fd.centro.trim(),cidade:fd.cidade.trim(),uf:fd.uf.trim().toUpperCase(),pi:fd.pi.trim(),contato:'',email:fd.email.trim(),tel:fd.tel.trim(),whats:''}],registro:fd.registro.trim(),link:fd.link.trim(),encaminhar:fd.encaminhar.trim(),
+    owner:UID||null,atualizado:new Date().toISOString(),exemplo:false};
+  $('#saveBtn').disabled=true;
+  try{
+    if(editing){const old=PROT.find(p=>p.id===editing);if(old&&Array.isArray(old.centros)&&old.centros.length>1)doc.centros=[doc.centros[0],...old.centros.slice(1)];for(const k of ['fonte','patrocinador'])if(old&&old[k])doc[k]=old[k];doc.criado=old?.criado||doc.atualizado;doc.owner=old?.owner||UID;doc.exemplo=!!old?.exemplo;await DB.collection('protocolos').doc(editing).set(doc)}
+    else{doc.criado=doc.atualizado;await DB.collection('protocolos').add(doc)}
+    msg(editing?'Protocolo atualizado.':'Protocolo cadastrado. Seus critérios já geram perguntas na busca.',true);F.reset();CR=[];renderCrit();editing=null;$('#cancelEdit').hidden=true;$('#formTitle').textContent='Cadastrar protocolo';
+  }catch(err){msg(err&&err.code==='invalid_argument'?'Sua conta não tem permissão de escrita neste banco. Peça ao responsável acesso de Colaborador.':err&&err.code==='quota_exceeded'?'O banco atingiu o limite de capacidade.':'Não foi possível salvar agora. Tente de novo.')}
+  $('#saveBtn').disabled=false;
+};
+function editP(id){const p=PROT.find(x=>x.id===id);if(!p)return;editing=id;show('cadastrar');
+  const c0=centersOf(p)[0]||{};for(const k of ['titulo','sigla','fase','tipo','status','incl','excl','registro','link','encaminhar','fimSelecao'])if(F.elements[k])F.elements[k].value=p[k]??'';
+  F.elements.centro.value=c0.nome||'';F.elements.cidade.value=c0.cidade||'';F.elements.uf.value=c0.uf||'';F.elements.pi.value=c0.pi||'';F.elements.email.value=c0.email||'';F.elements.tel.value=c0.tel||'';F.elements.levar.value=(p.levar||[]).join('\n');
+  F.elements.doenca.value=p.doenca;CR=(p.crit||[]).map(c=>JSON.parse(JSON.stringify(c)));renderCrit();
+  $('#formTitle').textContent='Editar protocolo';$('#cancelEdit').hidden=false;$('#formMsg').hidden=true}
+$('#cancelEdit').onclick=()=>{editing=null;F.reset();CR=[];renderCrit();$('#cancelEdit').hidden=true;$('#formTitle').textContent='Cadastrar protocolo'};
+async function delP(id,b){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar exclusão';return}
+  try{await DB.collection('protocolos').doc(id).delete()}catch(e){b.textContent='Não foi possível excluir'}}
+
+/* ---------- Estudos encerrados ---------- */
+function encRows(){
+  const venc=STATIC.filter(p=>p.fimSelecao&&p.fimSelecao<hoje()&&!ENC.some(e=>e.id===p.id.replace(/-(lla|linf|llc|mm|lma)$/,'')))
+    .filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i)
+    .map(p=>({id:p.id,titulo:(p.sigla?p.sigla+': ':'')+p.titulo,patologia:disById(p.doenca)?.n||p.doenca,fase:p.fase,status:'Seleção encerrada em '+fmtD(p.fimSelecao),link:p.link,fonte:'ABHH'}));
+  return [...venc,...ENC];
+}
+function renderEnc(){
+  const all=encRows();
+  const pats=[...new Set(all.flatMap(e=>String(e.patologia||'').split(',').map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'pt'));
+  const cur=$('#eDis').value;
+  $('#eDis').innerHTML='<option value="">Todas</option>'+pats.map(p=>`<option${p===cur?' selected':''}>${esc(p)}</option>`).join('');
+  const d=$('#eDis').value,t=norm($('#eTxt').value);
+  const it=all.filter(e=>(!d||String(e.patologia).split(',').map(x=>x.trim()).includes(d))&&(!t||norm([e.titulo,e.patologia].join(' ')).includes(t)));
+  $('#encNote').textContent=`${all.length} estudos da lista de pesquisa clínica da ABHH já fecharam o recrutamento. Servem como referência e não entram na busca.`;
+  $('#encTb tbody').innerHTML=it.map(e=>`<tr><td>${esc(e.titulo)}</td><td>${esc(e.patologia)}</td><td>${esc(e.fase)}</td><td>${esc(e.status)}</td><td>${/^https:\/\//.test(e.link||'')?`<a href="${esc(e.link)}" target="_blank" rel="noopener">Ver na ABHH</a>`:esc(e.fonte||'')}</td></tr>`).join('');
+  $('#encEmpty').hidden=!!it.length;$('#encTb').hidden=!it.length;
+}
+$('#eDis').onchange=renderEnc;$('#eTxt').oninput=renderEnc;
+
+/* ---------- Localização e ordenação ---------- */
+$('#locUf').innerHTML='<option value="">—</option>'+UFS.map(u=>`<option${u===LOC.uf?' selected':''}>${u}</option>`).join('');
+$('#locCid').value=LOC.cidade||'';$('#sortSel').value=SORT;
+function locChanged(){LOC={uf:$('#locUf').value,cidade:$('#locCid').value.trim()};try{localStorage.setItem('niah-loc',JSON.stringify(LOC))}catch(e){}if(!$('#resBand').hidden)showResults()}
+$('#locUf').onchange=locChanged;$('#locCid').onchange=locChanged;$('#sortSel').onchange=()=>{SORT=$('#sortSel').value;if(!$('#resBand').hidden)showResults()};
+
+/* ---------- Navegação ---------- */
+const VIEWS=['buscar','lista','encerrados','stats'];
+function show(v){for(const s of VIEWS)$('#v-'+s).hidden=s!==v;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(v==='lista')renderList();if(v==='encerrados')renderEnc();if(v==='stats')openStats();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:'buscar');
+window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(VIEWS.includes(x))show(x)});
+renderAll();
+
+/* ---------- Capacidades ---------- */
+(async()=>{
+  try{const u=await claude.use('user');if(u){UID=await u.id();try{OWNER=!!(await u.isOwner())}catch(e){}}}catch(e){}
+  try{AI=await claude.use('sample')}catch(e){AI=null}
+  let db=null;try{db=await claude.use('db')}catch(e){}
+  try{const r=await fetch('estudos.json');if(r.ok){const j=await r.json();if(Array.isArray(j))STATIC=j.filter(x=>x&&typeof x==='object'&&typeof x.id==='string')}}catch(e){}
+  try{const r3=await fetch('meta.json');if(r3.ok){const j=await r3.json();if(j&&typeof j==='object')META=j}}catch(e){}
+  try{const r2=await fetch('encerrados.json');if(r2.ok){const j=await r2.json();if(Array.isArray(j))ENC=j.filter(x=>x&&typeof x==='object'&&typeof x.id==='string')}}catch(e){}
+  PROT=[...STATIC];if(!$('#v-encerrados').hidden)renderEnc();
+  DB=db;
+  loaded=true;renderAll();if(!$('#v-lista').hidden)renderList();
+})();
+}
+</script>
+</body>
+</html>
