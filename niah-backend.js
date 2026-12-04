@@ -8,7 +8,7 @@
     history.replaceState(null,'',location.pathname+location.search)}
   function sess(){try{const s=JSON.parse(localStorage.getItem(TK)||'null');return s&&s.exp>Date.now()?s.t:null}catch(e){return null}}
   function email(){const t=sess();if(!t)return null;try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||null}catch(e){return null}}
-  const H=(x)=>Object.assign({apikey:K,Authorization:'Bearer '+(sess()||K),'Content-Type':'application/json'},x||{});
+  const H=(x)=>{const t=sess(),h={apikey:K,'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;return Object.assign(h,x||{})};
   const T=U+'/rest/v1/buscas';
   async function req(url,o){const r=await fetch(url,o);if(!r.ok)throw new Error('db '+r.status);return r.status===204?null:r.json().catch(()=>null)}
   const LOC={};

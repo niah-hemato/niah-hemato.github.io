@@ -2,5 +2,5 @@
 window.NIAH_CONFIG={
   SUPABASE_URL:'',        // ex.: https://abcdxyz.supabase.co
   SUPABASE_ANON_KEY:'',   // chave "anon public" (pode ficar pública; o acesso é controlado pelas regras do banco)
-  OWNER_EMAIL:''          // e-mail do administrador (zerar estatísticas)
+  OWNER_EMAIL:'thalesdmp@gmail.com'          // e-mail do administrador (zerar estatísticas)
 };
