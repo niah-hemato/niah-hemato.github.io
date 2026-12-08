@@ -243,7 +243,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 /* ---------- Banco de perguntas (cada critério estruturado aponta para uma delas) ---------- */
 const YN=['Sim','Não','Desconhecido'];
-const MMD=['Lenalidomida','Pomalidomida','Talidomida','Bortezomibe','Carfilzomibe','Daratumumabe','Isatuximabe','Elotuzumabe','Selinexor','Belantamabe','Biespecífico anti-BCMA','CAR-T anti-BCMA','Anti-GPRC5D (talquetamabe)','TCTH autólogo','TCTH alogênico'];
+const MMD=['Lenalidomida','Pomalidomida','Talidomida','Bortezomibe','Carfilzomibe','Ixazomibe','Daratumumabe','Isatuximabe','Elotuzumabe','Selinexor','Belantamabe','Biespecífico anti-BCMA','CAR-T anti-BCMA','Anti-GPRC5D (talquetamabe)','TCTH autólogo','TCTH alogênico'];
 const DIS=[
 {id:'mm',n:'Mieloma múltiplo',sit:['Mieloma latente (smoldering)','Recém-diagnosticado','Recidivado/refratário'],q:[
  {k:'tmo',t:'single',q:'Elegível a TCTH autólogo?',o:['Sim','Não','Indefinido']},
@@ -361,6 +361,7 @@ function evalC(c,ans){
   if(c.t==='multi'){const a=v||[];if(a.some(x=>UNK.test(x)))return 'unk';const vals=c.vals||[];
     if(c.modo==='algum')return a.some(x=>vals.includes(x))?'ok':'fail';
     if(c.modo==='todos')return vals.every(x=>a.includes(x))?'ok':'fail';
+    if(c.modo==='grupos')return (c.grupos||[]).every(g=>a.some(x=>g.includes(x)))?'ok':'fail';
     return a.some(x=>vals.includes(x))?'fail':'ok'}
   if(UNK.test(v))return (c.vals||[]).includes(v)?'ok':'unk';
   return (c.vals||[]).includes(v)?'ok':'fail';
@@ -369,6 +370,7 @@ function cText(c,b){
   const q=b.find(x=>x.k===c.k)||{q:c.custom?.q||c.k};
   if(c.t==='tempo'){const u=q.u||c.custom?.u||'';const p=[];if((c.vals||[]).length)p.push((c.vals||[]).join(' ou ').toLowerCase());if(c.min!=null&&c.min>=9999){}else if(c.min!=null&&c.max!=null)p.push(`entre ${c.min} e ${c.max} ${u}`);else if(c.min!=null)p.push(`há ${String(c.min).replace('.',',')} ${u} ou mais`);else if(c.max!=null)p.push(`há no máximo ${c.max} ${u}`);return `${q.q}: ${p.join(', ou ')}`}
   if(c.t==='num')return `${q.q}: ${c.min!=null&&c.max!=null?`entre ${c.min} e ${c.max}`:c.min!=null?`≥ ${c.min}`:`≤ ${c.max}`}`;
+  if(c.t==='multi'&&c.modo==='grupos')return `${q.q}: ao menos um de cada grupo — ${(c.grupos||[]).map(g=>'('+g.join(' ou ')+')').join(' e ')}`;
   if(c.t==='multi')return `${q.q}: ${{algum:'ao menos um de',todos:'todos de',nenhum:'nenhum de'}[c.modo]} ${(c.vals||[]).join(', ')}`;
   return `${q.q}: ${(c.vals||[]).join(' ou ')}`;
 }
