@@ -34,7 +34,7 @@ h1{font-size:clamp(26px,3.4vw,40px);font-weight:700}h2{font-size:22px;font-weigh
 header{background:var(--red);color:var(--redInk)}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px max(4vw,16px)}
 .brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
-.brand svg{flex:none}
+.brand svg{flex:none}.brandtxt{display:flex;flex-direction:column;line-height:1.2}.brand .resp{font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
 nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav button{background:transparent;color:inherit;border:1px solid transparent;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
 nav button[aria-current=true]{background:#fff;color:#a3122a;font-weight:600}
@@ -129,7 +129,7 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C15 2 5 13 5 19a10 10 0 0 0 20 0C25 13 15 2 15 2z" fill="#fff"/><path d="M15 12.5C15.6 16.8 16.9 18.2 21.2 19C16.9 19.8 15.6 21.2 15 25.5C14.4 21.2 13.1 19.8 8.8 19C13.1 18.2 14.4 16.8 15 12.5Z" fill="#a3122a"/></svg>NIAH · Protocolos em Hematologia</div>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C15 2 5 13 5 19a10 10 0 0 0 20 0C25 13 15 2 15 2z" fill="#fff"/><path d="M15 12.5C15.6 16.8 16.9 18.2 21.2 19C16.9 19.8 15.6 21.2 15 25.5C14.4 21.2 13.1 19.8 8.8 19C13.1 18.2 14.4 16.8 15 12.5Z" fill="#a3122a"/></svg><span class="brandtxt">NIAH · Protocolos em Hematologia<small class="resp">Responsável: Thales Dalessandro Meneguin Pereira</small></span></div>
   <nav aria-label="Seções">
     <button data-v="buscar" aria-current="true">Buscar protocolo</button>
     <button data-v="lista">Estudos em andamento</button>
