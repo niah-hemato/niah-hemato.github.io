@@ -192,6 +192,9 @@ def revisar():
             q=Q.get(k,'');cond=q.startswith('Se ') or any(str(o).startswith('Não se aplica') for o in Op.get(k,[]))
             if cond and not Dep.get(k) and ('*cond',k) not in ok:rep.append(f'[{dz}] condicional sem dep: {k} «{q[:80]}»');novos.append(['*cond',k])
     rep+=[f'chave com {len(v)} definições: {k}' for k,v in Dd.items() if len(v)>1]
+    for e in E:
+        if e.get('doenca')=='linf' and not any(c['k']=='sub' for c in e.get('crit',[])) and ('*semsub',e['id']) not in ok:
+            rep.append(f"[linf] estudo sem pergunta de subtipo (aceitaria linfoma B, T e Hodgkin): {e['id']}");novos.append(['*semsub',e['id']])
     print('\n'.join(rep) or 'ok — nenhuma pergunta repetida/não aninhada pendente')
     if '--aceitar' in sys.argv:
         json.dump(sorted(ok|{tuple(p) for p in novos}),open(os.path.join(D,'pipeline','revisados.json'),'w'),ensure_ascii=False);print('pares registrados em pipeline/revisados.json')
