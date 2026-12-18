@@ -658,7 +658,7 @@ function renderStats(){
    :'<p class="empty">Nenhuma busca registrada neste período.</p>';
 }
 
-/* ---------- Encaminhamento: e-mail ao centro e orientação ao paciente ---------- */
+/* ---------- Encaminhamento: e-mail ao centro ---------- */
 let MED={nome:'',crm:'',email:'',tel:'',serv:''};try{const m=JSON.parse(localStorage.getItem('niah-med')||'null');if(m)MED=m}catch(e){}
 function panelHTML(p){
   const cs=sortedCenters(p).filter(c=>!/não aceita/i.test(c.obs||''));const em0=(cs[0]&&cs[0].email)||((p.contatoCentral||[]).find(x=>x.email)||{}).email||'';
@@ -675,7 +675,7 @@ function panelHTML(p){
    <label class="chk"><input type="checkbox" data-f="ok"> O paciente autorizou o envio do nome e do telefone ao centro de pesquisa</label>
    <p class="note" style="margin:6px 0 0">Esses dados não são salvos no site; vão apenas no e-mail que você enviar.</p></fieldset>
   <p class="pmsg status" hidden></p>
-  <div class="row"><button class="btn sm" data-a="mail" type="button">Preparar e-mail para o centro</button><button class="btn ghost sm" data-a="pac" type="button">Preparar orientação para o paciente</button></div>
+  <div class="row"><button class="btn sm" data-a="mail" type="button">Preparar e-mail para o centro</button></div>
   <div class="out" hidden></div>`;
 }
 function bindPanel(p,box){
@@ -726,22 +726,6 @@ Encaminhamento preparado pelo NIAH – Protocolos em Hematologia.`;
       acts.push(reg(link('Abrir no Outlook',`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,'ghost')))}
     acts.push(reg(cbtn('Copiar e-mail',`Para: ${to}\nAssunto: ${subject}\n\n${body}`)));
     show(`E-mail para ${c.nome}`,subject,`Para: ${to||'(sem e-mail; use o telefone '+(c.tel||c.whats)+')'}\n\n${body}`,acts,'O site não envia o e-mail: ele abre já preenchido no Gmail ou no Outlook (na conta em que você estiver conectado neste navegador), ou você copia e cola no seu programa de e-mail. O envio sai da sua caixa de e-mail. Revise antes de enviar.');
-  };
-  box.querySelector('[data-a="pac"]').onclick=()=>{
-    saveMed();const c=cent();if(!c.nome){msgP('Preencha o centro de pesquisa.');return}msgP('');
-    const txt=`Orientações para participar de um estudo clínico
-
-Estudo: ${p.sigla?p.sigla+' – ':''}${p.titulo}${p.registro?' ('+p.registro+')':''}
-Centro de pesquisa: ${c.nome} – ${c.cidade}/${c.uf}
-${c.contato?'Falar com: '+c.contato+'\n':''}${c.tel?'Telefone: '+c.tel+'\n':''}${c.whats&&c.whats!==c.tel?'WhatsApp: '+c.whats+'\n':''}${c.email?'E-mail: '+c.email+'\n':''}${c.pi?'Médico responsável pelo estudo no centro: '+c.pi+'\n':''}
-Como funciona: ${MED.nome?'o(a) Dr(a). '+MED.nome:'seu médico'} está enviando seus dados clínicos para o centro avaliar se você pode participar. Você também pode ligar ou escrever para o centro, dizendo que foi encaminhado(a) para avaliação no estudo ${p.sigla||''}. A participação só acontece depois que você conversar com a equipe e assinar o termo de consentimento (TCLE).
-
-O que levar ao primeiro contato:
-${(p.levar||['Relatório médico e exames recentes']).map(x=>'• '+x).join('\n')}
-${p.fimSelecao?`\nAtenção: a seleção de pacientes para este estudo vai até ${fmtD(p.fimSelecao)}.`:''}`;
-    const pt=g('pt').value.replace(/\D/g,'');
-    const acts=[link(pt?'Enviar por WhatsApp ao paciente':'Compartilhar por WhatsApp',`https://wa.me/${pt?(pt.length<=11?'55'+pt:pt):''}?text=${encodeURIComponent(txt)}`),cbtn('Copiar orientação',txt)];
-    show('Orientação para o paciente','',txt,acts,'Você pode enviar pelo WhatsApp, copiar para o e-mail do paciente ou imprimir a partir do texto copiado.');
   };
 }
 
