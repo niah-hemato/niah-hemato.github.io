@@ -115,7 +115,7 @@ def novo(nct,doencas,ctfile):
     E=L('estudos.json');x={y['nct']:y for y in L(ctfile)['studies']}[nct]
     for d in doencas:
         e={'id':'ct-'+nct+('-'+d if len(doencas)>1 else ''),'doenca':d,'sigla':x['acr'],'titulo':x['titulo'],'fase':FASE(x['fase']) if x['tipo']=='INTERVENTIONAL' else 'Observacional','patrocinador':x['sponsor'],
-           'tipo':'Indústria' if x['classe']=='INDUSTRY' else 'Acadêmico','status':'Recrutando','registro':nct,'link':'https://clinicaltrials.gov/study/'+nct,'fimSelecao':'','crit':([{'k':'tipo_pc','t':'single','vals':['Mieloma múltiplo (inclui mieloma latente)']}] if d=='mm' else []),'estruturado':False,
+           'tipo':'Indústria' if x['classe']=='INDUSTRY' else 'Acadêmico','status':'Recrutando','registro':nct,'link':'https://clinicaltrials.gov/study/'+nct,'fimSelecao':'','crit':([{'k':'tipo_pc','t':'single','vals':['Mieloma múltiplo (inclui mieloma smoldering)']}] if d=='mm' else []),'estruturado':False,
            'incl':'','excl':'','centros':centros_ct(x),'encaminhar':ENC_CT,'levar':LEV.get(d,[])+[GERAL],'fonte':'ClinicalTrials.gov','fontes':[],'exemplo':False,'owner':None,'criado':TS,'eligCT':x['elig']}
         campos_ct(e,x);e['atualizado']=TS
         assert e['id'] not in {y['id'] for y in E},e['id'];E.append(e)
