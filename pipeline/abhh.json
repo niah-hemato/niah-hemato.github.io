@@ -1,5 +1,5 @@
 {
- "baixadoEm": "2026-12-21T13:12:39.008Z",
+ "baixadoEm": "2026-12-21T13:14:54.319Z",
  "total": 66,
  "recrutando": 21,
  "desconhecido": 0,
@@ -7,7 +7,9 @@
   {
    "chave": "7d84ed4",
    "registro": "NCT07222761",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase 3 aberto e randomizado da monoterapia com linvoseltamabe e linvoseltamabe mais carfilzomibe versus regimes de combinação do padrão de tratamento em participantes com mieloma múltiplo recorrente ou refratário",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -15,7 +17,9 @@
   {
    "chave": "a34b70a",
    "registro": "NCT06091865",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 3, Aberto e Randomizado, Comparando a Eficácia e Segurança do Odronextamab (REGN1979), um Anticorpo Biespecífico Anti-CD20 × Anti-CD3, em Combinação com CHOP (ODRO-CHOP) versus Rituximab em Combinação com CHOP (R-CHOP) em Participantes Não Tratados Anteriormente com Linfoma Difuso de Grandes Células B (DLBCL) (OLYMPIA-3).",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -23,7 +27,9 @@
   {
    "chave": "e1d2c1e",
    "registro": "NCT06499285",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 3, Randomizado, Duplo-cego e Controlado por Placebo para Avaliar a Eficácia e Segurança do Elritercepte (KER-050) para o Tratamento da Anemia Dependente de Transfusão em Participantes Adultos com Síndromes Mielodisplásicas (SMD) de Risco Muito Baixo, Baixo ou Intermediário (RENEW).",
+   "patologia": "Anemias, Síndromes Mielodisplásicas (SMD)",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -31,7 +37,9 @@
   {
    "chave": "c1be3f9",
    "registro": "NCT07518186",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "79635322MMY3002 (TRIlogy-5): Estudo fase 3, randomizado, para comparar JNJ-79635322 com teclistamabe em participantes da pesquisa com mieloma múltiplo recidivado ou refratário após 1 a 3 linhas prévias de tratamento, incluindo um anticorpo anti-CD38 e lenalidomida",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -39,7 +47,9 @@
   {
    "chave": "c6ae0d0",
    "registro": "NCT06911502",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um Estudo de Fase 3, Multicêntrico, Randomizado, Aberto, para Comparar a Eficácia e a Segurança de Golcadomida em Combinação com Rituximabe (Golca + R) Versus a Escolha do Investigador em Participantes com Linfoma Folicular Recidivado/Refratário (GOLSEEK-4)",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -47,7 +57,9 @@
   {
    "chave": "f2b53ce",
    "registro": "NCT06934967",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo aberto, de braço único, multicêntrico, de fase 3 para avaliar a farmacocinética, a segurança e a tolerabilidade de iptacopana em participantes pediátricos com HPN de 2 a <18 anos de idade",
+   "patologia": "Hemoglobinúria Paroxística Noturna (HPN)",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -55,7 +67,9 @@
   {
    "chave": "eb5fa4a",
    "registro": "NCT06439082",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase III, Multicêntrico, Randomizado, Controlado por Placebo e Duplo-Cego para Avaliar a Eficácia e Segurança de Crizanlizumabe (5 mg/kg) versus Placebo, com ou sem Terapia com Hidroxiureia/Hidroxicarbamida, em Pacientes Adolescentes e Adultos com Anemia Falciforme com Crises VasoOclusivas Frequentes",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -63,7 +77,9 @@
   {
    "chave": "9664650",
    "registro": "NCT07258511",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo fase 3, randomizado, para comparar JNJ-79635322 com um anticorpo biespecífico anti-BCMAxCD3 em participantes da pesquisa com mieloma múltiplo recidivado ou refratário que receberam pelo menos 3 linhas de terapia anteriores, incluindo um IP, um IMiD e um anticorpo anti-CD38",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -71,7 +87,9 @@
   {
    "chave": "d543cdd",
    "registro": "NCT06980480",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase 3, multicêntrico, randomizado, controlado, aberto, de grupo sequencial, para investigar a eficácia, a segurança e a tolerabilidade de Gammagard Liquid intravenoso (infusão de imunoglobulina, 10%) para profilaxia de infecção primária em comparação com profilaxia de infecção secundária em participantes adultos com mieloma múltiplo recebendo terapia com anticorpos biespecíficos direcionados ao antígeno de maturação de células B×CD3",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -79,7 +97,9 @@
   {
    "chave": "80b5dd0",
    "registro": "NCT07391657",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase III, Aberto, Randomizado, Multicêntrico Comparando AZD0120, uma Terapia de Células T com Receptor de Antígeno Quimérico (CAR-T) Autólogas com Duplo Alvo Direcionada a BCMA e CD19, Versus Regimes Padrão em Participantes com Mieloma Múltiplo Recidivado Refratário",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -87,7 +107,9 @@
   {
    "chave": "c2e3707",
    "registro": "NCT07277231",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 3, Aberto, Randomizado de Sonrotoclax (BGB-11417) mais Zanubrutinibe (BGB-3111) em Comparação com Venetoclax mais Acalabrutinibe em Participantes com Leucemia Linfocítica Crônica Não Tratada Previamente",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -95,7 +117,9 @@
   {
    "chave": "c0e3024",
    "registro": "NCT06846671",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 3, Aberto, Randomizado do BGB-16673 Comparado à Escolha do Investigador (Idelalisibe Mais Rituximabe ou Bendamustina Mais Rituximabe ou Retratamento com Venetoclax Mais Rituximabe) em Participantes com Leucemia Linfocítica Crônica ou Linfoma Linfocítico de Pequenas Células Previamente Expostos a ambos Inibidores de BTK e BCL2 (CaDAnCe-302).",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -103,7 +127,9 @@
   {
    "chave": "3e77e90",
    "registro": "NCT06973187",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo para avaliar a segurança e a eficácia do BGB-16673 em comparação com o Pirtobrutinibe em adultos com Leucemia Linfocítica Crônica ou Linfoma Linfocítico de Pequenas Células recidivante/refratário",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -111,7 +137,9 @@
   {
    "chave": "ffb574b",
    "registro": "NCT06824168",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase 2, aberto, multicêntrico e randomizado para avaliar a segurança e a eficácia de dois níveis de dose de quizartinibe como manutenção para participantes adultos com leucemia mieloide aguda FLT3-ITD (+) recém-diagnosticada em remissão completa",
+   "patologia": "Leucemia Mieloide Aguda (LMA)",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -119,7 +147,9 @@
   {
    "chave": "a3665af",
    "registro": "NCT04994717",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo fase 3, randomizado, controlado de blinatumomabe alternado com quimioterapia de baixa intensidade versus tratamento padrão para adultos com leucemia linfoblástica aguda de precursores de células B Philadelphia negativa recém-diagnosticada com período experimental de segurança",
+   "patologia": "Leucemia Linfoide Aguda (LLA)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -127,7 +157,9 @@
   {
    "chave": "9f2382f",
    "registro": "NCT04811560",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "75276617ALE1001 - Estudo de Fase 1/2, Primeiro em Humanos, do Inibidor de Menina-KMT2A (MLL1) Bleximenibe em Participantes da Pesquisa com Leucemia Aguda.",
+   "patologia": "Leucemia Mieloide Aguda (LMA)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -135,7 +167,9 @@
   {
    "chave": "6e923b1",
    "registro": "NCT06852222",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "75276617AML3001 - Um estudo de Fase 3 randomizado, duplo-cego, controlado por placebo, de Bleximenibe, Venetoclax e Azacitidina para o tratamento de participantes da pesquisa com leucemia mieloide aguda recém-diagnosticada com rearranjos KMT2A ou mutações NPM1 que não são elegíveis para quimioterapia intensiva.",
+   "patologia": "Leucemia Mieloide Aguda (LMA)",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -143,7 +177,9 @@
   {
    "chave": "50362dd",
    "registro": "NCT06101381",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Células CAR-T anti-CD19 para tratar a leucemia linfoide aguda B e o linfoma não Hodgkin B recidivado/refratário: estudo multicêntrico de fase 1/2 - HEMO-02-CART",
+   "patologia": "Leucemia Linfoide Aguda (LLA), Linfoma Não Hodgkin, Terapia Celular",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -151,7 +187,9 @@
   {
    "chave": "2458f1a",
    "registro": "NCT06717347",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo randomizado, aberto, multicêntrico, de Fase 3 de zilovertamabe vedotina (MK-2140) em combinação com R-CHP versus R-CHOP em participantes com linfoma difuso de grandes células B (LDGCB) não tratado previamente (waveLINE-010)",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -159,7 +197,9 @@
   {
    "chave": "4d909d8",
    "registro": "NCT03165734",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Protocolo PAC203/PAC303: PACIFICA. Estudo de Fase 3, Randomizado e Controlado de Pacritinibe Versus a Escolha do Médico em Pacientes com Mielofibrose Primária, Mielofibrose Pós-Policitemia Vera ou Mielofibrose Pós-Trombocitemia Essencial com Trombocitopenia Grave (contagem de plaquetas <50.000/µL)",
+   "patologia": "Mielofibrose",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -167,7 +207,9 @@
   {
    "chave": "fcbca84",
    "registro": "NCT05533775",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "CO43810 - Estudo de fase I/II, aberto, de grupo único e duas partes para avaliar a segurança, tolerabilidade, farmacocinética e atividade antitumoral de Glofitamabe em monoterapia e em combinação com quimioimunoterapia em participantes pediátricos e jovens adultos com Linfoma Não Hodgkin de células B maduras recidivante/refratário",
+   "patologia": "Linfomas, Linfomas em Crianças",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -175,7 +217,9 @@
   {
    "chave": "09e922c",
    "registro": "NCT05660395",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo em caráter aberto de Fase 1b para avaliar a farmacocinética e a segurança de loncastuximabe tesirina em pacientes com linfoma difuso de grandes células B recidivante ou refratário ou linfoma de células B de alto grau com insuficiência hepática",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -183,7 +227,9 @@
   {
    "chave": "c32bd63",
    "registro": "NCT04384484",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase 3 randomizado do loncastuximabe tesirina em combinação com rituximabe versus imunoquimioterapia em participantes com linfoma difuso de grandes células B (LDGCB) recidivado ou refratário (LOTIS-5)",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -191,7 +237,9 @@
   {
    "chave": "99b5e08",
    "registro": "NCT05952024",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "D8227C00002 - Estudo de fase II prospectivo, aberto, de grupo único, de acalabrutinibe e rituximabe em participantes idosos e/ou frágeis com linfoma difuso de grandes células B não tratados (ACRUE)",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -199,7 +247,9 @@
   {
    "chave": "4f57561",
    "registro": "NCT06356129",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um Estudo de Fase 3, Multicêntrico, Randomizado, Duplo-cego e Controlado por Placebo, que Compara a Eficácia e a Segurança de CC-99282 (Golcadomida) Mais Quimioterapia R-CHOP versus Placebo Mais Quimioterapia R-CHOP em Participantes com Linfoma Agressivo de Células B Não Tratado Anteriormente",
+   "patologia": "Linfomas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -207,7 +257,9 @@
   {
    "chave": "9d2ab3b",
    "registro": "NCT05730036",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "ESTUDO ABERTO, RANDOMIZADO, DE FASE 3 DE LINVOSELTAMABE (REGN5458; ANTICORPO BIESPECÍFICO ANTI-BCMA x ANTI-CD3) VERSUS A COMBINAÇÃO DE ELOTUZUMABE, POMALIDOMIDA E DEXAMETASONA (EPD), EM PACIENTES COM MIELOMA MÚLTIPLO RECIDIVANTE/REFRATÁRIO (LINKER-MM3)",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -215,7 +267,9 @@
   {
    "chave": "d05ddd8",
    "registro": "NCT05100862",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "BGB-3111-308: Um estudo fase 3, randomizado, aberto, multicêntrico de Zanubrutinibe (BGB-3111) e Anticorpos Anti-C20 em comparação com Lenalidomida e Rituximabe em Pacientes com Linfoma Folicular ou de Zona Marginal em recaída / refratários",
+   "patologia": "Linfoma Não Hodgkin, Linfomas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -223,7 +277,9 @@
   {
    "chave": "64d3908",
    "registro": "NCT05949684",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um Estudo Fase 3, Aberto, Randomizado para Comparar a Eficácia e a Segurança do Luspatercepte (ACE-536) versus Alfaepoetina para o Tratamento da Anemia Devido a Síndrome Mielodisplásica(SMD) com Índice de Pontuação de Prognóstico Internacional Revisado (IPSS-R) de Risco Muito Baixo, Baixo ou Intermediário em Participantes sem Tratamento Anterior de Agente Estimulador de Eritropoese (ESA) que são não Dependentes de Transfusão (NDT): O estudo ELEMENT-MDS",
+   "patologia": "Anemias, Síndromes Mielodisplásicas (SMD)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -231,7 +287,9 @@
   {
    "chave": "2078dda",
    "registro": "NCT05006716",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 1/2, aberto, de escalonamento e expansão da dose do BGB-16673, composto de ativação de degradação quimérica direcionado à Tirosina quinase de Bruton, em participantes com malignidades de células B.",
+   "patologia": "Linfoma Não Hodgkin, Linfomas",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "encerrado",
    "status": "recrutando"
@@ -239,7 +297,9 @@
   {
    "chave": "48821c3",
    "registro": "NCT04975997",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "ESTUDO MULTICÊNTRICO DE FASE 3, DE DOIS ESTÁGIOS, ABERTO, RANDOMIZADO PARA COMPARAÇÃO DE IBERDOMIDE, DARATUMUMABE E DEXAMETASONA (IBERDD) VERSUS DARATUMUMABE, BORTEZOMIBE E DEXAMETASONA (DVD) EM PACIENTES COM MIELOMA MÚLTIPLO RECORRENTE OU REFRATÁRIO (MMRR) (EXCALIBER-RRMM)  CC-220-MM-002",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -247,7 +307,9 @@
   {
    "chave": "31765b9",
    "registro": "NCT06208150",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 3, Randomizado Comparando Talquetamabe em Combinação com Pomalidomida (Tal-P), Talquetamabe em Combinação com Teclistamabe (Tal-Tec) e a Escolha do Investigador entre Elotuzumabe, Pomalidomida e Dexametasona (EPd) ou Pomalidomida, Bortezomibe e Dexametasona (PVd) em Participantes da Pesquisa com Mieloma Recidivado ou Refratário que receberam de 1 a 4 linhas de terapia anteriores, incluindo um Anticorpo anti-CD38 e Lenalidomida",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -255,7 +317,9 @@
   {
    "chave": "e4d1b89",
    "registro": "NCT04543591",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Protocolo ALXN1210-TMA-313: Estudo de fase 3, randomizado, duplo-cego, controlado por placebo, multicêntrico de ravulizumabe em participantes adultos e adolescentes que apresentam microangiopatia trombótica (MAT) após transplante de células-tronco hematopoiéticas (TCTH)",
+   "patologia": "Doenças Hemorrágicas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -263,7 +327,9 @@
   {
    "chave": "4870b8a",
    "registro": "NCT05471843",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo Fase 1/2, Multicêntrico, Braço único, Aberto para Avaliar a Eficácia, Segurança, e Farmacocinética do sonrotoclax inibidor de BCL2 em pacientes com Linfoma de Células de Manto Recidivado/Refratário",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -271,7 +337,9 @@
   {
    "chave": "1d765d2",
    "registro": "NCT06084936",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase III, aberto, multicêntrico, randomizado, para avaliar o glofitamabe como um agente único em comparação com a escolha do investigador em pacientes com linfoma de células do manto recidivante/refratário",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -279,7 +347,9 @@
   {
    "chave": "e24adc9",
    "registro": "NCT03571568",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo clínico de Fase 1/2a de BI-1206, um anticorpo monoclonal para CD32b (FcRIIB), em combinação com Rituximabe em participantes com linfoma não Hodgkin indolente de células B que recidivou ou é refratário ao Rituximabe",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -287,7 +357,9 @@
   {
    "chave": "4f6a8ac",
    "registro": "",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Características clínicas e laboratoriais dos portadores de linfoma da célula do manto no Brasil",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -295,7 +367,9 @@
   {
    "chave": "8085a8e",
    "registro": "NCT03930953",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "UM ESTUDO EM CARÁTER ABERTO, DE FASE 1/2, MULTICÊNTRICO, PARA AVALIAR A SEGURANÇA, A FARMACOCINÉTICA E A EFICÁCIA PRELIMINAR DE UMA PEQUENA MOLÉCULA ORALMENTE DISPONÍVEL, CC-99282, ISOLADAMENTE E EM COMBINAÇÃO COM AGENTES ANTI- LINFOMA EM INDIVÍDUOS COM LINFOMA NÃO HODGKIN RECIDIVADO OU REFRATÁRIO (LNH R/R)",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "encerrado",
    "status": "recrutando"
@@ -303,7 +377,9 @@
   {
    "chave": "c84b252",
    "registro": "NCT05011058",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo aberto de fase 2 de nanatinostat em combinação com valganciclovir em pacientes com linfomas recidivantes/refratários positivos para o vírus Epstein-Barr (EBV+) (NAVAL-1)",
+   "patologia": "Linfoma Não Hodgkin, Linfomas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -311,7 +387,9 @@
   {
    "chave": "632ca5c",
    "registro": "NCT05552976",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de Fase 3 para Avaliar a Mezigdomida (CC-92480/BMS-986348) em Combinação com Carfilzomibe e Dexametasona em Mieloma Múltiplo Recidivado ou Refratário: SUCCESSOR-2",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -319,7 +397,9 @@
   {
    "chave": "14ce4d8",
    "registro": "NCT05578976",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "M20-621 - Estudo de Fase 3, Randomizado, Aberto para Avaliar a Segurança e Eficácia de Epcoritamabe em Combinação com R-CHOP Comparado a R-CHOP em Indivíduos Recém-Diagnosticados com Linfoma Difuso de Grandes Células B (LDGCB)",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -327,7 +407,9 @@
   {
    "chave": "0010568",
    "registro": "NCT05705570",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "CARTHIAE-1Estudo Clínico Fase I com células T autólogas modificadas geneticamente para expressar receptor antigênico quimérico (CAR) para tratamento de pacientes com neoplasias linfoides B CD19 positivo refratárias ou recidivada.",
+   "patologia": "Terapia Celular",
+   "statusTexto": "Recrutando (aceitando pacientes)",
    "statusLista": "recrutando",
    "statusPagina": "recrutando",
    "status": "recrutando"
@@ -335,7 +417,9 @@
   {
    "chave": "a4b8288",
    "registro": "NCT04923893",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Cartitude 5 -Estudo fase 3, randomizado comparando Bortezomibe, Lenalidomida e Dexametasona (VRD), seguidos por Ciltacabtagene autoleucel (Cilta-cel), uma terapia de células T com receptor de antígeno quimérico (CAR-T), direcionado do BCMA versus VRD seguidos por Rd em pacientes com Mieloma Múltiplo recém diagnosticados e para os quais o transplante de células tronco hematopoiéticas autólogo não esta planejado como terapia inicial.",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -343,7 +427,9 @@
   {
    "chave": "c560b93",
    "registro": "NCT05409066",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Linfoma folicular recidivante/refratário: epcoritamabe em combinação com rituximabe e lenalidomida",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -351,7 +437,9 @@
   {
    "chave": "430ccef",
    "registro": "NCT04504825",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "CAEL-101-301 Estudo para avaliar a eficácia e segurança do CAEL-101 em pacientes com Amiloidose AL estágio IIIb.",
+   "patologia": "Amiloidose",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -359,7 +447,9 @@
   {
    "chave": "c66b152",
    "registro": "NCT05572515",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase 3, Randomizado, Comparando a Monoterapia com Teclistamabe versus Pomalidomida, Bortezomibe, Dexametasona (PVd) ou Carfilzomibe, Dexametasona (Kd) em Participantes da Pesquisa com Mieloma Múltiplo Recidivado ou Refratário que tenham recebido 1 a 3 linhas prévias de terapia, incluindo um Anticorpo Monoclonal Anti-CD38 e Lenalidomida",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -367,7 +457,9 @@
   {
    "chave": "c49026e",
    "registro": "NCT04504825",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo de fase 3, duplo-cego, multicêntrico para avaliar a eficácia e segurança do CAEL-101 e tratamento de discrasia de células plasmáticas versus placebo e tratamento de discrasia de células plasmáticas em pacientes com discrasia de células plasmáticas não tratados anteriormente com amiloidose AL de estágio IIIb de Mayo",
+   "patologia": "Amiloidose",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -375,7 +467,9 @@
   {
    "chave": "14933c2",
    "registro": "NCT04576156",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "GRN163LMYF3001 - Estudo de Fase 3 Randomizado, Aberto, para Avaliar Imetelstat (GRN163L) Versus Melhor Terapia Disponível (BAT) em Participantes da Pesquisa com Mielofibrose (MF) de Risco Intermediário 2 ou Alto Risco Recidivante/Refratária (R/R) a Inibidor de Janus Quinase (JAK)",
+   "patologia": "Neoplasias Mieloproliferativas",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -383,7 +477,9 @@
   {
    "chave": "0bc6a6f",
    "registro": "NCT05455320",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "MonumenTAL-3 - Estudo de Fase 3 Randomizado para Comparar Talquetamabe SC em Combinação com Daratumumabe SC e Pomalidomida (Tal-DP) ou Talquetamabe SC em Combinação com Daratumumabe SC (Tal-D) Versus Daratumumabe SC, Pomalidomida e Dexametasona (DPd) em Participantes da Pesquisa com Mieloma Múltiplo Recidivado ou Refratário que Receberam Pelo Menos 1 Linha Prévia de Tratamento",
+   "patologia": "Mieloma Múltiplo",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -391,7 +487,9 @@
   {
    "chave": "17d5a03",
    "registro": "NCT03662126",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Protocolo KRT-232-101: Um Estudo de Fase 2/3 Randomizado, Controlado e Aberto de KRT-232 em Participantes com Mielofibrose Primária (PMF), Pós-Policitemia Vera MF (Pós-PV-MF) Ou Pós-Trombocitemia Essencial MF (Pós-ET-MF) que são Recidivantes ou Refratários para Tratamento com Inibidor de Janus Kinase (JAK)",
+   "patologia": "Mielofibrose",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -399,7 +497,9 @@
   {
    "chave": "d06666e",
    "registro": "NCT04161885",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "ESTUDO DE FASE 3, RANDOMIZADO, ABERTO, VENETOCLAX EM ASSOCIAÇÃO COM AZACITIDINA PÓS-TRANSPLANTE ALOGÊNICO DE CÉLULAS-TRONCO EM COM LMA (VIALE-T)",
+   "patologia": "TMO",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -407,7 +507,9 @@
   {
    "chave": "25df888",
    "registro": "NCT04633187",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "UM ESTUDO RANDOMIZADO, DE FASE 2B, DUPLO-CEGO, CONTROLADO POR PLACEBO PARA AVALIAR OS EFEITOS DO EDP-938 EM RECEPTORES DE TRANSPLANTE DE CÉLULAS HEMATOPOIÉTICAS, COM INFECÇÃO AGUDA DO TRATO RESPIRATÓRIO SUPERIOR PELO VÍRUS SINCICIAL RESPIRATÓRIO",
+   "patologia": "TMO",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -415,7 +517,9 @@
   {
    "chave": "76d2045",
    "registro": "NCT05031780",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um Estudo Multicêntrico de Fase 2/3, Duplo-Cego, Randomizado, Controlado por Placebo para Avaliar a Segurança e a Eficácia de Mitapivate em Sujeitos com Doença Falciforme",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -423,7 +527,9 @@
   {
    "chave": "0a460f7",
    "registro": "NCT04958265",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo clínico para verificar o nível de segurança e eficácia de crovalimabe em crianças e adolescentes com síndrome hemolítico-urêmica atípica (SHUa)",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -431,7 +537,9 @@
   {
    "chave": "6ff61f3",
    "registro": "NCT04912869",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo que Avalia a Segurança, Farmacocinética, Farmacodinâmica e Eficácia de Crovalimabe para o Tratamento de Episódios Vaso-oclusivos Agudos não Complicados (VOE) em Participantes com Doença Falciforme (SCD)",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -439,7 +547,9 @@
   {
    "chave": "317ef8f",
    "registro": "NCT04861259",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo clínico para observar o nível de eficácia do crovalimabe em adultos e adolescentes com síndrome hemolítico-urêmica atípica (SHUa)",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -447,7 +557,9 @@
   {
    "chave": "908bd9d",
    "registro": "NCT05171647",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo randomizado, aberto, multicêntrico de fase III avaliando a eficácia e segurança de mosunetuzumabe em associação com polatuzumabe vedotina em comparação com rituximabe em associação com gencitabina mais oxaliplatina em participantes com linfoma não Hodgkin de células B agressivo recidivante ou refratário",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -455,7 +567,9 @@
   {
    "chave": "a892a1f",
    "registro": "NCT04182204",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um Estudo Fase III, Aberto, Multicêntrico, Randomizado Avaliando a Segurança e a Eficácia de Polatuzumabe Vedotina em Combinação com Rituximabe com Linfoma Difuso de Grandes Células B Recidivado/Refratário",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -463,7 +577,9 @@
   {
    "chave": "5072c90",
    "registro": "NCT05075824",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo clínico para avaliar a segurança e efetividade de crovalimabe na redução de crises de dor, também denominadas episódios vaso-oclusivos (VOE), em pessoas com doença falciforme (SCD)",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -471,7 +587,9 @@
   {
    "chave": "f826805",
    "registro": "NCT04432584",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Um estudo multicêntrico de fase III, randomizado, aberto, controlado por ativo avaliando a eficácia e a segurança de Crovalimabe Versus Eculizumabe em pacientes com hemoglobinúria Paroxística noturna (HPN) atualmente tratados com inibidores do complemento.",
+   "patologia": "Hemoglobinúria Paroxística Noturna (HPN)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -479,7 +597,9 @@
   {
    "chave": "0ee4545",
    "registro": "NCT04770779",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo avaliando eficácia e segurança de Mitapivat em alfa e beta talassemia dependente de transfusão (ENERGIZE-T)",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -487,7 +607,9 @@
   {
    "chave": "4213b8d",
    "registro": "NCT04770753",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo avaliando eficácia e segurança de Mitapivat em participantes com Alfa ou Beta talassemia não dependentes de Transfusao",
+   "patologia": "Anemias",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -495,7 +617,9 @@
   {
    "chave": "d2ec97c",
    "registro": "NCT05254743",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "LOXO-BTK-20030: Estudo de fase 3, aberto e randomizado de pirtobrutinibe (LOXO-305) em comparação com ibrutinibe em participantes com leucemia linfocítica crônica/linfoma linfocítico de pequenas células",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -503,7 +627,9 @@
   {
    "chave": "a9563f0",
    "registro": "NCT04964908",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Estudo CREEK Estudo retrospectivo multicêntrico para compreender as características clínicas, a via de tratamento e a utilização de recursos para participantes de pesquisa com leucemia linfocítica crônica",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -511,7 +637,9 @@
   {
    "chave": "11aa138",
    "registro": "NCT04712097",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Celestimo (GO42909) - Estudo de fase III, randomizado, aberto, multicêntrico para avaliar a segurança e eficácia de mosunetuzumabe em combinação com lenalidomida em comparação ao rituximabe em combinação com lenalidomida em pacientes com linfoma folicular após pelo menos uma linha de terapia sistêmica",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -519,7 +647,9 @@
   {
    "chave": "bc84e46",
    "registro": "NCT02952508",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "DCL-16-001 - Um estudo aberto fase 2, multicêntrico de CLR 131 em pacientes com malignidades selecionadas da célula-B (CLOVER-1) reincidentes ou refratárias (R/R) e coorte de expansão em pacientes com Macroglobulinemia de Waldenstrom (CLOVER-WaM).",
+   "patologia": "Macroglobulinemia de Waldenstrom",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -527,7 +657,9 @@
   {
    "chave": "ce8e8f7",
    "registro": "NCT04529772",
-   "titulo": "Apoiadores do Pilar Ciência",
+   "titulo": "Escalade (ACE-LY-312)- Estudo de fase 3, randomizado, duplo-cego, controlado por placebo, do acalabrutinibe em combinação com rituximabe, ciclofosfamida, doxorrubicina, vincristina e prednisona (R-CHOP) em participantes de ? 65 anos de idade com linfoma difuso de grandes células B de centro não germinativo não tratados previamente",
+   "patologia": "Linfoma Não Hodgkin",
+   "statusTexto": "Recrutamento Finalizado",
    "statusLista": "encerrado",
    "statusPagina": "encerrado",
    "status": "encerrado"
@@ -537,107 +669,128 @@
   {
    "chave": "7d84ed4",
    "registro": "NCT07222761",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de fase 3 aberto e randomizado da monoterapia com linvoseltamabe e linvoseltamabe mais carfilzomibe versus regimes de combinação do padrão de tratamento em participantes com mieloma múltiplo recorrente ou refratário",
+   "patologia": "Mieloma Múltiplo"
   },
   {
    "chave": "a34b70a",
    "registro": "NCT06091865",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de Fase 3, Aberto e Randomizado, Comparando a Eficácia e Segurança do Odronextamab (REGN1979), um Anticorpo Biespecífico Anti-CD20 × Anti-CD3, em Combinação com CHOP (ODRO-CHOP) versus Rituximab em Combinação com CHOP (R-CHOP) em Participantes Não Tratados Anteriormente com Linfoma Difuso de Grandes Células B (DLBCL) (OLYMPIA-3).",
+   "patologia": "Linfomas"
   },
   {
    "chave": "e1d2c1e",
    "registro": "NCT06499285",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de Fase 3, Randomizado, Duplo-cego e Controlado por Placebo para Avaliar a Eficácia e Segurança do Elritercepte (KER-050) para o Tratamento da Anemia Dependente de Transfusão em Participantes Adultos com Síndromes Mielodisplásicas (SMD) de Risco Muito Baixo, Baixo ou Intermediário (RENEW).",
+   "patologia": "Anemias, Síndromes Mielodisplásicas (SMD)"
   },
   {
    "chave": "c1be3f9",
    "registro": "NCT07518186",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "79635322MMY3002 (TRIlogy-5): Estudo fase 3, randomizado, para comparar JNJ-79635322 com teclistamabe em participantes da pesquisa com mieloma múltiplo recidivado ou refratário após 1 a 3 linhas prévias de tratamento, incluindo um anticorpo anti-CD38 e lenalidomida",
+   "patologia": "Mieloma Múltiplo"
   },
   {
    "chave": "c6ae0d0",
    "registro": "NCT06911502",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Um Estudo de Fase 3, Multicêntrico, Randomizado, Aberto, para Comparar a Eficácia e a Segurança de Golcadomida em Combinação com Rituximabe (Golca + R) Versus a Escolha do Investigador em Participantes com Linfoma Folicular Recidivado/Refratário (GOLSEEK-4)",
+   "patologia": "Linfomas"
   },
   {
    "chave": "f2b53ce",
    "registro": "NCT06934967",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo aberto, de braço único, multicêntrico, de fase 3 para avaliar a farmacocinética, a segurança e a tolerabilidade de iptacopana em participantes pediátricos com HPN de 2 a <18 anos de idade",
+   "patologia": "Hemoglobinúria Paroxística Noturna (HPN)"
   },
   {
    "chave": "eb5fa4a",
    "registro": "NCT06439082",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de Fase III, Multicêntrico, Randomizado, Controlado por Placebo e Duplo-Cego para Avaliar a Eficácia e Segurança de Crizanlizumabe (5 mg/kg) versus Placebo, com ou sem Terapia com Hidroxiureia/Hidroxicarbamida, em Pacientes Adolescentes e Adultos com Anemia Falciforme com Crises VasoOclusivas Frequentes",
+   "patologia": "Anemias"
   },
   {
    "chave": "d543cdd",
    "registro": "NCT06980480",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de fase 3, multicêntrico, randomizado, controlado, aberto, de grupo sequencial, para investigar a eficácia, a segurança e a tolerabilidade de Gammagard Liquid intravenoso (infusão de imunoglobulina, 10%) para profilaxia de infecção primária em comparação com profilaxia de infecção secundária em participantes adultos com mieloma múltiplo recebendo terapia com anticorpos biespecíficos direcionados ao antígeno de maturação de células B×CD3",
+   "patologia": "Mieloma Múltiplo"
   },
   {
    "chave": "80b5dd0",
    "registro": "NCT07391657",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de Fase III, Aberto, Randomizado, Multicêntrico Comparando AZD0120, uma Terapia de Células T com Receptor de Antígeno Quimérico (CAR-T) Autólogas com Duplo Alvo Direcionada a BCMA e CD19, Versus Regimes Padrão em Participantes com Mieloma Múltiplo Recidivado Refratário",
+   "patologia": "Mieloma Múltiplo"
   },
   {
    "chave": "c0e3024",
    "registro": "NCT06846671",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de Fase 3, Aberto, Randomizado do BGB-16673 Comparado à Escolha do Investigador (Idelalisibe Mais Rituximabe ou Bendamustina Mais Rituximabe ou Retratamento com Venetoclax Mais Rituximabe) em Participantes com Leucemia Linfocítica Crônica ou Linfoma Linfocítico de Pequenas Células Previamente Expostos a ambos Inibidores de BTK e BCL2 (CaDAnCe-302).",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)"
   },
   {
    "chave": "3e77e90",
    "registro": "NCT06973187",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Um estudo para avaliar a segurança e a eficácia do BGB-16673 em comparação com o Pirtobrutinibe em adultos com Leucemia Linfocítica Crônica ou Linfoma Linfocítico de Pequenas Células recidivante/refratário",
+   "patologia": "Leucemia Linfocítica Crônica (LLC)"
   },
   {
    "chave": "ffb574b",
    "registro": "NCT06824168",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de fase 2, aberto, multicêntrico e randomizado para avaliar a segurança e a eficácia de dois níveis de dose de quizartinibe como manutenção para participantes adultos com leucemia mieloide aguda FLT3-ITD (+) recém-diagnosticada em remissão completa",
+   "patologia": "Leucemia Mieloide Aguda (LMA)"
   },
   {
    "chave": "6e923b1",
    "registro": "NCT06852222",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "75276617AML3001 - Um estudo de Fase 3 randomizado, duplo-cego, controlado por placebo, de Bleximenibe, Venetoclax e Azacitidina para o tratamento de participantes da pesquisa com leucemia mieloide aguda recém-diagnosticada com rearranjos KMT2A ou mutações NPM1 que não são elegíveis para quimioterapia intensiva.",
+   "patologia": "Leucemia Mieloide Aguda (LMA)"
   },
   {
    "chave": "50362dd",
    "registro": "NCT06101381",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Células CAR-T anti-CD19 para tratar a leucemia linfoide aguda B e o linfoma não Hodgkin B recidivado/refratário: estudo multicêntrico de fase 1/2 - HEMO-02-CART",
+   "patologia": "Leucemia Linfoide Aguda (LLA), Linfoma Não Hodgkin, Terapia Celular"
   },
   {
    "chave": "2458f1a",
    "registro": "NCT06717347",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Um estudo randomizado, aberto, multicêntrico, de Fase 3 de zilovertamabe vedotina (MK-2140) em combinação com R-CHP versus R-CHOP em participantes com linfoma difuso de grandes células B (LDGCB) não tratado previamente (waveLINE-010)",
+   "patologia": "Linfomas"
   },
   {
    "chave": "fcbca84",
    "registro": "NCT05533775",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "CO43810 - Estudo de fase I/II, aberto, de grupo único e duas partes para avaliar a segurança, tolerabilidade, farmacocinética e atividade antitumoral de Glofitamabe em monoterapia e em combinação com quimioimunoterapia em participantes pediátricos e jovens adultos com Linfoma Não Hodgkin de células B maduras recidivante/refratário",
+   "patologia": "Linfomas, Linfomas em Crianças"
   },
   {
    "chave": "99b5e08",
    "registro": "NCT05952024",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "D8227C00002 - Estudo de fase II prospectivo, aberto, de grupo único, de acalabrutinibe e rituximabe em participantes idosos e/ou frágeis com linfoma difuso de grandes células B não tratados (ACRUE)",
+   "patologia": "Linfomas"
   },
   {
    "chave": "2078dda",
    "registro": "NCT05006716",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Estudo de Fase 1/2, aberto, de escalonamento e expansão da dose do BGB-16673, composto de ativação de degradação quimérica direcionado à Tirosina quinase de Bruton, em participantes com malignidades de células B.",
+   "patologia": "Linfoma Não Hodgkin, Linfomas"
   },
   {
    "chave": "4f6a8ac",
    "registro": "",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "Características clínicas e laboratoriais dos portadores de linfoma da célula do manto no Brasil",
+   "patologia": "Linfoma Não Hodgkin"
   },
   {
    "chave": "8085a8e",
    "registro": "NCT03930953",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "UM ESTUDO EM CARÁTER ABERTO, DE FASE 1/2, MULTICÊNTRICO, PARA AVALIAR A SEGURANÇA, A FARMACOCINÉTICA E A EFICÁCIA PRELIMINAR DE UMA PEQUENA MOLÉCULA ORALMENTE DISPONÍVEL, CC-99282, ISOLADAMENTE E EM COMBINAÇÃO COM AGENTES ANTI- LINFOMA EM INDIVÍDUOS COM LINFOMA NÃO HODGKIN RECIDIVADO OU REFRATÁRIO (LNH R/R)",
+   "patologia": "Linfoma Não Hodgkin"
   },
   {
    "chave": "0010568",
    "registro": "NCT05705570",
-   "titulo": "Apoiadores do Pilar Ciência"
+   "titulo": "CARTHIAE-1Estudo Clínico Fase I com células T autólogas modificadas geneticamente para expressar receptor antigênico quimérico (CAR) para tratamento de pacientes com neoplasias linfoides B CD19 positivo refratárias ou recidivada.",
+   "patologia": "Terapia Celular"
   }
  ]
 }
