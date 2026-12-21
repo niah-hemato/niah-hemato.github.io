@@ -28,13 +28,17 @@ if(!pos.length)throw new Error('nenhum estudo encontrado em buscar-index.php');
 const estudos=[];
 for(let n=0;n<pos.length;n++){
   const {chave,i}=pos[n];
-  const seg=txt(lista.slice(i,n+1<pos.length?pos[n+1].i:lista.length).replace(/^[^>]*>/,''));
+  const raw=lista.slice(i,n+1<pos.length?pos[n+1].i:lista.length);
+  const tituloLista=txt((raw.match(/^[^>]*>([\s\S]*?)<\/a>/)||['',''])[1]);
+  const patologia=txt((raw.match(/Patologia:([\s\S]*?)(<\/br>|<br|Status:)/i)||['',''])[1]).replace(/[,\s]+$/,'');
+  const stB=(raw.match(/Status:\s*<b[^>]*>([^<]+)</i)||['',''])[1];
+  const seg=stB||txt(raw.replace(/^[^>]*>/,''));
   let pag='',stPag='desconhecido',registro='',titulo='';
   try{pag=await get(BASE+'estudo-aberto.php?chave='+chave);const t=txt(pag);stPag=status(t);
     registro=(t.match(/NCT\s?\d{8}/i)||[''])[0].replace(/\s/g,'').toUpperCase();
-    const h=pag.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/i);titulo=h?txt(h[1]):''}catch(e){console.log('falha na página',chave,e.message)}
+  }catch(e){console.log('falha na página',chave,e.message)}
   const stLista=status(seg);
-  estudos.push({chave,registro,titulo:titulo||seg.slice(0,200),statusLista:stLista,statusPagina:stPag});
+  estudos.push({chave,registro,titulo:tituloLista||titulo,patologia,statusTexto:stB.trim(),statusLista:stLista,statusPagina:stPag});
   await sleep(500);
 }
 // Se uma fonte dá o mesmo status para todos os estudos, o texto vem de menu/filtro e não do estudo: ignorar essa fonte.
@@ -46,7 +50,7 @@ for(const e of estudos){
   e.status=(p==='recrutando'||l==='recrutando')?'recrutando':(p==='encerrado'||l==='encerrado')?'encerrado':'desconhecido';
 }
 console.log('status da página confiável:',okPag,'| status da lista confiável:',okLista);
-const abertos=estudos.filter(e=>e.status!=='encerrado').map(({chave,registro,titulo})=>({chave,registro,titulo}));
+const abertos=estudos.filter(e=>e.status!=='encerrado').map(({chave,registro,titulo,patologia})=>({chave,registro,titulo,patologia}));
 const out={baixadoEm:new Date().toISOString(),total:estudos.length,recrutando:estudos.filter(e=>e.status==='recrutando').length,
   desconhecido:estudos.filter(e=>e.status==='desconhecido').length,estudos,abertos};
 writeFileSync('pipeline/abhh.json',JSON.stringify(out,null,1));
