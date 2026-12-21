@@ -1,0 +1,23 @@
+name: Baixar ABHH
+on:
+  schedule:
+    - cron: '30 9 * * 1'   # segunda 06:30 (America/Sao_Paulo), depois do ClinicalTrials.gov e antes da atualização das 07:13
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node pipeline/abhh_node.mjs
+      - run: |
+          git config user.name "NIAH (GitHub Actions)"
+          git config user.email "actions@users.noreply.github.com"
+          git add pipeline/abhh.json pipeline/abhh_lista.html
+          git diff --cached --quiet || git commit -m "ABHH: download semanal ($(date -u +%F))"
+          git pull --rebase
+          git push
