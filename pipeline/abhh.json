@@ -1,0 +1,643 @@
+{
+ "baixadoEm": "2026-12-21T13:12:39.008Z",
+ "total": 66,
+ "recrutando": 21,
+ "desconhecido": 0,
+ "estudos": [
+  {
+   "chave": "7d84ed4",
+   "registro": "NCT07222761",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "a34b70a",
+   "registro": "NCT06091865",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "e1d2c1e",
+   "registro": "NCT06499285",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "c1be3f9",
+   "registro": "NCT07518186",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "c6ae0d0",
+   "registro": "NCT06911502",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "f2b53ce",
+   "registro": "NCT06934967",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "eb5fa4a",
+   "registro": "NCT06439082",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "9664650",
+   "registro": "NCT07258511",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "d543cdd",
+   "registro": "NCT06980480",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "80b5dd0",
+   "registro": "NCT07391657",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "c2e3707",
+   "registro": "NCT07277231",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "c0e3024",
+   "registro": "NCT06846671",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "3e77e90",
+   "registro": "NCT06973187",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "ffb574b",
+   "registro": "NCT06824168",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "a3665af",
+   "registro": "NCT04994717",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "9f2382f",
+   "registro": "NCT04811560",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "6e923b1",
+   "registro": "NCT06852222",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "50362dd",
+   "registro": "NCT06101381",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "2458f1a",
+   "registro": "NCT06717347",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "4d909d8",
+   "registro": "NCT03165734",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "fcbca84",
+   "registro": "NCT05533775",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "09e922c",
+   "registro": "NCT05660395",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "c32bd63",
+   "registro": "NCT04384484",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "99b5e08",
+   "registro": "NCT05952024",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "4f57561",
+   "registro": "NCT06356129",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "9d2ab3b",
+   "registro": "NCT05730036",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "d05ddd8",
+   "registro": "NCT05100862",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "64d3908",
+   "registro": "NCT05949684",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "2078dda",
+   "registro": "NCT05006716",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "encerrado",
+   "status": "recrutando"
+  },
+  {
+   "chave": "48821c3",
+   "registro": "NCT04975997",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "31765b9",
+   "registro": "NCT06208150",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "e4d1b89",
+   "registro": "NCT04543591",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "4870b8a",
+   "registro": "NCT05471843",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "1d765d2",
+   "registro": "NCT06084936",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "e24adc9",
+   "registro": "NCT03571568",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "4f6a8ac",
+   "registro": "",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "8085a8e",
+   "registro": "NCT03930953",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "encerrado",
+   "status": "recrutando"
+  },
+  {
+   "chave": "c84b252",
+   "registro": "NCT05011058",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "632ca5c",
+   "registro": "NCT05552976",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "14ce4d8",
+   "registro": "NCT05578976",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "0010568",
+   "registro": "NCT05705570",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "recrutando",
+   "statusPagina": "recrutando",
+   "status": "recrutando"
+  },
+  {
+   "chave": "a4b8288",
+   "registro": "NCT04923893",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "c560b93",
+   "registro": "NCT05409066",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "430ccef",
+   "registro": "NCT04504825",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "c66b152",
+   "registro": "NCT05572515",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "c49026e",
+   "registro": "NCT04504825",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "14933c2",
+   "registro": "NCT04576156",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "0bc6a6f",
+   "registro": "NCT05455320",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "17d5a03",
+   "registro": "NCT03662126",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "d06666e",
+   "registro": "NCT04161885",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "25df888",
+   "registro": "NCT04633187",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "76d2045",
+   "registro": "NCT05031780",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "0a460f7",
+   "registro": "NCT04958265",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "6ff61f3",
+   "registro": "NCT04912869",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "317ef8f",
+   "registro": "NCT04861259",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "908bd9d",
+   "registro": "NCT05171647",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "a892a1f",
+   "registro": "NCT04182204",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "5072c90",
+   "registro": "NCT05075824",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "f826805",
+   "registro": "NCT04432584",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "0ee4545",
+   "registro": "NCT04770779",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "4213b8d",
+   "registro": "NCT04770753",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "d2ec97c",
+   "registro": "NCT05254743",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "a9563f0",
+   "registro": "NCT04964908",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "11aa138",
+   "registro": "NCT04712097",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "bc84e46",
+   "registro": "NCT02952508",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  },
+  {
+   "chave": "ce8e8f7",
+   "registro": "NCT04529772",
+   "titulo": "Apoiadores do Pilar Ciência",
+   "statusLista": "encerrado",
+   "statusPagina": "encerrado",
+   "status": "encerrado"
+  }
+ ],
+ "abertos": [
+  {
+   "chave": "7d84ed4",
+   "registro": "NCT07222761",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "a34b70a",
+   "registro": "NCT06091865",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "e1d2c1e",
+   "registro": "NCT06499285",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "c1be3f9",
+   "registro": "NCT07518186",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "c6ae0d0",
+   "registro": "NCT06911502",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "f2b53ce",
+   "registro": "NCT06934967",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "eb5fa4a",
+   "registro": "NCT06439082",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "d543cdd",
+   "registro": "NCT06980480",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "80b5dd0",
+   "registro": "NCT07391657",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "c0e3024",
+   "registro": "NCT06846671",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "3e77e90",
+   "registro": "NCT06973187",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "ffb574b",
+   "registro": "NCT06824168",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "6e923b1",
+   "registro": "NCT06852222",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "50362dd",
+   "registro": "NCT06101381",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "2458f1a",
+   "registro": "NCT06717347",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "fcbca84",
+   "registro": "NCT05533775",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "99b5e08",
+   "registro": "NCT05952024",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "2078dda",
+   "registro": "NCT05006716",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "4f6a8ac",
+   "registro": "",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "8085a8e",
+   "registro": "NCT03930953",
+   "titulo": "Apoiadores do Pilar Ciência"
+  },
+  {
+   "chave": "0010568",
+   "registro": "NCT05705570",
+   "titulo": "Apoiadores do Pilar Ciência"
+  }
+ ]
+}
