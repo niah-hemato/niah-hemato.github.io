@@ -28,11 +28,11 @@ Se o download do ClinicalTrials.gov falhar, vier incompleto (`total` ≠ número
 6. `atualiza.py validar` precisa responder `ok`. Publicar no artefato só `estudos.json`, `encerrados.json`, `meta.json`, `pipeline/contatos_web.json` (se mudou) (data da última consulta, mostrada no topo do site) e, se mudou, `pipeline/ignorados.json` e `pipeline/revisados.json` (publish_files com `base_version` atual, obtida por `get_artifact`).
 7. Enviar ao usuário um resumo curto: quantos estudos abertos, novos (com nome e doença), encerrados (com motivo), divergências entre fontes e qualquer falha.
 
-## Revisão dos contatos nos sites das instituições (tarefa diária temporária, dez/2026)
+## Revisão dos contatos nos sites das instituições (tarefa temporária às segundas, a partir de dez/2026)
 
 Pedido do hematologista responsável: conferir, nos sites das próprias instituições, se cada estudo aparece, se os critérios batem e qual é o contato atual de pesquisa clínica, porque os contatos de encaminhamento parecem desatualizados. Fila em `pipeline/revisao_contatos.json` (109 instituições, ordenadas por número de estudos; os centros sem nome, como "Novartis Investigative Site", ficam de fora).
 
-Em cada execução, pegar as próximas `lote` (25) instituições com `status: "pendente"` e, para cada uma:
+Em cada execução, pegar as próximas `lote` (40) instituições com `status: "pendente"` e, para cada uma:
 1. Achar a página oficial de pesquisa clínica (WebSearch/WebFetch; preferir domínio da própria instituição, .gov.br ou .edu.br). Anotar `url`.
 2. Contato de encaminhamento: SÓ o e-mail e o telefone do próprio centro de pesquisa clínica (ex.: "pesquisa.clinica@…", "centrodepesquisa@…", "cpc@…", telefone do centro/unidade de pesquisa), publicados pela instituição. NUNCA usar e-mail ou telefone geral do hospital (SAC, ouvidoria, "contato@", central de atendimento, marcação de consultas, assessoria de imprensa), porque o encaminhamento pode se perder. Se o site só tiver contato geral, não gravar nada e anotar "só contato geral do hospital". Também nunca celular, e-mail pessoal ou gmail/yahoo; nunca inventar. Se a página tiver contato específico de um estudo (coordenador ou e-mail do estudo), usar esse para aquele estudo.
 3. Para cada par em `pares`, ver se o site lista o estudo (NCT, nome do estudo ou droga) e se os critérios publicados divergem dos do NIAH; anotar em `pares[].site` como `"listado"`, `"não listado"` ou `"sem lista pública de estudos"`, e em `pares[].obs` qualquer divergência relevante (não alterar critérios automaticamente: só relatar).
