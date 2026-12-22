@@ -54,6 +54,7 @@ def centros_ct(x):
 
 def campos_ct(e,x):
     e['ctLink']='https://clinicaltrials.gov/study/'+x['nct']
+    if x.get('classe'):e['patrocinadorTipo']=x['classe']
     e['contatoCentral']=[{'nome':c.get('name',''),'tel':c.get('phone',''),'email':c.get('email','')} for c in x['central']]
     e['responsaveis']=[{'nome':o.get('name',''),'afil':o.get('affiliation',''),'papel':o.get('role','')} for o in x['oficiais']]
     e['conclusaoPrevista']=fmtdate(x['fimPrim']);e['idadeCT']=' a '.join([v for v in [x['idadeMin'],x['idadeMax']] if v])
