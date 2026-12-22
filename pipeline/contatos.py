@@ -59,6 +59,18 @@ for e in E:
         k=chave(c);w=W.get(k) if k else None
         if not w:continue
         add=[]
+        # contato específico do estudo publicado no site da instituição: substitui tudo
+        es=(w.get('estudos') or {}).get(e.get('registro') or '') or (w.get('estudos') or {}).get(e['id'])
+        if es:
+            for f in ('email','tel','contato'):
+                if es.get(f):c[f]=es[f]
+            c['fonteContato']=es.get('fonte') or w.get('fonte','');n['web_estudo']+=1;continue
+        # contato institucional verificado no site da instituição (substitui=True): troca o que não veio do ClinicalTrials.gov nesta semana
+        if w.get('substitui') and not (c.get('fonteContato','').startswith('ClinicalTrials.gov') and not c.get('fonteContato','').startswith('ClinicalTrials.gov; Reaproveitado')):
+            for f,lab in (('email','e-mail'),('tel','telefone')):
+                if w.get(f) and c.get(f)!=w[f]:c[f]=w[f];add.append(lab)
+            if add or w.get('email') or w.get('tel'):c['fonteContato']=w['fonte'];n['web_inst']+=1
+            continue
         if not c.get('email') and w.get('email'):c['email']=w['email'];add.append('e-mail')
         if not c.get('tel') and w.get('tel'):c['tel']=w['tel'];add.append('telefone')
         if add:c['fonteContato']=(c.get('fonteContato','')+'; ' if c.get('fonteContato') else '')+' e '.join(add)+': '+w['fonte'];n['web']+=1

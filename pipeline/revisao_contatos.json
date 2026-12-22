@@ -1,0 +1,3724 @@
+{
+ "criado": "2026-12-22",
+ "lote": 25,
+ "instituicoes": [
+  {
+   "inst": "hc_fmusp",
+   "nomes": [
+    "Hospital das Clínicas da Faculdade de Medicina da USP - HCFMUSP",
+    "HC da FMUSP Hospital das Clínicas São Paulo",
+    "University of Sao Paulo Medical School",
+    "Hospital das Clinicas FMUSP ( Site 1502)",
+    "Hospital das Clinicas da Faculdade de Medicina da Universidade de Sao Paulo- Site Number : 0760003",
+    "Hcfmusp Pesquisa Clinica Do Servico de Hematologia E Terapia Celular",
+    "Instituto de Ortopedia e Traumatologia do Hospital das Clinicas da Faculdade de Medicina da Universidade de São Paulo",
+    "Hospital das Clinicas da Faculdade de Medicina da Universidade de Sao Paulo- Site Number : 0760004",
+    "Hospital Das Clinicas Da Faculdade De Medicina Da Universidade De Sao Paulo",
+    "Hospital das Clínicas da Faculdade de Medicina da Universidade de São Paulo",
+    "Hospital Das Clinicas Da Faculdade de Medicina Da U S P",
+    "Hospital das Clinicas - USP Endereco",
+    "Hospital das Clínicas da Faculdade de Medicina da USP",
+    "Clinical Hospital of Medicine School at Sao Paulo University",
+    "Hospital Das Clinicas Da Faculdade De Medicina Da USP",
+    "Hospital das Clínicas da Faculdade de Medicina da Universidade de São Paulo (HC-FMUSP)",
+    "Hospital da Clinicas da Faculdade de Medicina da USP",
+    "Hospital das Clinicas FMUSP-Pesquisa Clínica Hematologia ( Site 0303)",
+    "Hospital das Clínicas da FMUSP",
+    "Hospital das Clínicas da FMUSP (HC-FMUSP)",
+    "Universidade de Sao Paulo (USP) - Hospital das Clinicas da Faculdade de Medicina (HCFMUSP)",
+    "Hospital das Clínicas da FMUSP (ICESP)"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT04910685",
+     "i": 0,
+     "estudo": "Elenestinibe (BLU-263) vs. placebo na mastocitose sistêmica indolente ou smolder",
+     "registro": "NCT04910685"
+    },
+    {
+     "id": "ct-NCT06612268",
+     "i": 2,
+     "estudo": "Hibiscus 2",
+     "registro": "NCT06612268"
+    },
+    {
+     "id": "ct-NCT02848274",
+     "i": 0,
+     "estudo": "Estudo observacional de fatores prognósticos na micose fungoide/síndrome de Séza",
+     "registro": "NCT02848274"
+    },
+    {
+     "id": "ct-NCT07519772",
+     "i": 2,
+     "estudo": "WaveSpan-008",
+     "registro": "NCT07519772"
+    },
+    {
+     "id": "ct-NCT07086976",
+     "i": 2,
+     "estudo": "LUMINA 3",
+     "registro": "NCT07086976"
+    },
+    {
+     "id": "ct-NCT06697184-linf",
+     "i": 0,
+     "estudo": "Novos esquemas de escalonamento de dose do sonrotoclax — coorte de linfoma do ma",
+     "registro": "NCT06697184"
+    },
+    {
+     "id": "ct-NCT06697184-llc",
+     "i": 0,
+     "estudo": "Novos esquemas de escalonamento de dose do sonrotoclax — coorte de LLC sem trata",
+     "registro": "NCT06697184"
+    },
+    {
+     "id": "ct-NCT05629130",
+     "i": 0,
+     "estudo": "EHCO",
+     "registro": "NCT05629130"
+    },
+    {
+     "id": "ct-NCT07285460",
+     "i": 2,
+     "estudo": "ATLAS-KIDS",
+     "registro": "NCT07285460"
+    },
+    {
+     "id": "ct-NCT07194070",
+     "i": 1,
+     "estudo": "GERANIUM",
+     "registro": "NCT07194070"
+    },
+    {
+     "id": "ct-NCT06003387",
+     "i": 0,
+     "estudo": "Terapia gênica etranacogeno dezaparvoveque (CSL222) em adultos com hemofilia B e",
+     "registro": "NCT06003387"
+    },
+    {
+     "id": "ct-NCT05037760",
+     "i": 4,
+     "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
+     "registro": "NCT05037760"
+    },
+    {
+     "id": "ct-NCT05776069",
+     "i": 2,
+     "estudo": "VGA039 em voluntários sadios e pacientes com doença de von Willebrand (VIVID, fa",
+     "registro": "NCT05776069"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 3,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 14,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT05912517",
+     "i": 4,
+     "estudo": "AZALEA",
+     "registro": "NCT05912517"
+    },
+    {
+     "id": "ct-NCT07115004",
+     "i": 3,
+     "estudo": "VIVID-6",
+     "registro": "NCT07115004"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 11,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "ct-NCT04728893-linf",
+     "i": 0,
+     "estudo": "Nemtabrutinibe em linfomas B recidivados/refratários (manto, zona marginal, foli",
+     "registro": "NCT04728893"
+    },
+    {
+     "id": "ct-NCT04728893-llc",
+     "i": 0,
+     "estudo": "Nemtabrutinibe na LLC/LLPC recidivada/refratária (MK-1026-003)",
+     "registro": "NCT04728893"
+    },
+    {
+     "id": "abhh-3e77e90",
+     "i": 0,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    },
+    {
+     "id": "abhh-2458f1a",
+     "i": 0,
+     "estudo": "waveLINE-010",
+     "registro": "NCT06717347"
+    },
+    {
+     "id": "abhh-50362dd-lla",
+     "i": 2,
+     "estudo": "CARTHEDRALL-01 (LLA)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "abhh-50362dd-linf",
+     "i": 2,
+     "estudo": "CARTHEDRALL-01 (LNH)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 7,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 8,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    },
+    {
+     "id": "ct-NCT05429632",
+     "i": 2,
+     "estudo": "MO-TRANS",
+     "registro": "NCT05429632"
+    },
+    {
+     "id": "abhh-c6ae0d0",
+     "i": 0,
+     "estudo": "GOLSEEK-4",
+     "registro": "NCT06911502"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "einstein",
+   "nomes": [
+    "Hospital Israelita Albert Einstein",
+    "Sociedade Beneficente Israelita Brasileira Hospital Albert Einstein",
+    "Albert Einstein Sociedade Beneficente Israelita Brasiliera",
+    "Instituto Israelita de Ensino e Pesquisa Albert Einstein"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 0,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "abhh-99b5e08",
+     "i": 0,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    },
+    {
+     "id": "ct-NCT03571568",
+     "i": 3,
+     "estudo": "BI-1206 (anti-FcγRIIB) + rituximabe, com ou sem acalabrutinibe, no linfoma B ind",
+     "registro": "NCT03571568"
+    },
+    {
+     "id": "ct-NCT06634589-linf",
+     "i": 3,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "ct-NCT06634589-llc",
+     "i": 3,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 0,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT05037760",
+     "i": 2,
+     "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
+     "registro": "NCT05037760"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 4,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "ct-NCT07104032",
+     "i": 2,
+     "estudo": "IGNITE",
+     "registro": "NCT07104032"
+    },
+    {
+     "id": "abhh-0010568-lla",
+     "i": 0,
+     "estudo": "CARTHIAE-1 (LLA)",
+     "registro": "NCT05705570"
+    },
+    {
+     "id": "abhh-0010568-linf",
+     "i": 0,
+     "estudo": "CARTHIAE-1 (linfoma)",
+     "registro": "NCT05705570"
+    },
+    {
+     "id": "abhh-0010568-llc",
+     "i": 0,
+     "estudo": "CARTHIAE-1 (LLC)",
+     "registro": "NCT05705570"
+    },
+    {
+     "id": "ct-NCT07555938",
+     "i": 2,
+     "estudo": "CEVOLUTION",
+     "registro": "NCT07555938"
+    },
+    {
+     "id": "ct-NCT06615479",
+     "i": 2,
+     "estudo": "BMS-986393 (CAR-T anti-GPRC5D) vs. esquemas padrão no mieloma após 1 a 3 linhas,",
+     "registro": "NCT06615479"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 0,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    },
+    {
+     "id": "abhh-c2e3707",
+     "i": 0,
+     "estudo": "BGB-11417-304",
+     "registro": "NCT07277231"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 6,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    },
+    {
+     "id": "abhh-8085a8e",
+     "i": 0,
+     "estudo": "CC-99282-NHL-001",
+     "registro": "NCT03930953"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "idor_sp",
+   "nomes": [
+    "Instituto D'Or de Pesquisa e Ensino",
+    "IDOR - Regional Sao Paulo",
+    "Instituto D'Or de Pesquisa e Ensino (IDOR)",
+    "Instituto D'Or Pesquisa e Ensino",
+    "Instituto Dor de Pesquisa E Ensino Sao Paulo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 1,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "ct-NCT06500884",
+     "i": 4,
+     "estudo": "Talisman",
+     "registro": "NCT06500884"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 9,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 15,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "abhh-9664650",
+     "i": 1,
+     "estudo": "TRIlogy-4",
+     "registro": "NCT07258511"
+    },
+    {
+     "id": "abhh-d543cdd",
+     "i": 1,
+     "estudo": "TAK-339-3001",
+     "registro": "NCT06980480"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 1,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "abhh-f2b53ce",
+     "i": 1,
+     "estudo": "APARNA",
+     "registro": "NCT06934967"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 5,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "ct-NCT06615479",
+     "i": 1,
+     "estudo": "BMS-986393 (CAR-T anti-GPRC5D) vs. esquemas padrão no mieloma após 1 a 3 linhas,",
+     "registro": "NCT06615479"
+    },
+    {
+     "id": "abhh-c2e3707",
+     "i": 1,
+     "estudo": "BGB-11417-304",
+     "registro": "NCT07277231"
+    },
+    {
+     "id": "ct-NCT04811560-lma",
+     "i": 3,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-lla",
+     "i": 3,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-nmp",
+     "i": 3,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 5,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    },
+    {
+     "id": "abhh-c6ae0d0",
+     "i": 1,
+     "estudo": "GOLSEEK-4",
+     "registro": "NCT06911502"
+    },
+    {
+     "id": "abhh-8085a8e",
+     "i": 3,
+     "estudo": "CC-99282-NHL-001",
+     "registro": "NCT03930953"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "accamargo",
+   "nomes": [
+    "Fundacao Antonio Prudente A C Camargo Cancer Center",
+    "A.C. Camargo Cancer Center",
+    "AC Camargo Cancer Center",
+    "Hospital A. C. Camargo",
+    "A. C. Camargo Cancer Center"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07665450",
+     "i": 2,
+     "estudo": "TRIlogy-7",
+     "registro": "NCT07665450"
+    },
+    {
+     "id": "ct-NCT03571568",
+     "i": 2,
+     "estudo": "BI-1206 (anti-FcγRIIB) + rituximabe, com ou sem acalabrutinibe, no linfoma B ind",
+     "registro": "NCT03571568"
+    },
+    {
+     "id": "abhh-a34b70a",
+     "i": 1,
+     "estudo": "OLYMPIA-3",
+     "registro": "NCT06091865"
+    },
+    {
+     "id": "abhh-9664650",
+     "i": 0,
+     "estudo": "TRIlogy-4",
+     "registro": "NCT07258511"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 13,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "abhh-e1d2c1e",
+     "i": 1,
+     "estudo": "RENEW",
+     "registro": "NCT06499285"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 4,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "abhh-80b5dd0",
+     "i": 0,
+     "estudo": "DURGA-4",
+     "registro": "NCT07391657"
+    },
+    {
+     "id": "abhh-7d84ed4",
+     "i": 0,
+     "estudo": "LINKER-MM5",
+     "registro": "NCT07222761"
+    },
+    {
+     "id": "ct-NCT06615479",
+     "i": 0,
+     "estudo": "BMS-986393 (CAR-T anti-GPRC5D) vs. esquemas padrão no mieloma após 1 a 3 linhas,",
+     "registro": "NCT06615479"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 4,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    },
+    {
+     "id": "ct-NCT04811560-lma",
+     "i": 4,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-lla",
+     "i": 4,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-nmp",
+     "i": 4,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "inca",
+   "nomes": [
+    "Instituto Nacional de Câncer (INCA)",
+    "Instituto Nacional de Cancer",
+    "Instituto Nacional de Cancer, Brazil",
+    "Instituto Nacional de Cancer Jose Alencar Gomes da Silva",
+    "Instituto Nacional de Câncer - INCA ( Site 2201)",
+    "Instituto Nacional do Cancer Jose Alencar Gomes da Silva INCA ( Site 0300)",
+    "Ministerio da Saude Instituto Nacional do Cancer"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "abhh-ffb574b",
+     "i": 4,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "ct-NCT06299462",
+     "i": 0,
+     "estudo": "Ciclofosfamida pós-transplante + ATG no TCTH aparentado e não aparentado HLA-com",
+     "registro": "NCT06299462"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 6,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT07810530",
+     "i": 0,
+     "estudo": "Enxaguatório à base de copaíba + laser de baixa potência na prevenção de mucosit",
+     "registro": "NCT07810530"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 7,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT06136559",
+     "i": 3,
+     "estudo": "Nemtabrutinibe vs. ibrutinibe ou acalabrutinibe na LLC/LLPC em 1ª linha",
+     "registro": "NCT06136559"
+    },
+    {
+     "id": "ct-NCT04728893-linf",
+     "i": 1,
+     "estudo": "Nemtabrutinibe em linfomas B recidivados/refratários (manto, zona marginal, foli",
+     "registro": "NCT04728893"
+    },
+    {
+     "id": "ct-NCT04728893-llc",
+     "i": 1,
+     "estudo": "Nemtabrutinibe na LLC/LLPC recidivada/refratária (MK-1026-003)",
+     "registro": "NCT04728893"
+    },
+    {
+     "id": "abhh-3e77e90",
+     "i": 1,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    },
+    {
+     "id": "ct-NCT04811560-lma",
+     "i": 1,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-lla",
+     "i": 1,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-nmp",
+     "i": 1,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT06071637",
+     "i": 0,
+     "estudo": "Laser de baixa potência na prevenção de mucosite oral e dor orofaríngea no TCTH ",
+     "registro": "NCT06071637"
+    },
+    {
+     "id": "ct-NCT06071637",
+     "i": 1,
+     "estudo": "Laser de baixa potência na prevenção de mucosite oral e dor orofaríngea no TCTH ",
+     "registro": "NCT06071637"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "bp",
+   "nomes": [
+    "A Beneficência Portuguesa de São Paulo",
+    "BP – A Beneficência Portuguesa de São Paulo",
+    "Hospital Beneficencia Portuguesa de Sao Paulo",
+    "A Beneficencia Portuguesa de Sao Paulo, Oncology House",
+    "Real E Benemérita Associação Portuguesa de São Paulo",
+    "Beneficencia Portuguesa de Sao Paulo",
+    "A Beneficencia Portuguesa de Sao Paulo, BP Mirante",
+    "Hospital BP",
+    "BP - A Beneficência Portuguesa de São Paulo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06342115",
+     "i": 0,
+     "estudo": "CLEMENT",
+     "registro": "NCT06342115"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 7,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT05037760",
+     "i": 3,
+     "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
+     "registro": "NCT05037760"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 9,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 2,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "abhh-f2b53ce",
+     "i": 2,
+     "estudo": "APARNA",
+     "registro": "NCT06934967"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 7,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "ct-NCT05744921",
+     "i": 1,
+     "estudo": "ACCESS-EXT",
+     "registro": "NCT05744921"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 10,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 2,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    },
+    {
+     "id": "abhh-c1be3f9",
+     "i": 1,
+     "estudo": "TRIlogy-5",
+     "registro": "NCT07518186"
+    },
+    {
+     "id": "abhh-50362dd-lla",
+     "i": 3,
+     "estudo": "CARTHEDRALL-01 (LLA)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "abhh-50362dd-linf",
+     "i": 3,
+     "estudo": "CARTHEDRALL-01 (LNH)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 6,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "unicamp",
+   "nomes": [
+    "Hemocentro UNICAMP",
+    "Hemocentro Unicamp",
+    "Hemocentro Da UNICAMP",
+    "Universidade Estadual de Campinas (UNICAMP)- Site Number : 0760001",
+    "State University of Campinas Joao Bennini",
+    "UNICAMP Universidade Estadual de Campinas",
+    "emocentro UNICAMP (Centro de Hematologia e Hemoterapia da UNICAMP), University of Campinas (UNICAMP)",
+    "Hemocentro da Unicamp",
+    "Unicamp"
+   ],
+   "cidades": [
+    "Distrito de Barão Geraldo - Campinas/SP",
+    "Campinas/SP",
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06612268",
+     "i": 1,
+     "estudo": "Hibiscus 2",
+     "registro": "NCT06612268"
+    },
+    {
+     "id": "ct-NCT06379789",
+     "i": 1,
+     "estudo": "BEYOND-9",
+     "registro": "NCT06379789"
+    },
+    {
+     "id": "ct-NCT07416604",
+     "i": 1,
+     "estudo": "ZEBRHA 2",
+     "registro": "NCT07416604"
+    },
+    {
+     "id": "ct-NCT07285460",
+     "i": 0,
+     "estudo": "ATLAS-KIDS",
+     "registro": "NCT07285460"
+    },
+    {
+     "id": "ct-NCT07194070",
+     "i": 0,
+     "estudo": "GERANIUM",
+     "registro": "NCT07194070"
+    },
+    {
+     "id": "ct-NCT06003387",
+     "i": 1,
+     "estudo": "Terapia gênica etranacogeno dezaparvoveque (CSL222) em adultos com hemofilia B e",
+     "registro": "NCT06003387"
+    },
+    {
+     "id": "ct-NCT05776069",
+     "i": 1,
+     "estudo": "VGA039 em voluntários sadios e pacientes com doença de von Willebrand (VIVID, fa",
+     "registro": "NCT05776069"
+    },
+    {
+     "id": "ct-NCT07416526",
+     "i": 0,
+     "estudo": "ZEBRHA 1",
+     "registro": "NCT07416526"
+    },
+    {
+     "id": "ct-NCT07115004",
+     "i": 2,
+     "estudo": "VIVID-6",
+     "registro": "NCT07115004"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 2,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "abhh-50362dd-lla",
+     "i": 1,
+     "estudo": "CARTHEDRALL-01 (LLA)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "abhh-50362dd-linf",
+     "i": 1,
+     "estudo": "CARTHEDRALL-01 (LNH)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "ct-NCT05429632",
+     "i": 3,
+     "estudo": "MO-TRANS",
+     "registro": "NCT05429632"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "erasto",
+   "nomes": [
+    "Hospital Erasto Gaertner",
+    "Hospital Erasto Gaertner ( Site 1503)",
+    "Hospital Erasto Gaertner- Liga Paranaense de Combate ao Cancer",
+    "Liga Paranaense de Combate ao Câncer - Hospital Erasto Gaertner",
+    "Hospital Erasto Gaertner ( Site 2212)",
+    "Liga Paranaense de Combate Ao Cancer - Hospital Erasto Gaertner",
+    "Hospital Erasto Gaertner - Liga Paranaense de Combate ao Câncer"
+   ],
+   "cidades": [
+    "Curitiba/PR",
+    "Curicica/RJ"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 8,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "abhh-fcbca84",
+     "i": 1,
+     "estudo": "iMATRIX-GLO",
+     "registro": "NCT05533775"
+    },
+    {
+     "id": "abhh-ffb574b",
+     "i": 7,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "ct-NCT07519772",
+     "i": 0,
+     "estudo": "WaveSpan-008",
+     "registro": "NCT07519772"
+    },
+    {
+     "id": "ct-NCT06500884",
+     "i": 2,
+     "estudo": "Talisman",
+     "registro": "NCT06500884"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 3,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 0,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "ct-NCT06136559",
+     "i": 0,
+     "estudo": "Nemtabrutinibe vs. ibrutinibe ou acalabrutinibe na LLC/LLPC em 1ª linha",
+     "registro": "NCT06136559"
+    },
+    {
+     "id": "ct-NCT05744921",
+     "i": 0,
+     "estudo": "ACCESS-EXT",
+     "registro": "NCT05744921"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 4,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "ct-NCT05429632",
+     "i": 0,
+     "estudo": "MO-TRANS",
+     "registro": "NCT05429632"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "famerp",
+   "nomes": [
+    "Funfarme Sjrp",
+    "Fundação Faculdade Regional de Medicina de São José do Rio Preto-Centro Integrado de Pesquisa ( Site 1267)",
+    "Fundação Faculdade Regional de Medicina de São José do Rio Preto (Hospital de Base)",
+    "Fundação Faculdade Regional de Medicina de São José do Rio Preto- Site Number : 0760001",
+    "Fundacao Faculdade Regional de Medicina de Sao Jose Do Rio Preto",
+    "Fundacao Faculdade Regional de Medicina de Sao Jose do Rio Preto"
+   ],
+   "cidades": [
+    "São José do Rio Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07665450",
+     "i": 1,
+     "estudo": "TRIlogy-7",
+     "registro": "NCT07665450"
+    },
+    {
+     "id": "ct-NCT06395103-lla",
+     "i": 2,
+     "estudo": "Zilovertamabe vedotina em crianças e adultos jovens com LLA de precursor B (MK-9",
+     "registro": "NCT06395103"
+    },
+    {
+     "id": "ct-NCT06395103-linf",
+     "i": 2,
+     "estudo": "Zilovertamabe vedotina em crianças e adultos jovens com LDGCB ou linfoma de Burk",
+     "registro": "NCT06395103"
+    },
+    {
+     "id": "abhh-ffb574b",
+     "i": 5,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "ct-NCT06975865",
+     "i": 3,
+     "estudo": "LIBRA",
+     "registro": "NCT06975865"
+    },
+    {
+     "id": "ct-NCT06634589-linf",
+     "i": 2,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "ct-NCT06634589-llc",
+     "i": 2,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "abhh-e1d2c1e",
+     "i": 0,
+     "estudo": "RENEW",
+     "registro": "NCT06499285"
+    },
+    {
+     "id": "ct-NCT05431088",
+     "i": 0,
+     "estudo": "Osivelotor na doença falciforme em adultos e adolescentes (fase 2/3)",
+     "registro": "NCT05431088"
+    },
+    {
+     "id": "abhh-c1be3f9",
+     "i": 0,
+     "estudo": "TRIlogy-5",
+     "registro": "NCT07518186"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hcpa",
+   "nomes": [
+    "Hospital de Clinicas de Porto Alegre ( Site 1265)",
+    "Hospital de Clínicas de Porto Alegre",
+    "Hospital de Clinicas de Porto Alegre",
+    "Hospital de Clinicas de Porto Alegre (HCPA) - PPDS",
+    "Hospital de Clínicas de Porto Alegre, Centro de Pesquisa Clinica"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06395103-lla",
+     "i": 0,
+     "estudo": "Zilovertamabe vedotina em crianças e adultos jovens com LLA de precursor B (MK-9",
+     "registro": "NCT06395103"
+    },
+    {
+     "id": "ct-NCT06395103-linf",
+     "i": 0,
+     "estudo": "Zilovertamabe vedotina em crianças e adultos jovens com LDGCB ou linfoma de Burk",
+     "registro": "NCT06395103"
+    },
+    {
+     "id": "ct-NCT03571568",
+     "i": 1,
+     "estudo": "BI-1206 (anti-FcγRIIB) + rituximabe, com ou sem acalabrutinibe, no linfoma B ind",
+     "registro": "NCT03571568"
+    },
+    {
+     "id": "abhh-ffb574b",
+     "i": 2,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "abhh-a34b70a",
+     "i": 0,
+     "estudo": "OLYMPIA-3",
+     "registro": "NCT06091865"
+    },
+    {
+     "id": "ct-NCT05037760",
+     "i": 0,
+     "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
+     "registro": "NCT05037760"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 4,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT05319353",
+     "i": 2,
+     "estudo": "Maribavir no tratamento do CMV em crianças e adolescentes transplantados",
+     "registro": "NCT05319353"
+    },
+    {
+     "id": "ct-NCT07104032",
+     "i": 0,
+     "estudo": "IGNITE",
+     "registro": "NCT07104032"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 4,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "nove_julho",
+   "nomes": [
+    "Hospital Nove de Julho / DASA",
+    "Hospital Nove de Julho /ID# 243658",
+    "Hospital Nove de Julho",
+    "Centro de Pesquisa Clínica - Hospital Nove de Julho",
+    "Hospital 9 De Julho ( Site 2206)",
+    "Hospital 9 de Julho (Rede Americas/DASA)"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 5,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "ct-NCT04895436",
+     "i": 0,
+     "estudo": "ReVenG",
+     "registro": "NCT04895436"
+    },
+    {
+     "id": "abhh-99b5e08",
+     "i": 2,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 1,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "ct-NCT06136559",
+     "i": 2,
+     "estudo": "Nemtabrutinibe vs. ibrutinibe ou acalabrutinibe na LLC/LLPC em 1ª linha",
+     "registro": "NCT06136559"
+    },
+    {
+     "id": "ct-NCT07429266",
+     "i": 4,
+     "estudo": "INTREPID",
+     "registro": "NCT07429266"
+    },
+    {
+     "id": "ct-NCT07422480",
+     "i": 7,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    },
+    {
+     "id": "abhh-3e77e90",
+     "i": 2,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 4,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "sirio_df",
+   "nomes": [
+    "Hospital Sírio-Libanês – Brasília",
+    "Hospital Sirio Libanes Brasilia"
+   ],
+   "cidades": [
+    "Brasília/DF"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 7,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "abhh-99b5e08",
+     "i": 10,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    },
+    {
+     "id": "abhh-a34b70a",
+     "i": 2,
+     "estudo": "OLYMPIA-3",
+     "registro": "NCT06091865"
+    },
+    {
+     "id": "ct-NCT06634589-linf",
+     "i": 0,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "ct-NCT06634589-llc",
+     "i": 0,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 1,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 5,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    },
+    {
+     "id": "abhh-c1be3f9",
+     "i": 2,
+     "estudo": "TRIlogy-5",
+     "registro": "NCT07518186"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 0,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "idor_df",
+   "nomes": [
+    "Instituto D'Or de Pesquisa e Ensino",
+    "IDOR - Regional Brasilia",
+    "Instituto DOr de Pesquisa e Ensino Df Star",
+    "Instituto Dor de Pesquisa E Ensino Distrito Federal"
+   ],
+   "cidades": [
+    "Brasília/DF"
+   ],
+   "pares": [
+    {
+     "id": "abhh-99b5e08",
+     "i": 8,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    },
+    {
+     "id": "ct-NCT06500884",
+     "i": 0,
+     "estudo": "Talisman",
+     "registro": "NCT06500884"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 2,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 10,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "abhh-c2e3707",
+     "i": 2,
+     "estudo": "BGB-11417-304",
+     "registro": "NCT07277231"
+    },
+    {
+     "id": "ct-NCT04811560-lma",
+     "i": 0,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-lla",
+     "i": 0,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-nmp",
+     "i": 0,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 1,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "amaral",
+   "nomes": [
+    "Hospital Amaral Carvalho",
+    "Hospital Amaral Carvalho-Centro de Pesquisas ( Site 1304)",
+    "Amaral Carvalho Hospital",
+    "Centro de Pesquisas Clínicas da Fundação Doutor Amaral Carvalho",
+    "Hospital Amaral Carvalho (HAC)",
+    "Fundação Doutor Amaral Carvalho"
+   ],
+   "cidades": [
+    "Jaú/SP",
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 7,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT05947851",
+     "i": 0,
+     "estudo": "Nemtabrutinibe + venetoclax vs. venetoclax + rituximabe na LLC/LLPC recidivada/r",
+     "registro": "NCT05947851"
+    },
+    {
+     "id": "ct-NCT06537843",
+     "i": 0,
+     "estudo": "VenCM",
+     "registro": "NCT06537843"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 6,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 6,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 8,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT07422480",
+     "i": 4,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 2,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    },
+    {
+     "id": "ct-NCT05429632",
+     "i": 4,
+     "estudo": "MO-TRANS",
+     "registro": "NCT05429632"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hc_fmrp",
+   "nomes": [
+    "Hospital Das Clinicas da Faculdade de Medicina de Ribeirão Preto - USP",
+    "Hospital das Clínicas da Faculdade de Medicina de Ribeirão Preto da Universidade de São Paulo (USP)",
+    "Hospital das Clinicas da Faculdade de Medicina de Ribeirao Preto- Site Number : 0760003",
+    "Hospital Das Clinicas da Faculdade de Medicina de Ribeirão Preto - USP - PPDS",
+    "Hospital das Clinicas da Faculdade de Medicina de Ribeirao Preto da Universidade de Sao Paulo",
+    "Hospital de Clínicas de Ribeirão Preto",
+    "Hospital das Clinicas da FMRP USP"
+   ],
+   "cidades": [
+    "Ribeirão Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07416604",
+     "i": 0,
+     "estudo": "ZEBRHA 2",
+     "registro": "NCT07416604"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 8,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT07285460",
+     "i": 1,
+     "estudo": "ATLAS-KIDS",
+     "registro": "NCT07285460"
+    },
+    {
+     "id": "ct-NCT07416526",
+     "i": 1,
+     "estudo": "ZEBRHA 1",
+     "registro": "NCT07416526"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 9,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 7,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "ct-NCT07154745",
+     "i": 0,
+     "estudo": "Pozelimabe + cemdisirana na HPN com hemólise intravascular persistente apesar de",
+     "registro": "NCT07154745"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 3,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "barretos",
+   "nomes": [
+    "Fundação Pio XII - Hospital de Câncer de Barretos ( Site 1264)",
+    "Hospital de Amor de Barretos",
+    "Fundação Pio XII (Hospital de Amor)",
+    "Fundacao Pio XII Hospital de Amor",
+    "Fundação Pio XII - Hospital de Câncer de Barretos"
+   ],
+   "cidades": [
+    "Barretos/SP",
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06395103-lla",
+     "i": 1,
+     "estudo": "Zilovertamabe vedotina em crianças e adultos jovens com LLA de precursor B (MK-9",
+     "registro": "NCT06395103"
+    },
+    {
+     "id": "ct-NCT06395103-linf",
+     "i": 1,
+     "estudo": "Zilovertamabe vedotina em crianças e adultos jovens com LDGCB ou linfoma de Burk",
+     "registro": "NCT06395103"
+    },
+    {
+     "id": "abhh-99b5e08",
+     "i": 7,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 4,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 7,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 0,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "ct-NCT07429266",
+     "i": 5,
+     "estudo": "INTREPID",
+     "registro": "NCT07429266"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "icesp",
+   "nomes": [
+    "Instituto do Cancer do Estado de Sao Paulo",
+    "ICESP – Instituto do Câncer do Estado de São Paulo",
+    "Fundacao Faculdade de Medicina - Instituto do Cancer do Estado de Sao Paulo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06034561",
+     "i": 0,
+     "estudo": "Esquema com bortezomibe na LLA recidivada ou refratária",
+     "registro": "NCT06034561"
+    },
+    {
+     "id": "abhh-ffb574b",
+     "i": 6,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "ct-NCT06982274",
+     "i": 0,
+     "estudo": "IC-APL2020",
+     "registro": "NCT06982274"
+    },
+    {
+     "id": "ct-NCT05959720",
+     "i": 0,
+     "estudo": "BRALLA",
+     "registro": "NCT05959720"
+    },
+    {
+     "id": "ct-NCT04811560-lma",
+     "i": 2,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-lla",
+     "i": 2,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    },
+    {
+     "id": "ct-NCT04811560-nmp",
+     "i": 2,
+     "estudo": "cAMeLot-1",
+     "registro": "NCT04811560"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "idor_ba",
+   "nomes": [
+    "IDOR - Regional Bahia",
+    "Instituto D'Or de Pesquisa e Ensino (IDOR) - Filial Salvador",
+    "Instituto D'Or de Pesquisa e Ensino"
+   ],
+   "cidades": [
+    "Salvador/BA"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06500884",
+     "i": 3,
+     "estudo": "Talisman",
+     "registro": "NCT06500884"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 0,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "abhh-9664650",
+     "i": 2,
+     "estudo": "TRIlogy-4",
+     "registro": "NCT07258511"
+    },
+    {
+     "id": "abhh-d543cdd",
+     "i": 2,
+     "estudo": "TAK-339-3001",
+     "registro": "NCT06980480"
+    },
+    {
+     "id": "abhh-eb5fa4a",
+     "i": 1,
+     "estudo": "SPARKLE",
+     "registro": "NCT06439082"
+    },
+    {
+     "id": "abhh-80b5dd0",
+     "i": 1,
+     "estudo": "DURGA-4",
+     "registro": "NCT07391657"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 0,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "mae_de_deus",
+   "nomes": [
+    "Centro Gaúcho Integrado de Oncologia – Hospital Mãe de Deus",
+    "Hospital Mae de Deus",
+    "Centro Gaúcho Integrado – Hospital Mãe de Deus",
+    "Hospital Mae de Deus, Clinical Research Unit - Cancer Institute",
+    "Centro Gaucho Integrado de Oncologia Hospital Mae de Deus"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 2,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 6,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "abhh-d543cdd",
+     "i": 0,
+     "estudo": "TAK-339-3001",
+     "registro": "NCT06980480"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 1,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "ct-NCT07422480",
+     "i": 2,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 2,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "paulistano",
+   "nomes": [
+    "Hospital Paulistano ( Site 1504)",
+    "Hospital Paulistano-Americas Oncologia ( Site 1302)",
+    "Hospital Paulistano-Americas Oncologia ( Site 2202)",
+    "Hospital Paulistano",
+    "Hospital Paulistano - Amil Clinical Research ( Site 0311)"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07519772",
+     "i": 3,
+     "estudo": "WaveSpan-008",
+     "registro": "NCT07519772"
+    },
+    {
+     "id": "ct-NCT05947851",
+     "i": 1,
+     "estudo": "Nemtabrutinibe + venetoclax vs. venetoclax + rituximabe na LLC/LLPC recidivada/r",
+     "registro": "NCT05947851"
+    },
+    {
+     "id": "ct-NCT06136559",
+     "i": 4,
+     "estudo": "Nemtabrutinibe vs. ibrutinibe ou acalabrutinibe na LLC/LLPC em 1ª linha",
+     "registro": "NCT06136559"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 2,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "ct-NCT04728893-linf",
+     "i": 2,
+     "estudo": "Nemtabrutinibe em linfomas B recidivados/refratários (manto, zona marginal, foli",
+     "registro": "NCT04728893"
+    },
+    {
+     "id": "ct-NCT04728893-llc",
+     "i": 2,
+     "estudo": "Nemtabrutinibe na LLC/LLPC recidivada/refratária (MK-1026-003)",
+     "registro": "NCT04728893"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "sao_rafael",
+   "nomes": [
+    "Hospital São Rafael (Rede D'Or)",
+    "Hospital São Rafael",
+    "Hospital Sao Rafael",
+    "Hospital Sao Rafael - HSR",
+    "Hospital Sao Rafael (Rede Dor)"
+   ],
+   "cidades": [
+    "Salvador/BA"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 6,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "ct-NCT03571568",
+     "i": 0,
+     "estudo": "BI-1206 (anti-FcγRIIB) + rituximabe, com ou sem acalabrutinibe, no linfoma B ind",
+     "registro": "NCT03571568"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 0,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT07555938",
+     "i": 0,
+     "estudo": "CEVOLUTION",
+     "registro": "NCT07555938"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 3,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "sao_lucas",
+   "nomes": [
+    "Hospital São Lucas DASA",
+    "Instituto de Ensino e Pesquisas Sao Lucas /ID# 243659",
+    "Instituto de Ensino e Pesquisas Sao Lucas",
+    "Hospital São Lucas Copacabana, Ímpar Serviços Hospitalares SA",
+    "Hospital São Lucas da PUC-RS"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ",
+    "São Paulo/SP",
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 9,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "ct-NCT04895436",
+     "i": 1,
+     "estudo": "ReVenG",
+     "registro": "NCT04895436"
+    },
+    {
+     "id": "ct-NCT05037760",
+     "i": 5,
+     "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
+     "registro": "NCT05037760"
+    },
+    {
+     "id": "ct-NCT07104032",
+     "i": 1,
+     "estudo": "IGNITE",
+     "registro": "NCT07104032"
+    },
+    {
+     "id": "abhh-8085a8e",
+     "i": 1,
+     "estudo": "CC-99282-NHL-001",
+     "registro": "NCT03930953"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "santa_rita_es",
+   "nomes": [
+    "Hospital Santa Rita de Cássia – AFECC",
+    "Hospital Santa Rita de Cassia Afecc"
+   ],
+   "cidades": [
+    "Vitória/ES"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 11,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "ct-NCT06697184-linf",
+     "i": 1,
+     "estudo": "Novos esquemas de escalonamento de dose do sonrotoclax — coorte de linfoma do ma",
+     "registro": "NCT06697184"
+    },
+    {
+     "id": "ct-NCT06697184-llc",
+     "i": 1,
+     "estudo": "Novos esquemas de escalonamento de dose do sonrotoclax — coorte de LLC sem trata",
+     "registro": "NCT06697184"
+    },
+    {
+     "id": "ct-NCT06742996",
+     "i": 0,
+     "estudo": "Sonrotoclax + zanubrutinibe vs. placebo + zanubrutinibe no linfoma do manto reci",
+     "registro": "NCT06742996"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 1,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "marcelina",
+   "nomes": [
+    "Casa de Saúde Santa Marcelina",
+    "Casa de Saude Santa Marcelina",
+    "Hospital Santa Marcelina"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-ffb574b",
+     "i": 8,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "ct-NCT06465953",
+     "i": 5,
+     "estudo": "PyramIDH",
+     "registro": "NCT06465953"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 15,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 12,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "ct-NCT07154745",
+     "i": 2,
+     "estudo": "Pozelimabe + cemdisirana na HPN com hemólise intravascular persistente apesar de",
+     "registro": "NCT07154745"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "americas_rj",
+   "nomes": [
+    "Americas Centro de Oncologia Integrado",
+    "Instituto Américas – Ensino, Pesquisa e Inovação",
+    "Instituto Americas",
+    "Americas Medical City"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 12,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 5,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 11,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 6,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "ct-NCT07555938",
+     "i": 3,
+     "estudo": "CEVOLUTION",
+     "registro": "NCT07555938"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hemorio",
+   "nomes": [
+    "Hemorio-Fundarj",
+    "Hemorio",
+    "Centro de Hemoterapia e Hematologia do Rio de Janeiro HEMORIO",
+    "Centro de Hemoterapia e Hematologia do Rio de Janeiro (HEMORIO)"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06612268",
+     "i": 4,
+     "estudo": "Hibiscus 2",
+     "registro": "NCT06612268"
+    },
+    {
+     "id": "ct-NCT06379789",
+     "i": 2,
+     "estudo": "BEYOND-9",
+     "registro": "NCT06379789"
+    },
+    {
+     "id": "ct-NCT05776069",
+     "i": 0,
+     "estudo": "VGA039 em voluntários sadios e pacientes com doença de von Willebrand (VIVID, fa",
+     "registro": "NCT05776069"
+    },
+    {
+     "id": "ct-NCT07115004",
+     "i": 1,
+     "estudo": "VIVID-6",
+     "registro": "NCT07115004"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "samaritano",
+   "nomes": [
+    "Hospital Samaritano Higienópolis - Instituto de Conhecimento Ensino e Pesquisa (ICEP)",
+    "ESHO Empresa de Serviços Hospitalares S.A/ Hospital Samaritano de Higienópolis",
+    "Hospital Samaritano De Sao Paulo- Site Number : 0760005",
+    "Hospital Samaritano de São Paulo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06612268",
+     "i": 5,
+     "estudo": "Hibiscus 2",
+     "registro": "NCT06612268"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 14,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT06975865",
+     "i": 4,
+     "estudo": "LIBRA",
+     "registro": "NCT06975865"
+    },
+    {
+     "id": "abhh-7d84ed4",
+     "i": 3,
+     "estudo": "LINKER-MM5",
+     "registro": "NCT07222761"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "liga_natal",
+   "nomes": [
+    "Liga Norte Riograndense Contra O Cancer",
+    "Liga Norte Riograndense Contra o Cancer ( Site 1500)",
+    "Liga Norte Riograndense Contra o Câncer",
+    "Liga Norte Riograndense Contra o Cancer"
+   ],
+   "cidades": [
+    "Natal/RN"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07665450",
+     "i": 0,
+     "estudo": "TRIlogy-7",
+     "registro": "NCT07665450"
+    },
+    {
+     "id": "ct-NCT07519772",
+     "i": 1,
+     "estudo": "WaveSpan-008",
+     "registro": "NCT07519772"
+    },
+    {
+     "id": "abhh-6e923b1",
+     "i": 3,
+     "estudo": "CAMeLot-2",
+     "registro": "NCT06852222"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 2,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "ufg",
+   "nomes": [
+    "Universidade Federal de Goias- Site Number : 0760001",
+    "Universidade Federal de Goias- Site Number : 0760002",
+    "Hospital das Clinicas - UFG",
+    "Hospital de Clínicas de Goiânia – UFG"
+   ],
+   "cidades": [
+    "Goiânia/GO"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07086976",
+     "i": 1,
+     "estudo": "LUMINA 3",
+     "registro": "NCT07086976"
+    },
+    {
+     "id": "ct-NCT06975865",
+     "i": 2,
+     "estudo": "LIBRA",
+     "registro": "NCT06975865"
+    },
+    {
+     "id": "ct-NCT05912517",
+     "i": 1,
+     "estudo": "AZALEA",
+     "registro": "NCT05912517"
+    },
+    {
+     "id": "abhh-3e77e90",
+     "i": 5,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "cgi_poa",
+   "nomes": [
+    "Centro Gaucho Integrado De Oncologia, Hematologia, Ensino E Pesquisa",
+    "Centro Gaucho Integrado",
+    "Centro Gaucho Integrado - Mae de Deus Center"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 4,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT06149286",
+     "i": 5,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 6,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 1,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "etica_ba",
+   "nomes": [
+    "Ensino E Terapia de Inovacao Clinica Amo Etica",
+    "Ensino e Terapia de Inovacao Clinica Amo (Etica)",
+    "AMO-ETICA – Ensino e Terapia de Inovação Clínica"
+   ],
+   "cidades": [
+    "Salvador/BA"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06634589-linf",
+     "i": 1,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "ct-NCT06634589-llc",
+     "i": 1,
+     "estudo": "Tacabrutidegue (degradador de BTK) combinado a outras drogas em neoplasias B rec",
+     "registro": "NCT06634589"
+    },
+    {
+     "id": "ct-NCT06091254",
+     "i": 0,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "abhh-3e77e90",
+     "i": 3,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "sirio_sp",
+   "nomes": [
+    "Hospital Sirio Libanes",
+    "Hospital Sírio-Libanês"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06149286",
+     "i": 8,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "abhh-50362dd-lla",
+     "i": 4,
+     "estudo": "CARTHEDRALL-01 (LLA)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "abhh-50362dd-linf",
+     "i": 4,
+     "estudo": "CARTHEDRALL-01 (LNH)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "ct-NCT04973605",
+     "i": 4,
+     "estudo": "Sonrotoclax (inibidor de BCL2) isolado ou combinado no mieloma recidivado/refrat",
+     "registro": "NCT04973605"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "oswaldo",
+   "nomes": [
+    "Hospital Alemao Oswaldo Cruz",
+    "Hospital Alemão Oswaldo Cruz",
+    "Hospital Alemao Oswaldo Cruz (HAOC)"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06091254",
+     "i": 12,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT06084936",
+     "i": 3,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 7,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    },
+    {
+     "id": "ct-NCT05429632",
+     "i": 1,
+     "estudo": "MO-TRANS",
+     "registro": "NCT05429632"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "cetus oncologia|belo horizonte",
+   "nomes": [
+    "Cetus Oncologia"
+   ],
+   "cidades": [
+    "Belo Horizonte/MG"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 13,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "abhh-ffb574b",
+     "i": 3,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    },
+    {
+     "id": "abhh-7d84ed4",
+     "i": 1,
+     "estudo": "LINKER-MM5",
+     "registro": "NCT07222761"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hemocentro_rp",
+   "nomes": [
+    "Fundação Hemocentro de Ribeirão Preto"
+   ],
+   "cidades": [
+    "Ribeirão Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06612268",
+     "i": 3,
+     "estudo": "Hibiscus 2",
+     "registro": "NCT06612268"
+    },
+    {
+     "id": "abhh-50362dd-lla",
+     "i": 0,
+     "estudo": "CARTHEDRALL-01 (LLA)",
+     "registro": "NCT06101381"
+    },
+    {
+     "id": "abhh-50362dd-linf",
+     "i": 0,
+     "estudo": "CARTHEDRALL-01 (LNH)",
+     "registro": "NCT06101381"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hemoes",
+   "nomes": [
+    "Centro Estadual de Hemoterapia e Hematologia Marcos Daniel Santos",
+    "HEMOES",
+    "Hemoes - Centro Estadual de Hemoterapia e Hematologia Marcos Daniel Santos- Site Number : 0760002"
+   ],
+   "cidades": [
+    "Vitória/ES"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06379789",
+     "i": 0,
+     "estudo": "BEYOND-9",
+     "registro": "NCT06379789"
+    },
+    {
+     "id": "ct-NCT05145127",
+     "i": 0,
+     "estudo": "Extensão aberta do marstacimabe na hemofilia A ou B, com ou sem inibidores",
+     "registro": "NCT05145127"
+    },
+    {
+     "id": "ct-NCT07086976",
+     "i": 0,
+     "estudo": "LUMINA 3",
+     "registro": "NCT07086976"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto de educacao pesquisa e gestao em saude|rio de janeiro",
+   "nomes": [
+    "Instituto de Educação, Pesquisa e Gestão em Saúde"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 11,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 13,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT05623020",
+     "i": 5,
+     "estudo": "MagnetisMM-6",
+     "registro": "NCT05623020"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "oncoclinicas rio de janeiro|rio de janeiro",
+   "nomes": [
+    "OncoClínicas Rio de Janeiro"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 3,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    },
+    {
+     "id": "abhh-99b5e08",
+     "i": 9,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "imip",
+   "nomes": [
+    "Instituto de Medicina Integral Prof. Fernando Figueira (IMIP)",
+    "Instituto de Medicina Integral Professor Fernando Figueira"
+   ],
+   "cidades": [
+    "Recife/PE"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05929976",
+     "i": 1,
+     "estudo": "NICHE",
+     "registro": "NCT05929976"
+    },
+    {
+     "id": "ct-NCT05912517",
+     "i": 2,
+     "estudo": "AZALEA",
+     "registro": "NCT05912517"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "multihemo",
+   "nomes": [
+    "MultiHemo - Grupo Oncoclínicas",
+    "Multihemo - Oncoclínicas"
+   ],
+   "cidades": [
+    "Recife/PE"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06612268",
+     "i": 0,
+     "estudo": "Hibiscus 2",
+     "registro": "NCT06612268"
+    },
+    {
+     "id": "ct-NCT07115004",
+     "i": 0,
+     "estudo": "VIVID-6",
+     "registro": "NCT07115004"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "clinica medica sao germano ltda|sao paulo",
+   "nomes": [
+    "Clinica Medica Sao Germano LTDA"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07665450",
+     "i": 3,
+     "estudo": "TRIlogy-7",
+     "registro": "NCT07665450"
+    },
+    {
+     "id": "ct-NCT06500884",
+     "i": 5,
+     "estudo": "Talisman",
+     "registro": "NCT06500884"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "caxias",
+   "nomes": [
+    "Fundacao Universidade de Caxias do Sul",
+    "Instituto de Pesquisa em Saúde da Universidade de Caxias do Sul"
+   ],
+   "cidades": [
+    "Caxias do Sul/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06500884",
+     "i": 1,
+     "estudo": "Talisman",
+     "registro": "NCT06500884"
+    },
+    {
+     "id": "abhh-2078dda",
+     "i": 6,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "oncomed",
+   "nomes": [
+    "Instituto Oncomed de Educação e Pesquisa",
+    "Oncomed Clínica Oncológica"
+   ],
+   "cidades": [
+    "Niterói/RJ"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 1,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 2,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "unifesp",
+   "nomes": [
+    "HU UNIFESP / SPDM - Hospital São Paulo",
+    "Universidade Federal de Sao Paulo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 16,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    },
+    {
+     "id": "ct-NCT06152575",
+     "i": 17,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "uopeccan",
+   "nomes": [
+    "Uopeccan Hospital do Cancer de Cascavel",
+    "Hospital Uopeccan - Centro de Pesquisa Clinica"
+   ],
+   "cidades": [
+    "Cascavel/PR"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06149286",
+     "i": 2,
+     "estudo": "OLYMPIA-5",
+     "registro": "NCT06149286"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 3,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "sao_vicente_pf",
+   "nomes": [
+    "Instituto do Cancer em Hospital Sao Vicente de Paulo",
+    "Instituto do Câncer - Hospital São Vicente de Paulo"
+   ],
+   "cidades": [
+    "Passo Fundo/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06091254",
+     "i": 3,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    },
+    {
+     "id": "ct-NCT05254743",
+     "i": 5,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "nucleo de pesquisa e ensino da rede sao camilo|sao paulo",
+   "nomes": [
+    "Núcleo de Pesquisa e Ensino da Rede São Camilo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 4,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "complexo hospitalar de niteroi dasa|niteroi",
+   "nomes": [
+    "Complexo Hospitalar de Niterói (DASA)"
+   ],
+   "cidades": [
+    "Niterói/RJ"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 10,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "cepen centro de ensino e pesquisa em oncologia de santa catarina|florianopolis",
+   "nomes": [
+    "CEPEN – Centro de Ensino e Pesquisa em Oncologia de Santa Catarina"
+   ],
+   "cidades": [
+    "Florianópolis/SC"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 12,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto joinvilense de hematologia e oncologia|joinville",
+   "nomes": [
+    "Instituto Joinvilense de Hematologia e Oncologia"
+   ],
+   "cidades": [
+    "Joinville/SC"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 14,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital santa joana recife|recife",
+   "nomes": [
+    "Hospital Santa Joana Recife"
+   ],
+   "cidades": [
+    "Recife/PE"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 15,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro de pesquisa oncology natal cpon|natal",
+   "nomes": [
+    "Centro de Pesquisa Oncology Natal (CPON)"
+   ],
+   "cidades": [
+    "Natal/RN"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 16,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "vida hematologia|novo hamburgo",
+   "nomes": [
+    "Vida Hematologia"
+   ],
+   "cidades": [
+    "Novo Hamburgo/RS"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c0e3024",
+     "i": 17,
+     "estudo": "CaDAnCe-302",
+     "registro": "NCT06846671"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "barretos_inf",
+   "nomes": [
+    "Hospital de Cancer Infanto Juvenil de Barretos"
+   ],
+   "cidades": [
+    "Barretos/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05929976",
+     "i": 0,
+     "estudo": "NICHE",
+     "registro": "NCT05929976"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "itaci",
+   "nomes": [
+    "Instituto de Tratamento do Câncer Infantil (ITACI)"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05929976",
+     "i": 2,
+     "estudo": "NICHE",
+     "registro": "NCT05929976"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "santa casa de misericordia de belo horizonte|belo horizonte",
+   "nomes": [
+    "Santa Casa de Misericórdia de Belo Horizonte"
+   ],
+   "cidades": [
+    "Belo Horizonte/MG"
+   ],
+   "pares": [
+    {
+     "id": "abhh-99b5e08",
+     "i": 1,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "cepos centro de estudos e pesquisas oncologicas de sorocaba|sorocaba",
+   "nomes": [
+    "CEPOS – Centro de Estudos e Pesquisas Oncológicas de Sorocaba"
+   ],
+   "cidades": [
+    "Sorocaba/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-99b5e08",
+     "i": 3,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital sao domingos|sao luis",
+   "nomes": [
+    "Hospital São Domingos"
+   ],
+   "cidades": [
+    "São Luís/MA"
+   ],
+   "pares": [
+    {
+     "id": "abhh-99b5e08",
+     "i": 4,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "cip centro integrado de pesquisa hospital de base|sao jose do rio preto",
+   "nomes": [
+    "CIP – Centro Integrado de Pesquisa, Hospital de Base"
+   ],
+   "cidades": [
+    "São José do Rio Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-99b5e08",
+     "i": 5,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto d or de pesquisa e ensino|recife",
+   "nomes": [
+    "Instituto D'Or de Pesquisa e Ensino"
+   ],
+   "cidades": [
+    "Recife/PE"
+   ],
+   "pares": [
+    {
+     "id": "abhh-99b5e08",
+     "i": 6,
+     "estudo": "ACRUE",
+     "registro": "NCT05952024"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "graacc|sao paulo",
+   "nomes": [
+    "GRAACC"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-fcbca84",
+     "i": 0,
+     "estudo": "iMATRIX-GLO",
+     "registro": "NCT05533775"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto dante pazzanese de cardiologia|sao paulo",
+   "nomes": [
+    "Instituto Dante Pazzanese de Cardiologia"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-ffb574b",
+     "i": 0,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "santa casa de misericordia de porto alegre|porto alegre",
+   "nomes": [
+    "Santa Casa de Misericórdia de Porto Alegre"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "abhh-ffb574b",
+     "i": 1,
+     "estudo": "AC220-167",
+     "registro": "NCT06824168"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto de oncologia pediatrica|sao paulo",
+   "nomes": [
+    "Instituto de Oncologia Pediatrica"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT01281735",
+     "i": 0,
+     "estudo": "ICMLPed",
+     "registro": "NCT01281735"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "moinhos",
+   "nomes": [
+    "Hospital Moinhos de Vento"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 3,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro de pesquisa clinica area administrativa|porto alegre",
+   "nomes": [
+    "Centro de Pesquisa Clínica - Área Administrativa"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 5,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "clinica medica sao germano ltda|sp",
+   "nomes": [
+    "Clínica Médica São Germano LTDA"
+   ],
+   "cidades": [
+    "SP/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 10,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "clinica medica sao germano s s ltda|sao paulo",
+   "nomes": [
+    "Clínica Médica São Germano S/S Ltda"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06152575",
+     "i": 18,
+     "estudo": "Elranatamabe vs. esquema à escolha do investigador no mieloma após 1 a 4 linhas,",
+     "registro": "NCT06152575"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital santa izabel|salvador",
+   "nomes": [
+    "Hospital Santa Izabel- Site Number : 0760006"
+   ],
+   "cidades": [
+    "Salvador/BA"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06975865",
+     "i": 0,
+     "estudo": "LIBRA",
+     "registro": "NCT06975865"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "fundacao bahiana de infectologia|salvador",
+   "nomes": [
+    "Fundação Bahiana de Infectologia- Site Number : 0760009"
+   ],
+   "cidades": [
+    "Salvador/BA"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06975865",
+     "i": 1,
+     "estudo": "LIBRA",
+     "registro": "NCT06975865"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital municipal sao jose|joinville",
+   "nomes": [
+    "Hospital Municipal Sao Jose"
+   ],
+   "cidades": [
+    "Joinville/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06537843",
+     "i": 1,
+     "estudo": "VenCM",
+     "registro": "NCT06537843"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "imv pesquisa cardiologica sociedade simples|porto alegre",
+   "nomes": [
+    "IMV-Pesquisa Cardiologica Sociedade Simples"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05037760",
+     "i": 1,
+     "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
+     "registro": "NCT05037760"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hc de ribeirao preto usp|ribeirao preto",
+   "nomes": [
+    "HC de Ribeirão Preto – USP"
+   ],
+   "cidades": [
+    "Ribeirão Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-eb5fa4a",
+     "i": 0,
+     "estudo": "SPARKLE",
+     "registro": "NCT06439082"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital das clinicas da faculdade de medicina da universidade de sao paulo|porto alegre",
+   "nomes": [
+    "Hospital das Clínicas da Faculdade de Medicina da Universidade de São Paulo"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05319353",
+     "i": 0,
+     "estudo": "Maribavir no tratamento do CMV em crianças e adolescentes transplantados",
+     "registro": "NCT05319353"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "irmandade da santa casa de misericordia de porto alegre|porto alegre",
+   "nomes": [
+    "Irmandade Da Santa Casa de Misericordia de Porto Alegre"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05319353",
+     "i": 1,
+     "estudo": "Maribavir no tratamento do CMV em crianças e adolescentes transplantados",
+     "registro": "NCT05319353"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital do rim e hipertensao|sao paulo",
+   "nomes": [
+    "Hospital Do Rim E Hipertensão"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05319353",
+     "i": 3,
+     "estudo": "Maribavir no tratamento do CMV em crianças e adolescentes transplantados",
+     "registro": "NCT05319353"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto mario pena de ensino pesquisa e inovacao|belo horizonte",
+   "nomes": [
+    "Instituto Mario Pena de Ensino Pesquisa e Inovacao"
+   ],
+   "cidades": [
+    "Belo Horizonte/MG"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06091254",
+     "i": 1,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro de hematologia e oncologia|joinville",
+   "nomes": [
+    "Centro de Hematologia e Oncologia"
+   ],
+   "cidades": [
+    "Joinville/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06091254",
+     "i": 5,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "animi unidade de tratamento oncologico ltda|lages",
+   "nomes": [
+    "Animi Unidade de Tratamento Oncologico Ltda"
+   ],
+   "cidades": [
+    "Lages/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06091254",
+     "i": 6,
+     "estudo": "OLYMPIA-1",
+     "registro": "NCT06091254"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hope humanizacao em oncologia pesquisa e ensino|ribeirao preto",
+   "nomes": [
+    "Hope - Humanizacao Em Oncologia, Pesquisa E Ensino ( Site 2211)"
+   ],
+   "cidades": [
+    "Ribeirão Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06136559",
+     "i": 1,
+     "estudo": "Nemtabrutinibe vs. ibrutinibe ou acalabrutinibe na LLC/LLPC em 1ª linha",
+     "registro": "NCT06136559"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hrim|sao paulo",
+   "nomes": [
+    "HRIM"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-f2b53ce",
+     "i": 0,
+     "estudo": "APARNA",
+     "registro": "NCT06934967"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "ictrials pesquisa e desenvolvimento|curitiba",
+   "nomes": [
+    "Ictrials Pesquisa e Desenvolvimento"
+   ],
+   "cidades": [
+    "Curitiba/PR"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06084936",
+     "i": 0,
+     "estudo": "GLOBRYTE",
+     "registro": "NCT06084936"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "faculdade de medicina universidade federal de minas gerais|belo horizonte",
+   "nomes": [
+    "Faculdade de Medicina Universidade Federal de Minas Gerais"
+   ],
+   "cidades": [
+    "Belo Horizonte/MG"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05912517",
+     "i": 0,
+     "estudo": "AZALEA",
+     "registro": "NCT05912517"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "idor_rj",
+   "nomes": [
+    "IDOR - Regional Rio de Janeiro"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05912517",
+     "i": 3,
+     "estudo": "AZALEA",
+     "registro": "NCT05912517"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "upeclin unidade de pesquisa clinica da faculdade de medicina de botucatu unesp|botucatu",
+   "nomes": [
+    "Upeclin - Unidade de Pesquisa Clínica da Faculdade de Medicina de Botucatu - UNESP"
+   ],
+   "cidades": [
+    "Botucatu/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05254743",
+     "i": 1,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "cepho centro de estudos e pesquisas de hematologia e oncologia|santo andre",
+   "nomes": [
+    "CEPHO - Centro de Estudos e Pesquisas de Hematologia e Oncologia"
+   ],
+   "cidades": [
+    "Santo André/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05254743",
+     "i": 8,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro integrado de pesquisa clinica|sao jose do rio preto",
+   "nomes": [
+    "Centro Integrado de Pesquisa Clinica"
+   ],
+   "cidades": [
+    "São José do Rio Preto/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT05254743",
+     "i": 9,
+     "estudo": "BRUIN-CLL-314",
+     "registro": "NCT05254743"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "secretaria de estado de saude|rio de janeiro",
+   "nomes": [
+    "Secretaria de Estado de Saúde"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "abhh-7d84ed4",
+     "i": 2,
+     "estudo": "LINKER-MM5",
+     "registro": "NCT07222761"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "faculdade de medicina do abc|santo andre",
+   "nomes": [
+    "Faculdade de Medicina do ABC"
+   ],
+   "cidades": [
+    "Santo André/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07154745",
+     "i": 1,
+     "estudo": "Pozelimabe + cemdisirana na HPN com hemólise intravascular persistente apesar de",
+     "registro": "NCT07154745"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital ophir loyola|belem",
+   "nomes": [
+    "Hospital Ophir Loyola"
+   ],
+   "cidades": [
+    "Belém/PA"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07429266",
+     "i": 0,
+     "estudo": "INTREPID",
+     "registro": "NCT07429266"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "meso clinic servicos medicos ltda|blumenau",
+   "nomes": [
+    "Meso Clinic Servicos Medicos Ltda"
+   ],
+   "cidades": [
+    "Blumenau/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07429266",
+     "i": 1,
+     "estudo": "INTREPID",
+     "registro": "NCT07429266"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hosptial santa joana recife|recife",
+   "nomes": [
+    "Hosptial Santa Joana Recife"
+   ],
+   "cidades": [
+    "Recife/PE"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07429266",
+     "i": 2,
+     "estudo": "INTREPID",
+     "registro": "NCT07429266"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto joinvilense de hematologia e oncologia ltda|santa catarina",
+   "nomes": [
+    "Instituto Joinvilense de Hematologia e Oncologia LTDA"
+   ],
+   "cidades": [
+    "Santa Catarina/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07429266",
+     "i": 3,
+     "estudo": "INTREPID",
+     "registro": "NCT07429266"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "d or institute for research and education|salvador",
+   "nomes": [
+    "D'OR Institute for Research and Education"
+   ],
+   "cidades": [
+    "Salvador/BA"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07422480",
+     "i": 0,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "porto alegre clinical hospital hcpa|porto alegre",
+   "nomes": [
+    "Porto Alegre Clinical Hospital (HCPA)"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07422480",
+     "i": 1,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro de hematologia e oncologia cho|joinville",
+   "nomes": [
+    "Centro de Hematologia e Oncologia (CHO)"
+   ],
+   "cidades": [
+    "Joinville/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07422480",
+     "i": 3,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "irmandade da santa casa da misericordia de santos iscms|santos",
+   "nomes": [
+    "Irmandade da Santa Casa da Misericordia de Santos (ISCMS)"
+   ],
+   "cidades": [
+    "Santos/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07422480",
+     "i": 5,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "portuguese charity of sao paulo clinical hematology oncology center|sao paulo",
+   "nomes": [
+    "Portuguese Charity of Sao Paulo, Clinical Hematology / Oncology Center"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07422480",
+     "i": 6,
+     "estudo": "ELRiSE MDS",
+     "registro": "NCT07422480"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "clinica medica sao germano|sao paulo",
+   "nomes": [
+    "Clínica Médica São Germano"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07555938",
+     "i": 1,
+     "estudo": "CEVOLUTION",
+     "registro": "NCT07555938"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "grupo elora|florianopolis",
+   "nomes": [
+    "Grupo ELORA"
+   ],
+   "cidades": [
+    "Florianópolis/SC"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT07357727",
+     "i": 2,
+     "estudo": "MANIFEST-3",
+     "registro": "NCT07357727"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro de pesquisa clinica dom bosco|aracatuba",
+   "nomes": [
+    "Centro de Pesquisa Clínica Dom Bosco"
+   ],
+   "cidades": [
+    "Araçatuba/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-3e77e90",
+     "i": 4,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "ictr instituto do cancer e transplante de curitiba|curitiba",
+   "nomes": [
+    "ICTR – Instituto do Câncer e Transplante de Curitiba"
+   ],
+   "cidades": [
+    "Curitiba/PR"
+   ],
+   "pares": [
+    {
+     "id": "abhh-3e77e90",
+     "i": 6,
+     "estudo": "BGB-16673-304",
+     "registro": "NCT06973187"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "centro de oncologia cascavel|cascavel",
+   "nomes": [
+    "Centro de Oncologia Cascavel"
+   ],
+   "cidades": [
+    "Cascavel/PR"
+   ],
+   "pares": [
+    {
+     "id": "abhh-2458f1a",
+     "i": 1,
+     "estudo": "waveLINE-010",
+     "registro": "NCT06717347"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "msd brasil|sao paulo",
+   "nomes": [
+    "MSD Brasil"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT02332668",
+     "i": 0,
+     "estudo": "Pembrolizumabe em crianças e adolescentes com tumor sólido avançado ou linfoma r",
+     "registro": "NCT02332668"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital ernesto dornelles|porto alegre",
+   "nomes": [
+    "Hospital Ernesto Dornelles"
+   ],
+   "cidades": [
+    "Porto Alegre/RS"
+   ],
+   "pares": [
+    {
+     "id": "abhh-2078dda",
+     "i": 3,
+     "estudo": "BGB-16673-101",
+     "registro": "NCT05006716"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "santa casa de misericorida de sao paulo|sao paulo",
+   "nomes": [
+    "Santa Casa de Misericórida de São Paulo"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "ct-NCT06962631",
+     "i": 0,
+     "estudo": "TIP",
+     "registro": "NCT06962631"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "instituto d or de pesquisa e ensino|fortaleza",
+   "nomes": [
+    "Instituto D'Or de Pesquisa e Ensino"
+   ],
+   "cidades": [
+    "Fortaleza/CE"
+   ],
+   "pares": [
+    {
+     "id": "abhh-c6ae0d0",
+     "i": 2,
+     "estudo": "GOLSEEK-4",
+     "registro": "NCT06911502"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "hospital universitario clementino fraga filho ufrj|rio de janeiro",
+   "nomes": [
+    "Hospital Universitário Clementino Fraga Filho – UFRJ"
+   ],
+   "cidades": [
+    "Rio de Janeiro/RJ"
+   ],
+   "pares": [
+    {
+     "id": "abhh-4f6a8ac",
+     "i": 0,
+     "estudo": "Registro Manto Brasil",
+     "registro": "CAAE 77137423.2.1001.5257"
+    }
+   ],
+   "status": "pendente"
+  },
+  {
+   "inst": "faculdade de medicina da usp|sao paulo",
+   "nomes": [
+    "Faculdade de Medicina da USP"
+   ],
+   "cidades": [
+    "São Paulo/SP"
+   ],
+   "pares": [
+    {
+     "id": "abhh-8085a8e",
+     "i": 2,
+     "estudo": "CC-99282-NHL-001",
+     "registro": "NCT03930953"
+    }
+   ],
+   "status": "pendente"
+  }
+ ]
+}
