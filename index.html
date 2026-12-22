@@ -243,7 +243,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 /* ---------- Banco de perguntas (cada critério estruturado aponta para uma delas) ---------- */
 const YN=['Sim','Não','Desconhecido'];
-const MMD=['Lenalidomida','Pomalidomida','Talidomida','Bortezomibe','Carfilzomibe','Ixazomibe','Daratumumabe','Isatuximabe','Elotuzumabe','Selinexor','Belantamabe','Biespecífico anti-BCMA','CAR-T anti-BCMA','Anti-GPRC5D (talquetamabe)','TCTH autólogo','TCTH alogênico'];
+const MMD=['Lenalidomida','Pomalidomida','Talidomida','Bortezomibe','Carfilzomibe','Ixazomibe','Daratumumabe','Isatuximabe','Elotuzumabe','Selinexor','Belantamabe','Biespecífico anti-BCMA','CAR-T anti-BCMA','Anti-GPRC5D (talquetamabe)'];
 const DIS=[
 {id:'mm',n:'Neoplasias plasmocitárias',pre:[{k:'tipo_pc',t:'single',q:'Tipo de neoplasia plasmocitária',o:['Mieloma múltiplo (inclui mieloma smoldering)','Plasmocitoma solitário','Amiloidose AL','Leucemia de plasmócitos','Síndrome POEMS','Outra (ex.: MGUS, gamopatia de significado renal)']}],sit:['Mieloma smoldering','Recém-diagnosticado','Recidivado/refratário'],q:[
  {k:'tmo',t:'single',q:'Elegível a TCTH autólogo?',o:['Sim','Não','Indefinido']},
@@ -260,13 +260,13 @@ const DIS=[
  {k:'apto',t:'single',q:'Apto a quimioterapia intensiva?',o:['Sim','Não','Indefinido']},
  {k:'mut',t:'multi',q:'Alterações moleculares',o:['FLT3-ITD','FLT3-TKD','NPM1','IDH1','IDH2','TP53','KMT2A rearranjado','CBF (RUNX1::RUNX1T1 / CBFB::MYH11)','Nenhuma','Pendente']},
  {k:'linhas',t:'num',q:'Número de linhas prévias'},
- {k:'expo',t:'multi',q:'Tratamentos prévios',o:['7+3 / intensiva','Venetoclax + HMA','Midostaurina','Gilteritinibe','Quizartinibe','Ivosidenibe/olutasidenibe','Enasidenibe','Inibidor de menina','TCTH alogênico']},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['7+3 / intensiva','Venetoclax + HMA','Midostaurina','Gilteritinibe','Quizartinibe','Ivosidenibe/olutasidenibe','Enasidenibe','Inibidor de menina']},
  {k:'tmo_rec',t:'single',q:'TCTH alogênico há menos de 3 meses ou DECH ativa?',o:YN}]},
 {id:'lla',n:'Leucemia linfoblástica aguda',sit:['Recém-diagnosticada','Recidivada/refratária','Em remissão com DRM positiva','Em remissão com DRM negativa'],q:[
  {k:'lin',t:'single',q:'Linhagem',o:['B','T']},
  {k:'ph',t:'single',q:'Status Philadelphia',o:['Ph+','Ph-like','Ph-negativa','Desconhecido']},
  {k:'linhas',t:'num',q:'Número de linhas prévias'},
- {k:'expo',t:'multi',q:'Tratamentos prévios',o:['Blinatumomabe','Inotuzumabe','CAR-T anti-CD19','Imatinibe/dasatinibe','Ponatinibe','Nelarabina','TCTH alogênico']},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['Blinatumomabe','Inotuzumabe','CAR-T anti-CD19','Imatinibe/dasatinibe','Ponatinibe','Nelarabina']},
  {k:'cd19',t:'single',q:'CD19 expresso na recaída?',o:YN}]},
 {id:'linf',n:'Linfomas',sit:['Recém-diagnosticado','Recidivado/refratário'],q:[
  {k:'sub',t:'single',q:'Subtipo',o:['Difuso de grandes células B','Folicular','Células do manto','Zona marginal','Hodgkin clássico','SNC primário','Burkitt','Outro linfoma B (ex.: Waldenström, transformação de Richter)','T periférico','Linfoma T cutâneo (micose fungoide/síndrome de Sézary)','Outro linfoma T ou NK']},
@@ -278,7 +278,7 @@ const DIS=[
  {k:'tp53',t:'single',q:'del(17p) ou mutação de TP53?',o:YN},
  {k:'ighv',t:'single',q:'IGHV',o:['Mutado','Não mutado','Desconhecido']},
  {k:'linhas',t:'num',q:'Número de linhas prévias'},
- {k:'expo',t:'multi',q:'Tratamentos prévios',o:['iBTK covalente','Pirtobrutinibe','Venetoclax','Quimioimunoterapia','Anti-CD20']},
+ {k:'expo',t:'multi',q:'Tratamentos prévios',o:['iBTK covalente','Pirtobrutinibe','Venetoclax','Outro inibidor de BCL2 (ex.: sonrotoclax)','Quimioimunoterapia','Anti-CD20']},
  {k:'refr',t:'multi',q:'Progressão em uso de',o:['iBTK covalente','Pirtobrutinibe','Venetoclax','Quimioimunoterapia','Anti-CD20']},
  {k:'richter',t:'single',q:'Transformação de Richter?',o:YN}]},
 {id:'smd',n:'Síndrome mielodisplásica',sit:['Risco mais baixo','Risco mais alto','Falha a hipometilante'],q:[
@@ -344,11 +344,12 @@ function bank(dis,prots){
 const SKIP='__skip__';
 // perguntas aninhadas: só valem quando a resposta da pergunta-mãe torna o critério aplicável
 const DEP={fl3b:{p:'sub',vals:['Folicular']},flipi:{p:'sub',vals:['Folicular']},linf_gelf:{p:'sub',vals:['Folicular']},linf_circ:{p:'sub',vals:['Folicular']},lf_duod:{p:'sub',vals:['Folicular']},
- mcl_leuc:{p:'sub',vals:['Células do manto']},btk_prog:{p:'btk_prev',vals:['Sim, suspenso por intolerância (não zanubrutinibe)','Sim, outra situação (progressão, recaída ou zanubrutinibe)']},btk_prev:{p:'sub',vals:['Células do manto']},c_manto2019:{p:'sub',vals:['Células do manto']},
+ mcl_leuc:{p:'sub',vals:['Células do manto']},btk_prog:{p:'btk_prev',vals:['Sim, suspenso por intolerância (não zanubrutinibe)','Sim, outra situação (progressão, recaída ou zanubrutinibe)']},btk_prev:{p:'expo',vals:['Inibidor de BTK'],dz:'linf'},c_manto2019:{p:'sub',vals:['Células do manto']},
  pmbcl:{p:'sub',vals:['Difuso de grandes células B']},ipi:{p:'sub',vals:['Difuso de grandes células B']},oly_sit:{p:'sub',vals:['Difuso de grandes células B']},
  ecog3lf:{p:'ecog',vals:['3']},dech:{p:'tmoalo_t',num:true},dli1m:{p:'tmoalo_t',num:true},dech2:{p:'dech',vals:['Sim']},
  snc_isol:{p:'snc2',vals:['Prévio, tratado (sem doença ativa)','Ativo']}};
-const DEPC={};function depOf(k){if(DEP[k])return DEP[k];if(k in DEPC)return DEPC[k];let d=null;for(const p of PROT)for(const c of (p.crit||[]))if(c.k===k&&c.custom&&c.custom.dep){d=c.custom.dep;break}DEPC[k]=d;return d}
+const DEPC={};function depOf(k){const r=depRaw(k);return r&&r.dz&&typeof A!=='undefined'&&A.dis!==r.dz?null:r}
+function depRaw(k){if(DEP[k])return DEP[k];if(k in DEPC)return DEPC[k];let d=null;for(const p of PROT)for(const c of (p.crit||[]))if(c.k===k&&c.custom&&c.custom.dep){d=c.custom.dep;break}DEPC[k]=d;return d}
 function applies(k,ans){const d=depOf(k);if(!d)return true;const pa=applies(d.p,ans);if(pa===false)return false;if(!(d.p in ans))return null;const v=ans[d.p];if(v===SKIP||(typeof v==='string'&&UNK.test(v)))return true;
   if(d.num)return typeof v==='number';if(d.min!=null||d.max!=null){const x=Number(v);return !isNaN(x)&&(d.min==null||x>=d.min)&&(d.max==null||x<=d.max)}return Array.isArray(v)?v.some(x=>d.vals.includes(x)):d.vals.includes(v)}
 function evalC(c,ans){

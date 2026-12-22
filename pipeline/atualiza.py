@@ -193,6 +193,24 @@ def revisar():
             q=Q.get(k,'');cond=q.startswith('Se ') or any(str(o).startswith('Não se aplica') for o in Op.get(k,[]))
             if cond and not Dep.get(k) and ('*cond',k) not in ok:rep.append(f'[{dz}] condicional sem dep: {k} «{q[:80]}»');novos.append(['*cond',k])
     rep+=[f'chave com {len(v)} definições: {k}' for k,v in Dd.items() if len(v)>1]
+    # opção de lista (ex.: Tratamentos prévios) que repete uma pergunta própria da mesma doença
+    try:
+        H=open(os.path.join(D,'index.html')).read()
+        mm=re.search(r"const MMD=\[([^\]]*)\]",H);MMD=re.findall(r"'([^']*)'",mm.group(1)) if mm else []
+        for blk in re.split(r"\n\{id:'",H)[1:]:
+            dz=blk.split("'",1)[0];blk=blk.split('\n{id:',1)[0]
+            for qk,ol in re.findall(r"\{k:'(\w+)',t:'multi',q:'[^']*',(?:help:'[^']*',)?o:(\[[^\]]*\]|MMD)",blk):
+                ops=MMD if ol=='MMD' else re.findall(r"'([^']*)'",ol)
+                for o in ops:
+                    To=_tok(o)
+                    if not To:continue
+                    for k in por.get(dz,{}):
+                        if k==qk or (Dep.get(k) or {}).get('p')==qk:continue
+                        Tq=_tok(Q.get(k,''))
+                        if Tq and To<=Tq and len(Tq)<=len(To)+2 and ('*opc',dz+':'+o+'→'+k) not in ok:
+                            rep.append(f"[{dz}] opção «{o}» de {qk} repete a pergunta {k} «{Q.get(k,'')[:60]}»");novos.append(['*opc',dz+':'+o+'→'+k])
+    except Exception as x:rep.append(f'checagem de opções repetidas falhou: {x}')
+
     for e in E:
         if e.get('doenca')=='linf' and not any(c['k']=='sub' for c in e.get('crit',[])) and ('*semsub',e['id']) not in ok:
             rep.append(f"[linf] estudo sem pergunta de subtipo (aceitaria linfoma B, T e Hodgkin): {e['id']}");novos.append(['*semsub',e['id']])
