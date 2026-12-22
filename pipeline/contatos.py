@@ -58,6 +58,9 @@ for e in E:
     for c in e['centros']:
         k=chave(c);w=W.get(k) if k else None
         if not w:continue
+        if w.get('listados') is not None:
+            c['noSite']='listado' if (e.get('registro') in w['listados'] or e['id'] in w['listados']) else 'não listado'
+            if w.get('paginaEstudos'):c['siteUrl']=w['paginaEstudos']
         add=[]
         # contato específico do estudo publicado no site da instituição: substitui tudo
         es=(w.get('estudos') or {}).get(e.get('registro') or '') or (w.get('estudos') or {}).get(e['id'])

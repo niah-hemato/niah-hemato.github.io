@@ -131,7 +131,7 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
 <header><div class="wrap">
   <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C15 2 5 13 5 19a10 10 0 0 0 20 0C25 13 15 2 15 2z" fill="#fff"/><path d="M15 12.5C15.6 16.8 16.9 18.2 21.2 19C16.9 19.8 15.6 21.2 15 25.5C14.4 21.2 13.1 19.8 8.8 19C13.1 18.2 14.4 16.8 15 12.5Z" fill="#a3122a"/></svg><span class="brandtxt">Núcleo de Inteligência Artificial em Hematologia (NIAH) do HC-FMUSP-SP<small class="resp">Responsável: Thales Dalessandro Meneguin Pereira</small></span></div>
   <nav aria-label="Seções">
-    <button data-v="buscar" aria-current="true">Buscar protocolo</button>
+    <button data-v="buscar" aria-current="true">Buscar estudo clínico</button>
     <button data-v="lista">Estudos em andamento</button>
     <button data-v="encerrados">Estudos encerrados</button>
     <button data-v="stats" hidden>Estatísticas</button>
@@ -184,7 +184,7 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
 
 <section id="v-stats" hidden><div class="band"><div class="wrap">
   <div class="toolbar">
-    <div style="flex:1 1 320px"><h2>Uso do buscador</h2><p class="note" style="margin:6px 0 0">Registro anônimo de cada busca: doença, desfecho e número de protocolos compatíveis. Nenhuma resposta clínica nem dado do paciente é guardado. Busca incompleta é aquela em que a doença foi escolhida, mas o questionário não chegou ao fim (inclui buscas em andamento agora).</p></div>
+    <div style="flex:1 1 320px"><h2>Uso do buscador</h2><p class="note" style="margin:6px 0 0">Registro anônimo de cada busca: doença, desfecho e número de estudos clínicos compatíveis. Nenhuma resposta clínica nem dado do paciente é guardado. Busca incompleta é aquela em que a doença foi escolhida, mas o questionário não chegou ao fim (inclui buscas em andamento agora).</p></div>
     <label>Período<select id="stPer"><option value="0">Todo o período</option><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option></select></label>
   </div>
   <div id="stBody"><p class="empty">Carregando…</p></div>
@@ -193,8 +193,8 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
 </div></div></section>
 
 <section id="v-cadastrar" hidden><div class="band"><div class="wrap">
-  <h2 id="formTitle">Cadastrar protocolo</h2>
-  <p class="note" style="max-width:70ch">Os critérios estruturados geram as perguntas que os médicos respondem na busca: só é perguntado o que algum protocolo exige. Se um critério não estiver no banco de perguntas, crie uma pergunta personalizada. Critérios deixados apenas no texto livre não geram perguntas; serão lidos pela IA e confirmados pelo centro.</p>
+  <h2 id="formTitle">Cadastrar estudo clínico</h2>
+  <p class="note" style="max-width:70ch">Os critérios estruturados geram as perguntas que os médicos respondem na busca: só é perguntado o que algum estudo clínico exige. Se um critério não estiver no banco de perguntas, crie uma pergunta personalizada. Critérios deixados apenas no texto livre não geram perguntas; serão lidos pela IA e confirmados pelo centro.</p>
   <form class="form" id="pform" novalidate>
     <div class="f2">
       <label>Título do estudo<input name="titulo" required></label>
@@ -228,7 +228,7 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
       <label style="margin-top:14px">Como encaminhar <small>quem contatar, documentos e exames necessários, custeio de deslocamento</small><textarea name="encaminhar"></textarea></label>
     </fieldset>
     <div id="formMsg" class="status" hidden></div>
-    <div class="row"><button class="btn" type="submit" id="saveBtn">Salvar protocolo</button><button class="btn ghost" type="button" id="cancelEdit" hidden>Cancelar edição</button></div>
+    <div class="row"><button class="btn" type="submit" id="saveBtn">Salvar estudo clínico</button><button class="btn ghost" type="button" id="cancelEdit" hidden>Cancelar edição</button></div>
   </form>
 </div></div></section>
 <section id="v-retorno" hidden><div class="band"><div class="wrap"><div class="qcard" id="retCard"></div></div></div></section>
@@ -333,7 +333,7 @@ const COMMON=[
  {k:'infec',t:'multi',q:'Infecções crônicas',o:['HIV','Hepatite B ativa','Hepatite C','Nenhuma']}];
 const disById=id=>DIS.find(d=>d.id===id);
 const UNK=/^(Desconhecid[oa]|Não avaliad[oa]|Indefinido|Pendente|Não calculado)$/;
-/* perguntas disponíveis para uma doença (situação primeiro) + personalizadas vindas dos protocolos */
+/* perguntas disponíveis para uma doença (situação primeiro) + personalizadas vindas dos estudos clínicos */
 function bank(dis,prots){
   const d=disById(dis);if(!d)return[];
   const b=[];if(d.pre)b.push(...d.pre);if(d.sit.length)b.push({k:'sit',t:'single',q:'Situação atual da doença',o:d.sit});
@@ -440,7 +440,7 @@ function renderQ(){
   if(!A.dis||cur?.k==='dis'){
     const cnt=id=>PROT.filter(p=>p.doenca===id&&recruiting(p)).length;
     c.innerHTML=`<div class="qhead"><span class="count">${recruitLine()}</span></div><div class="prog"><i style="width:0"></i></div>
-    <p class="qtext">Qual é a doença do paciente?</p><p class="help">${loaded?'O número ao lado de cada doença é o de protocolos recrutando.':'Carregando protocolos…'}</p>
+    <p class="qtext">Qual é a doença do paciente?</p><p class="help">${loaded?'O número ao lado de cada doença é o de estudos clínicos recrutando.':'Carregando estudos clínicos…'}</p>
     <div class="opts">${DIS.map(d=>`<button class="opt radio" data-o="${d.id}" aria-pressed="${A.dis===d.id}"><span class="box"></span>${esc(d.n)}<small>${cnt(d.id)}</small></button>`).join('')}</div>`;
     c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(A.dis!==b.dataset.o){A={dis:b.dataset.o};ORD=['dis'];lastAI={};logStart()}cur=null;renderAll()});
     return;
@@ -458,9 +458,9 @@ function renderQ(){
   if(q.t==='tempo'){const num=typeof val==='number';const tratado=q.k==='ult_t'&&((typeof A.linhas==='number'&&A.linhas>=1)||/recidiv|refrat|reca[ií]d|remiss|falha/i.test(String(A.sit||''))||(Array.isArray(A.expo)&&A.expo.some(x=>!UNK.test(x))));body=`<div class="opts">${(q.o||[]).filter(o=>!(tratado&&/^Nunca/.test(o))).map(o=>`<button class="opt radio" data-o="${esc(o)}" aria-pressed="${val===o}"><span class="box"></span>${esc(o)}</button>`).join('')}<button class="opt radio" id="tsim" aria-pressed="${num}"><span class="box"></span>${esc(q.sim||'Sim')}</button></div><div id="tbox" ${num?'':'hidden'} style="margin-top:10px"><label class="help" for="qin">${esc(q.qt||('Há '+(/^semanas$/.test(q.u)?'quantas ':'quantos ')+(q.u||'meses')+'?'))}</label><br><input id="qin" type="text" inputmode="decimal" placeholder="${esc(q.u||'meses')}" value="${num?val:''}" style="max-width:200px"> <button class="btn" id="next">Continuar</button></div>`}
   if(q.t==='num')body=`<input id="qin" type="text" inputmode="decimal" placeholder="Número" value="${val===SKIP?'':esc(val??'')}" style="max-width:200px">`;
   const users=al.filter(p=>(p.crit||[]).some(x=>x.k===q.k)).length;
-  c.innerHTML=`<div class="qhead"><span class="count"><b>${al.length}</b> de ${tot} protocolos ainda compatíveis</span><span class="qnum">Pergunta ${done+1} de no máximo ${done+Math.max(rem,1)}</span>${done>0?'<button class="btn ghost sm" id="back">Voltar</button>':''}</div>
+  c.innerHTML=`<div class="qhead"><span class="count"><b>${al.length}</b> de ${tot} estudos clínicos ainda compatíveis</span><span class="qnum">Pergunta ${done+1} de no máximo ${done+Math.max(rem,1)}</span>${done>0?'<button class="btn ghost sm" id="back">Voltar</button>':''}</div>
   <div class="prog"><i style="width:${pct}%"></i></div>
-  <p class="qtext">${esc(q.q)}</p><p class="help">${q.help?esc(q.help)+' ':''}Critério de ${users} protocolo(s) ainda compatível(is).</p>${body}
+  <p class="qtext">${esc(q.q)}</p><p class="help">${q.help?esc(q.help)+' ':''}Critério de ${users} estudo(s) clínico(s) ainda compatível(is).</p>${body}
   <div class="row">${q.t!=='single'&&q.t!=='tempo'?'<button class="btn" id="next">Continuar</button>':''}${q.t==='multi'?'<button class="btn ghost" id="none">Nenhum destes</button>':''}<button class="btn ghost" id="skipq">Não sei / pular</button></div>`;
   c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const o=b.dataset.o;
@@ -484,9 +484,9 @@ function renderStop(){
   if(loaded)logEnd('sem_protocolo',tot.length?'criterios':gr.length?'sem_perguntas':'sem_estudo',[]);
   const c=$('#qcard');
   const reasons=tot.map(p=>{const f=(p.crit||[]).filter(x=>evalC(x,A)==='fail');return `<li><strong>${esc(p.sigla||p.titulo)}</strong> (${esc(centersOf(p)[0].nome)}):${f.map(x=>esc(cText(x,b))+' — paciente: '+esc(shown(x.k,A[x.k]))).join('; ')}</li>`}).join('');
-  c.innerHTML=`<div class="stop card" style="border-radius:12px"><div class="qhead"><span class="count zero"><b>0</b> protocolos compatíveis</span></div>
-  ${tot.length?`<h3 style="margin-top:12px">Nenhum estudo em andamento aceita este paciente pelos critérios estruturados.</h3><p class="help" style="margin-top:6px">O questionário foi interrompido porque as respostas já excluem todos os ${tot.length} protocolo(s) de ${esc(disById(A.dis).n)}:</p><ul>${reasons}</ul>`
-   :gr.length?`<h3 style="margin-top:12px">Ainda não há perguntas para os estudos de ${esc(disById(A.dis).n)}.</h3>`:`<h3 style="margin-top:12px">Não há protocolos recrutando para ${esc(disById(A.dis).n)}.</h3><p class="help" style="margin-top:6px">Nem o ClinicalTrials.gov nem a ABHH têm estudo recrutando no Brasil para esta doença hoje.</p>`}
+  c.innerHTML=`<div class="stop card" style="border-radius:12px"><div class="qhead"><span class="count zero"><b>0</b> estudos clínicos compatíveis</span></div>
+  ${tot.length?`<h3 style="margin-top:12px">Nenhum estudo em andamento aceita este paciente pelos critérios estruturados.</h3><p class="help" style="margin-top:6px">O questionário foi interrompido porque as respostas já excluem todos os ${tot.length} estudo(s) clínico(s) de ${esc(disById(A.dis).n)}:</p><ul>${reasons}</ul>`
+   :gr.length?`<h3 style="margin-top:12px">Ainda não há perguntas para os estudos de ${esc(disById(A.dis).n)}.</h3>`:`<h3 style="margin-top:12px">Não há estudos clínicos recrutando para ${esc(disById(A.dis).n)}.</h3><p class="help" style="margin-top:6px">Nem o ClinicalTrials.gov nem a ABHH têm estudo recrutando no Brasil para esta doença hoje.</p>`}
   ${gr.length?`<p class="help" style="margin-top:10px"><strong>${gr.length} estudo(s) recrutando para esta doença ainda não tiveram os critérios convertidos em perguntas</strong> e por isso não foram avaliados automaticamente. Confira os critérios deles manualmente.</p>`:''}
   <div class="row">${ORD.length>1?'<button class="btn ghost" id="back">Corrigir a última resposta</button>':''}${tot.length||gr.length?'<button class="btn ghost" id="seeAll">Conferir os critérios desses estudos</button>':''}<button class="btn ghost" id="chg">Trocar doença</button><button class="btn" id="reset">Novo paciente</button></div></div>`;
   if($('#seeAll'))$('#seeAll').onclick=seeAll;
@@ -497,7 +497,7 @@ function renderStop(){
 function renderDone(){
   const al=alive(A);
   logEnd('com_protocolo','',al.map(p=>p.id));
-  $('#qcard').innerHTML=`<div class="qhead"><span class="count"><b>${al.length}</b> de ${forDis().length} protocolos compatíveis</span></div><div class="prog"><i style="width:100%"></i></div>
+  $('#qcard').innerHTML=`<div class="qhead"><span class="count"><b>${al.length}</b> de ${forDis().length} estudos clínicos compatíveis</span></div><div class="prog"><i style="width:100%"></i></div>
   <p class="qtext">Questionário concluído.</p><p class="help">Abaixo, cada estudo da doença aparece como candidato (verde), candidato a depender dos dados que você pulou (amarelo) ou não candidato, com o motivo (vermelho). Critérios que ficaram só no texto livre não geraram perguntas: confira com a IA ou com o centro.</p>
   <div class="row"><button class="btn ghost" id="seeAll">Ver também os estudos não indicados</button><button class="btn ghost" id="reset">Novo paciente</button></div>`;
   $('#reset').onclick=reset;$('#seeAll').onclick=seeAll;showResults();
@@ -546,7 +546,7 @@ function card(p,{ai,unk,fails,withRef,cmp,gray}){
   const prazo=p.fimSelecao?`<span class="tag ${dd!=null&&dd<=30?'maybe':''}">Seleção até ${fmtD(p.fimSelecao)}${dd!=null&&dd<=90?` · faltam ${dd} dia${dd===1?'':'s'}`:''}</span>`:'';
   const cs=sortedCenters(p);
   const cen=cs.map((c,i)=>`<li class="cen"><div class="cn"><strong>${esc(c.nome)}</strong><span class="note">${esc(c.cidade)}${c.uf?'/'+esc(c.uf):''}${c._d<4&&PROXL[c._d]?' · <b class="near">'+PROXL[c._d]+'</b>':''}</span></div>
-    <div class="cd">${c.pi?`<span>IP: ${esc(c.pi)}</span>`:''}${c.contato?`<span>Contato: ${esc(c.contato)}</span>`:''}${c.email?`<span>E-mail: <strong>${esc(c.email)}</strong></span>`:''}${c.tel?`<span>Telefone: <strong>${esc(c.tel)}</strong></span>`:''}${c.whats&&c.whats!==c.tel?`<span>WhatsApp: <strong>${esc(c.whats)}</strong></span>`:''}${!c.email&&!c.tel&&!c.whats?((p.contatoCentral||[]).length?'<span>Contato não informado para este centro; use o contato central do estudo (abaixo)</span>':'<span>Contato não informado; use outro centro ou pesquisa@abhh.org.br</span>'):''}${c.obs&&!/use o contato central/i.test(c.obs)?`<span class="obs">${esc(c.obs)}</span>`:''}${(c.email||c.tel)&&c.fonteContato?`<span class="note">Fonte do contato: ${esc(c.fonteContato)}</span>`:''}</div></li>`).join('');
+    <div class="cd">${c.pi?`<span>IP: ${esc(c.pi)}</span>`:''}${c.contato?`<span>Contato: ${esc(c.contato)}</span>`:''}${c.email?`<span>E-mail: <strong>${esc(c.email)}</strong></span>`:''}${c.tel?`<span>Telefone: <strong>${esc(c.tel)}</strong></span>`:''}${c.whats&&c.whats!==c.tel?`<span>WhatsApp: <strong>${esc(c.whats)}</strong></span>`:''}${!c.email&&!c.tel&&!c.whats?((p.contatoCentral||[]).length?'<span>Contato não informado para este centro; use o contato central do estudo (abaixo)</span>':'<span>Contato não informado; use outro centro ou pesquisa@abhh.org.br</span>'):''}${c.obs&&!/use o contato central/i.test(c.obs)?`<span class="obs">${esc(c.obs)}</span>`:''}${(c.email||c.tel)&&c.fonteContato?`<span class="note">Fonte do contato: ${esc(c.fonteContato)}</span>`:''}${(()=>{const f=[c.manual?(/Site da institui/.test(c.fonteContato||'')?'site da instituição':'informado pelo usuário'):(p.id.startsWith('ct-')?'ClinicalTrials.gov':'ABHH')];if(c.noSite==='listado'&&!f.includes('site da instituição'))f.push('site da instituição');return `<span class="note">Estudo neste centro informado por: ${f.join(' e ')}${c.noSite==='não listado'?` · <b>não aparece na <a href="${esc(c.siteUrl||'#')}" target="_blank" rel="noopener">página de estudos da instituição</a>; confirme com o centro antes de encaminhar</b>`:''}</span>`})()}</div></li>`).join('');
   const mine=UID&&p.owner===UID;
   return `<article class="pc ${v?'v-'+v:''}">
   <div class="tags">${withRef?'':`<span class="tag">${esc(disById(p.doenca)?.n||p.doenca)}</span>`}${lab}${prazo}<span class="tag">${esc(p.fase)}</span>${p.patrocinador?`<span class="tag">${esc(p.patrocinador)}</span>`:''}${p.exemplo?'<span class="tag ex">Exemplo fictício</span>':''}</div>
@@ -666,13 +666,13 @@ function renderStats(){
   $('#stBody').innerHTML=B.length?`<div class="kpis">
    <div class="kpi"><span>Buscas iniciadas</span><b>${B.length}</b></div>
    <div class="kpi k-inc"><span>Incompletas</span><b>${inc}</b><small>${pct(inc)}</small></div>
-   <div class="kpi k-com"><span>Concluídas com protocolo</span><b>${com}</b><small>${pct(com)}</small></div>
-   <div class="kpi k-sem"><span>Concluídas sem protocolo</span><b>${sem}</b><small>${pct(sem)} · ${semE} sem estudo na doença, ${semC} excluídas pelos critérios</small></div>
-   <div class="kpi"><span>E-mails de encaminhamento enviados</span><b>${enc}</b><small>${encB} de ${com} busca(s) com protocolo geraram e-mail</small></div></div>
+   <div class="kpi k-com"><span>Concluídas com estudo clínico</span><b>${com}</b><small>${pct(com)}</small></div>
+   <div class="kpi k-sem"><span>Concluídas sem estudo clínico</span><b>${sem}</b><small>${pct(sem)} · ${semE} sem estudo na doença, ${semC} excluídas pelos critérios</small></div>
+   <div class="kpi"><span>E-mails de encaminhamento enviados</span><b>${enc}</b><small>${encB} de ${com} busca(s) com estudo clínico geraram e-mail</small></div></div>
    <h3 style="margin:28px 0 10px">Por doença</h3>
-   <div class="leg"><span><i class="sw k-com"></i>Com protocolo</span><span><i class="sw k-sem"></i>Sem protocolo</span><span><i class="sw k-inc"></i>Incompleta</span></div>
+   <div class="leg"><span><i class="sw k-com"></i>Com estudo clínico</span><span><i class="sw k-sem"></i>Sem estudo clínico</span><span><i class="sw k-inc"></i>Incompleta</span></div>
    <div class="bars">${byD.map(x=>`<div class="br"><span class="bl">${esc(x.n)}</span><div class="bt" style="width:${Math.max(4,100*x.t/mx)}%"><i class="k-com" style="flex:${x.com}"></i><i class="k-sem" style="flex:${x.sem}"></i><i class="k-inc" style="flex:${x.inc}"></i></div><span class="bn">${x.t}</span></div>`).join('')}</div>
-   <div class="scroll" style="margin-top:18px"><table class="tb"><thead><tr><th>Doença</th><th class="num">Buscas</th><th class="num">Com protocolo</th><th class="num">Sem protocolo</th><th class="num">Incompletas</th></tr></thead><tbody>${byD.map(x=>`<tr><td>${esc(x.n)}</td><td class="num">${x.t}</td><td class="num">${x.com}</td><td class="num">${x.sem}</td><td class="num">${x.inc}</td></tr>`).join('')}</tbody></table></div>
+   <div class="scroll" style="margin-top:18px"><table class="tb"><thead><tr><th>Doença</th><th class="num">Buscas</th><th class="num">Com estudo clínico</th><th class="num">Sem estudo clínico</th><th class="num">Incompletas</th></tr></thead><tbody>${byD.map(x=>`<tr><td>${esc(x.n)}</td><td class="num">${x.t}</td><td class="num">${x.com}</td><td class="num">${x.sem}</td><td class="num">${x.inc}</td></tr>`).join('')}</tbody></table></div>
    ${topEnc?`<h3 style="margin:28px 0 10px">Estudos mais encaminhados</h3><table class="tb"><thead><tr><th>Estudo</th><th class="num">E-mails enviados</th></tr></thead><tbody>${topEnc}</tbody></table>`:''}`
    :'<p class="empty">Nenhuma busca registrada neste período.</p>';
 }
@@ -750,11 +750,11 @@ Para nos ajudar a avaliar esta ferramenta, informe o desfecho deste encaminhamen
   };
 }
 
-/* ---------- IA: lê apenas o texto livre dos protocolos que sobraram ---------- */
+/* ---------- IA: lê apenas o texto livre dos estudos clínicos que sobraram ---------- */
 $('#aiBtn').onclick=async()=>{
   const cand=alive(A).slice(0,15);if(!AI||!cand.length)return;
   const s=$('#aiStatus');s.hidden=false;s.className='status';s.innerHTML='<span class="spin"></span>A IA está lendo os critérios em texto livre…';$('#aiBtn').disabled=true;
-  const prompt=`Você é um hematologista especialista em pesquisa clínica. O paciente abaixo já passou nos critérios estruturados de cada protocolo. Avalie os critérios de inclusão e exclusão em texto livre, usando somente as informações dadas. Quando um critério depende de dado não informado, coloque-o em "a_confirmar" em vez de assumir. Responda em português.
+  const prompt=`Você é um hematologista especialista em pesquisa clínica. O paciente abaixo já passou nos critérios estruturados de cada estudo clínico. Avalie os critérios de inclusão e exclusão em texto livre, usando somente as informações dadas. Quando um critério depende de dado não informado, coloque-o em "a_confirmar" em vez de assumir. Responda em português.
 
 PACIENTE
 Doença: ${disById(A.dis).n}
@@ -796,14 +796,14 @@ function rowQ(r){return r.k==='__new'?null:bank($('#pDis').value,[]).find(x=>x.k
 function renderCrit(){
   const b=bank($('#pDis').value,[]);
   const el=$('#critRows');
-  if(!CR.length){el.innerHTML='<p class="note" style="margin:0">Nenhum critério estruturado ainda. Sem critérios, o protocolo só aparece pela doença.</p>';return}
+  if(!CR.length){el.innerHTML='<p class="note" style="margin:0">Nenhum critério estruturado ainda. Sem critérios, o estudo clínico só aparece pela doença.</p>';return}
   el.innerHTML=CR.map((r,i)=>{
     const q=r.custom?{t:'single',o:r.custom.o}:rowQ(r);
     let cfg='';
     if(r.custom)cfg=`<div class="f2"><label>Pergunta<input data-i="${i}" data-f="cq" value="${esc(r.custom.q)}" placeholder="Ex.: Neuropatia periférica grau ≥ 2?"></label><label>Opções de resposta <small>separadas por ;</small><input data-i="${i}" data-f="co" value="${esc(r.custom.o.join('; '))}" placeholder="Sim; Não; Desconhecido"></label></div>`;
     if(q&&q.t==='num')cfg+=`<div class="f2"><label>Mínimo<input type="number" data-i="${i}" data-f="min" value="${esc(r.min??'')}"></label><label>Máximo<input type="number" data-i="${i}" data-f="max" value="${esc(r.max??'')}"></label></div>`;
     if(q&&q.t==='multi')cfg+=`<label>Regra<select data-i="${i}" data-f="modo"><option value="algum"${r.modo==='algum'?' selected':''}>Exige ao menos um dos marcados</option><option value="todos"${r.modo==='todos'?' selected':''}>Exige todos os marcados</option><option value="nenhum"${r.modo==='nenhum'?' selected':''}>Exclui se tiver qualquer um dos marcados</option></select></label>`;
-    if(q&&(q.t==='single'||q.t==='multi'))cfg+=`<p class="note" style="margin:0">${q.t==='single'?'Respostas aceitas pelo protocolo:':'Itens:'}</p><div class="checks">${q.o.map(o=>`<label><input type="checkbox" data-i="${i}" data-f="val" value="${esc(o)}" ${(r.vals||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
+    if(q&&(q.t==='single'||q.t==='multi'))cfg+=`<p class="note" style="margin:0">${q.t==='single'?'Respostas aceitas pelo estudo clínico:':'Itens:'}</p><div class="checks">${q.o.map(o=>`<label><input type="checkbox" data-i="${i}" data-f="val" value="${esc(o)}" ${(r.vals||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
     return `<div class="crow"><div class="top"><label>Pergunta do critério<select data-i="${i}" data-f="k"><option value="">Escolha…</option>${b.map(x=>`<option value="${esc(x.k)}"${x.k===r.k?' selected':''}>${esc(x.q)}</option>`).join('')}<option value="__new"${r.custom?' selected':''}>Nova pergunta (personalizada)</option></select></label><button class="btn ghost sm" type="button" data-rm="${i}">Remover</button></div>${cfg}</div>`}).join('');
 }
 $('#critRows').addEventListener('change',e=>{
@@ -841,9 +841,9 @@ F.onsubmit=async e=>{
     owner:UID||null,atualizado:new Date().toISOString(),exemplo:false};
   $('#saveBtn').disabled=true;
   try{
-    if(editing){const old=PROT.find(p=>p.id===editing);if(old&&Array.isArray(old.centros)&&old.centros.length>1)doc.centros=[doc.centros[0],...old.centros.slice(1)];for(const k of ['fonte','patrocinador'])if(old&&old[k])doc[k]=old[k];doc.criado=old?.criado||doc.atualizado;doc.owner=old?.owner||UID;doc.exemplo=!!old?.exemplo;await DB.collection('protocolos').doc(editing).set(doc)}
-    else{doc.criado=doc.atualizado;await DB.collection('protocolos').add(doc)}
-    msg(editing?'Protocolo atualizado.':'Protocolo cadastrado. Seus critérios já geram perguntas na busca.',true);F.reset();CR=[];renderCrit();editing=null;$('#cancelEdit').hidden=true;$('#formTitle').textContent='Cadastrar protocolo';
+    if(editing){const old=PROT.find(p=>p.id===editing);if(old&&Array.isArray(old.centros)&&old.centros.length>1)doc.centros=[doc.centros[0],...old.centros.slice(1)];for(const k of ['fonte','patrocinador'])if(old&&old[k])doc[k]=old[k];doc.criado=old?.criado||doc.atualizado;doc.owner=old?.owner||UID;doc.exemplo=!!old?.exemplo;await DB.collection('estudos clínicos').doc(editing).set(doc)}
+    else{doc.criado=doc.atualizado;await DB.collection('estudos clínicos').add(doc)}
+    msg(editing?'Estudo clínico atualizado.':'Estudo clínico cadastrado. Seus critérios já geram perguntas na busca.',true);F.reset();CR=[];renderCrit();editing=null;$('#cancelEdit').hidden=true;$('#formTitle').textContent='Cadastrar estudo clínico';
   }catch(err){msg(err&&err.code==='invalid_argument'?'Sua conta não tem permissão de escrita neste banco. Peça ao responsável acesso de Colaborador.':err&&err.code==='quota_exceeded'?'O banco atingiu o limite de capacidade.':'Não foi possível salvar agora. Tente de novo.')}
   $('#saveBtn').disabled=false;
 };
@@ -851,10 +851,10 @@ function editP(id){const p=PROT.find(x=>x.id===id);if(!p)return;editing=id;show(
   const c0=centersOf(p)[0]||{};for(const k of ['titulo','sigla','fase','tipo','status','incl','excl','registro','link','encaminhar','fimSelecao'])if(F.elements[k])F.elements[k].value=p[k]??'';
   F.elements.centro.value=c0.nome||'';F.elements.cidade.value=c0.cidade||'';F.elements.uf.value=c0.uf||'';F.elements.pi.value=c0.pi||'';F.elements.email.value=c0.email||'';F.elements.tel.value=c0.tel||'';F.elements.levar.value=(p.levar||[]).join('\n');
   F.elements.doenca.value=p.doenca;CR=(p.crit||[]).map(c=>JSON.parse(JSON.stringify(c)));renderCrit();
-  $('#formTitle').textContent='Editar protocolo';$('#cancelEdit').hidden=false;$('#formMsg').hidden=true}
-$('#cancelEdit').onclick=()=>{editing=null;F.reset();CR=[];renderCrit();$('#cancelEdit').hidden=true;$('#formTitle').textContent='Cadastrar protocolo'};
+  $('#formTitle').textContent='Editar estudo clínico';$('#cancelEdit').hidden=false;$('#formMsg').hidden=true}
+$('#cancelEdit').onclick=()=>{editing=null;F.reset();CR=[];renderCrit();$('#cancelEdit').hidden=true;$('#formTitle').textContent='Cadastrar estudo clínico'};
 async function delP(id,b){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmar exclusão';return}
-  try{await DB.collection('protocolos').doc(id).delete()}catch(e){b.textContent='Não foi possível excluir'}}
+  try{await DB.collection('estudos clínicos').doc(id).delete()}catch(e){b.textContent='Não foi possível excluir'}}
 
 /* ---------- Estudos encerrados ---------- */
 function encRows(){

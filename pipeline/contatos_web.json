@@ -11,6 +11,16 @@
   "email": "pesquisa.clinica@bp.org.br",
   "tel": "(11) 94319-2119",
   "fonte": "Site da instituição (2026-12-22): https://www.bp.org.br/educacao-e-pesquisa/pesquisa/pesquisa-clinica-hematologia",
-  "substitui": true
+  "substitui": true,
+  "listados": [
+   "NCT07518186",
+   "NCT05623020",
+   "NCT05254743",
+   "NCT06499285",
+   "NCT06465953",
+   "NCT05037760",
+   "NCT06852222"
+  ],
+  "paginaEstudos": "https://www.bp.org.br/educacao-e-pesquisa/pesquisa/pesquisa-clinica-hematologia"
  }
 }
