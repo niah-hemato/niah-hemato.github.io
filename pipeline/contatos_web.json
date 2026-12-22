@@ -1,2 +1,16 @@
-{"hemoes":{"tel":"(27) 3636-7947","fonte":"Internet — Centro de Pesquisa do Hemoes, divulgado em notícia de mai/2026 (eshoje.com.br)"},
- "ufg":{"tel":"(62) 3644-8038","fonte":"Internet — folder da Unidade de Pesquisa Clínica do HC-UFG/Ebserh (gov.br, atualizado em mar/2022)"}}
+{
+ "hemoes": {
+  "tel": "(27) 3636-7947",
+  "fonte": "Internet — Centro de Pesquisa do Hemoes, divulgado em notícia de mai/2026 (eshoje.com.br)"
+ },
+ "ufg": {
+  "tel": "(62) 3644-8038",
+  "fonte": "Internet — folder da Unidade de Pesquisa Clínica do HC-UFG/Ebserh (gov.br, atualizado em mar/2022)"
+ },
+ "bp": {
+  "email": "pesquisa.clinica@bp.org.br",
+  "tel": "(11) 94319-2119",
+  "fonte": "Site da instituição (2026-12-22): https://www.bp.org.br/educacao-e-pesquisa/pesquisa/pesquisa-clinica-hematologia",
+  "substitui": true
+ }
+}

@@ -667,88 +667,106 @@
      "id": "ct-NCT06342115",
      "i": 0,
      "estudo": "CLEMENT",
-     "registro": "NCT06342115"
+     "registro": "NCT06342115",
+     "site": "não listado"
     },
     {
      "id": "abhh-6e923b1",
      "i": 7,
      "estudo": "CAMeLot-2",
-     "registro": "NCT06852222"
+     "registro": "NCT06852222",
+     "site": "listado"
     },
     {
      "id": "ct-NCT05037760",
      "i": 3,
      "estudo": "Elritercepte isolado ou com ruxolitinibe na anemia da mielofibrose",
-     "registro": "NCT05037760"
+     "registro": "NCT05037760",
+     "site": "listado"
     },
     {
      "id": "ct-NCT06149286",
      "i": 9,
      "estudo": "OLYMPIA-5",
-     "registro": "NCT06149286"
+     "registro": "NCT06149286",
+     "site": "não listado"
     },
     {
      "id": "ct-NCT06465953",
      "i": 2,
      "estudo": "PyramIDH",
-     "registro": "NCT06465953"
+     "registro": "NCT06465953",
+     "site": "listado"
     },
     {
      "id": "abhh-f2b53ce",
      "i": 2,
      "estudo": "APARNA",
-     "registro": "NCT06934967"
+     "registro": "NCT06934967",
+     "site": "não listado"
     },
     {
      "id": "ct-NCT06084936",
      "i": 7,
      "estudo": "GLOBRYTE",
-     "registro": "NCT06084936"
+     "registro": "NCT06084936",
+     "site": "não listado"
     },
     {
      "id": "ct-NCT05744921",
      "i": 1,
      "estudo": "ACCESS-EXT",
-     "registro": "NCT05744921"
+     "registro": "NCT05744921",
+     "site": "não listado"
     },
     {
      "id": "ct-NCT05254743",
      "i": 10,
      "estudo": "BRUIN-CLL-314",
-     "registro": "NCT05254743"
+     "registro": "NCT05254743",
+     "site": "listado"
     },
     {
      "id": "abhh-2078dda",
      "i": 2,
      "estudo": "BGB-16673-101",
-     "registro": "NCT05006716"
+     "registro": "NCT05006716",
+     "site": "não listado"
     },
     {
      "id": "abhh-c1be3f9",
      "i": 1,
      "estudo": "TRIlogy-5",
-     "registro": "NCT07518186"
+     "registro": "NCT07518186",
+     "site": "listado"
     },
     {
      "id": "abhh-50362dd-lla",
      "i": 3,
      "estudo": "CARTHEDRALL-01 (LLA)",
-     "registro": "NCT06101381"
+     "registro": "NCT06101381",
+     "site": "não listado"
     },
     {
      "id": "abhh-50362dd-linf",
      "i": 3,
      "estudo": "CARTHEDRALL-01 (LNH)",
-     "registro": "NCT06101381"
+     "registro": "NCT06101381",
+     "site": "não listado"
     },
     {
      "id": "ct-NCT05623020",
      "i": 6,
      "estudo": "MagnetisMM-6",
-     "registro": "NCT05623020"
+     "registro": "NCT05623020",
+     "site": "listado"
     }
    ],
-   "status": "pendente"
+   "status": "feito",
+   "revisado_em": "2026-12-22",
+   "url": "https://www.bp.org.br/educacao-e-pesquisa/pesquisa/pesquisa-clinica-hematologia",
+   "contato_encontrado": "pesquisa.clinica@bp.org.br; (11) 94319-2119",
+   "obs": "Página indicada pelo usuário. Site lista também RENEW (NCT06499285, PI Phillip Scheinberg), que no NIAH não tinha a BP como centro: centro acrescentado. O site escreve o MagnetisMM-6 como \"NCT1071006\" (é o protocolo C1071006, NCT05623020)."
   },
   {
    "inst": "unicamp",
