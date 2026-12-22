@@ -11,12 +11,16 @@
   const H=(x)=>{const t=sess(),h={apikey:K,'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;return Object.assign(h,x||{})};
   const T=U+'/rest/v1/buscas';
   async function req(url,o){const r=await fetch(url,o);if(!r.ok)throw new Error('db '+r.status);return r.status===204?null:r.json().catch(()=>null)}
+  // gravações passam por funções do banco (a tabela não aceita escrita direta); leitura só para o administrador
+  const RPC=(fn,args)=>req(U+'/rest/v1/rpc/'+fn,{method:'POST',headers:H(),body:JSON.stringify(args)});
   const LOC={};
+  window.NIAH_API={ok:!!(U&&K),rpc:RPC,ler:(tab,q)=>req(U+'/rest/v1/'+tab+'?'+(q||'select=*'),{headers:H()})};
   function snap(rows){return {docs:(rows||[]).map(r=>({id:r.id,data:()=>r.data})),metadata:{fromCache:false}}}
   const buscas={
     doc:id=>({
-      set:async d=>{LOC[id]=Object.assign({},d);await req(T,{method:'POST',headers:H({Prefer:'resolution=merge-duplicates'}),body:JSON.stringify({id,data:LOC[id]})})},
-      update:async d=>{LOC[id]=Object.assign({},LOC[id]||{},d);await req(T+'?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H(),body:JSON.stringify({data:LOC[id]})})},
+      // se a função ainda não existir no banco, grava do jeito antigo
+      set:async d=>{LOC[id]=Object.assign({},d);try{await RPC('registrar_busca',{p_id:id,p_data:d})}catch(e){await req(T,{method:'POST',headers:H({Prefer:'resolution=merge-duplicates'}),body:JSON.stringify({id,data:LOC[id]})})}},
+      update:async d=>{LOC[id]=Object.assign({},LOC[id]||{},d);try{await RPC('registrar_busca',{p_id:id,p_data:d})}catch(e){await req(T+'?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:H(),body:JSON.stringify({data:LOC[id]})})}},
       delete:async()=>{await req(T+'?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H()})}
     }),
     get:async()=>snap(await req(T+'?select=id,data',{headers:H()})),

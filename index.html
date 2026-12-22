@@ -44,7 +44,7 @@ nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-v
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
 .qhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--mut);font-size:14px}
-.qnum{font-weight:600;color:var(--ink);white-space:nowrap}.prog{height:6px;background:var(--rose);border-radius:9px;margin:10px 0 22px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qnum{font-weight:600;color:var(--ink);white-space:nowrap}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.prog{height:6px;background:var(--rose);border-radius:9px;margin:10px 0 22px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
 .qtext{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin:0 0 6px}
 .help{color:var(--mut);font-size:14px;margin:0 0 16px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -134,7 +134,7 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
     <button data-v="buscar" aria-current="true">Buscar protocolo</button>
     <button data-v="lista">Estudos em andamento</button>
     <button data-v="encerrados">Estudos encerrados</button>
-    <button data-v="stats">Estatísticas</button>
+    <button data-v="stats" hidden>Estatísticas</button>
   </nav>
 </div></header>
 
@@ -188,6 +188,7 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
     <label>Período<select id="stPer"><option value="0">Todo o período</option><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option></select></label>
   </div>
   <div id="stBody"><p class="empty">Carregando…</p></div>
+  <div id="encAdm"></div>
   <div class="row" id="stReset" hidden style="margin-top:28px"><button class="btn ghost sm" id="stResetBtn" type="button">Zerar estatísticas</button><span class="note" id="stResetMsg"></span></div>
 </div></div></section>
 
@@ -230,12 +231,13 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
     <div class="row"><button class="btn" type="submit" id="saveBtn">Salvar protocolo</button><button class="btn ghost" type="button" id="cancelEdit" hidden>Cancelar edição</button></div>
   </form>
 </div></div></section>
+<section id="v-retorno" hidden><div class="band"><div class="wrap"><div class="qcard" id="retCard"></div></div></div></section>
 </main>
 
 <footer class="band"><div class="wrap">Protótipo NIAH. A triagem é auxiliar e não substitui a avaliação de elegibilidade pela equipe do estudo. Não registre dados identificáveis de pacientes (LGPD).</div></footer>
 
 <script src="config.js?v=3"></script>
-<script src="niah-backend.js?v=3"></script>
+<script src="niah-backend.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -610,6 +612,10 @@ function logEnd(status,motivo,ids){
   const id=SID,d={status,motivo,doenca:A.dis,nProtocolos:ids.length,protocolos:ids.slice(0,60),respostas:ORD.length,atualizado:new Date().toISOString()};
   wr(()=>DB.collection('buscas').doc(id).update(d));
 }
+const CODS={},ENCR=[];
+function novoCod(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(6);crypto.getRandomValues(r);return 'NIAH-'+[...r].map(x=>a[x%a.length]).join('')}
+function regEnc(p,c,cod){const api=window.NIAH_API;if(!api||!api.ok||ENCR.includes(cod))return;ENCR.push(cod);
+  api.rpc('registrar_encaminhamento',{p_codigo:cod,p_estudo_id:p.id,p_estudo:(p.sigla?p.sigla+' – ':'')+p.titulo,p_centro_destino:c.nome||'',p_medico_nome:MED.nome||'',p_medico_crm:MED.crm||'',p_centro_origem:MED.serv||''}).catch(()=>{const i=ENCR.indexOf(cod);if(i>=0)ENCR.splice(i,1)})}
 function logEnc(pid){if(!DB||!SID||ENCL.includes(pid))return;ENCL.push(pid);const id=SID,e=[...ENCL];wr(()=>DB.collection('buscas').doc(id).update({encaminhamentos:e,atualizado:new Date().toISOString()}))}
 
 /* ---------- Estatísticas ---------- */
@@ -620,6 +626,18 @@ function openStats(){
     stUnsub=DB.collection('buscas').onSnapshot(sn=>{clearTimeout(t);STATS=sn.docs.map(d=>d.data());renderStats()},()=>{clearTimeout(t);$('#stBody').innerHTML='<p class="empty">Não foi possível carregar as estatísticas.</p>'})}
   else renderStats();
   $('#stReset').hidden=!OWNER;
+  renderEncAdm();
+}
+async function renderEncAdm(){const box=$('#encAdm'),api=window.NIAH_API;if(!box||!OWNER||!api||!api.ok)return;
+  let L=[];try{L=await api.ler('encaminhamentos','select=*&order=criado.desc')||[]}catch(e){box.innerHTML='<p class="empty">Não foi possível carregar os encaminhamentos.</p>';return}
+  const grp=(f)=>{const m={};L.forEach(x=>{const k=f(x);(m[k]=m[k]||[]).push(x)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
+  const linha=(k,xs)=>`<tr><td>${esc(k)}</td><td>${xs.length}</td><td>${xs.filter(x=>x.desfecho).length}</td><td>${xs.filter(x=>x.desfecho==='incluido').length}</td></tr>`;
+  const tab=(tit,g)=>`<h3 style="margin-top:28px">${tit}</h3><table class="tbl"><tr><th></th><th>Encaminhados</th><th>Com desfecho</th><th>Incluídos</th></tr>${g.map(([k,xs])=>linha(k,xs)).join('')}</table>`;
+  const nd=L.filter(x=>x.desfecho).length,ni=L.filter(x=>x.desfecho==='incluido').length;
+  box.innerHTML=`<h2 style="margin-top:36px">Encaminhamentos (visível só para o administrador)</h2>
+   <p class="note">${L.length} encaminhamento(s); ${nd} com desfecho informado pelo centro (${L.length?Math.round(100*nd/L.length):0}%); ${ni} paciente(s) incluído(s)${nd?' ('+Math.round(100*ni/nd)+'% dos desfechos informados)':''}.</p>
+   ${L.length?tab('Por médico',grp(x=>(x.medico_nome||'?')+' – CRM '+(x.medico_crm||'?')+' ('+(x.centro_origem||'?')+')'))+tab('Por centro que encaminha',grp(x=>x.centro_origem||'?'))+tab('Por estudo',grp(x=>x.estudo||'?'))+tab('Por centro de pesquisa',grp(x=>x.centro_destino||'?'))+
+   `<h3 style="margin-top:28px">Todos</h3><table class="tbl"><tr><th>Código</th><th>Data</th><th>Estudo</th><th>Centro de pesquisa</th><th>Médico</th><th>Desfecho</th><th>Motivo</th></tr>${L.map(x=>`<tr><td>${esc(x.codigo)}</td><td>${esc((x.criado||'').slice(0,10))}</td><td>${esc(x.estudo||'')}</td><td>${esc(x.centro_destino||'')}</td><td>${esc((x.medico_nome||'')+' – CRM '+(x.medico_crm||''))}</td><td>${esc(DESF[x.desfecho]||'—')}</td><td>${esc(x.motivo||'')}</td></tr>`).join('')}</table>`:''}`;
 }
 $('#stPer').onchange=()=>renderStats();
 $('#stResetBtn').onclick=async()=>{
@@ -670,7 +688,7 @@ function panelHTML(p){
   <fieldset><legend>Médico que encaminha</legend><div class="f2">
    <label>Nome<input data-f="mn" value="${esc(MED.nome)}"></label><label>CRM/UF<input data-f="mc" value="${esc(MED.crm)}"></label>
    <label>E-mail<input data-f="me" type="email" value="${esc(MED.email)}"></label><label>Telefone<input data-f="mt" value="${esc(MED.tel)}"></label>
-   <label>Centro que encaminha<input data-f="ms" value="${esc(MED.serv||'')}" placeholder="ex.: Hematologia – HC-FMUSP"></label></div></fieldset>
+   <label>Centro que encaminha<input data-f="ms" value="${esc(MED.serv||'')}" placeholder="ex.: Hematologia – HC-FMUSP"></label></div><p class="note" style="margin:6px 0 0">Seu nome, CRM e centro ficam registrados para a coordenação do NIAH acompanhar os encaminhamentos. Os dados do paciente não são guardados.</p></fieldset>
   <fieldset><legend>Paciente</legend><div class="f2">
    <label>Nome do paciente<input data-f="pn" autocomplete="off"></label><label>Telefone do paciente<input data-f="pt" autocomplete="off" placeholder="(11) 90000-0000"></label></div>
    <label class="chk"><input type="checkbox" data-f="ok"> O paciente autorizou o envio do nome e do telefone ao centro de pesquisa</label>
@@ -704,6 +722,7 @@ function bindPanel(p,box){
     const pend=(p.crit||[]).filter(x=>{const r=evalC(x,A);return r==='unk'||r==='pending'}).map(x=>cText(x,bk)).concat(ai&&ai.a_confirmar?.length?ai.a_confirmar:[]);
     const fails=cmpFails(p).map(x=>cText(x,bk)+' — paciente: '+shown(x.k,A[x.k])).concat(ai&&ai.veredito==='no'?ai.nao_atendidos||[]:[]);
     const sit=fails.length?`que, na triagem preliminar, não preenche ${fails.length===1?'o critério listado':'os critérios listados'} ao final, mas que encaminho para avaliação da equipe do estudo`:`que, em triagem preliminar, preenche os critérios de inclusão e não apresenta critérios de exclusão do estudo${pend.length?', restando confirmar os itens listados ao final':''}`;
+    const cod=CODS[p.id]||(CODS[p.id]=novoCod()),linkRet=location.origin+location.pathname+'#retorno-'+cod;
     const subject=`Encaminhamento de paciente para avaliação de elegibilidade – ${p.sigla||p.titulo}${p.registro?' ('+p.registro+')':''}`;
     const body=`Prezada equipe de pesquisa clínica do ${c.nome}${c.contato?' (A/C '+c.contato+')':c.pi?' (A/C '+c.pi+')':''},
 
@@ -721,8 +740,9 @@ ${fails.length?'\nCritério(s) não preenchido(s) na triagem:\n'+fails.map(x=>'�
 Atenciosamente,
 ${MED.nome}${MED.crm?' – CRM '+MED.crm:''}
 ${MED.serv?MED.serv+'\n':''}${MED.email?'E-mail: '+MED.email+'\n':''}${MED.tel?'Telefone: '+MED.tel+'\n':''}
-Encaminhamento preparado pelo NIAH – Protocolos em Hematologia.`;
-    const acts=[];const reg=x=>{x.addEventListener('click',()=>logEnc(p.id));return x};
+Encaminhamento preparado pela ferramenta de encaminhamento de pacientes do NIAH (código ${cod}).
+Para nos ajudar a avaliar esta ferramenta, informe o desfecho deste encaminhamento (1 clique, sem login): ${linkRet}`;
+    const acts=[];const reg=x=>{x.addEventListener('click',()=>{logEnc(p.id);regEnc(p,c,cod)});return x};
     if(to){acts.push(reg(link('Abrir no Gmail',`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)));
       acts.push(reg(link('Abrir no Outlook',`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,'ghost')))}
     acts.push(reg(cbtn('Copiar e-mail',`Para: ${to}\nAssunto: ${subject}\n\n${body}`)));
@@ -864,17 +884,35 @@ $('#locUf').onchange=locChanged;$('#locCid').onchange=locChanged;$('#sortSel').o
 
 /* ---------- Navegação ---------- */
 const VIEWS=['buscar','lista','encerrados','stats'];
-function show(v){for(const s of VIEWS)$('#v-'+s).hidden=s!==v;
+function show(v){if(v==='stats'&&!OWNER)v='buscar';for(const s of VIEWS)$('#v-'+s).hidden=s!==v;{const r=$('#v-retorno');if(r)r.hidden=true}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
   if(v==='lista')renderList();if(v==='encerrados')renderEnc();if(v==='stats')openStats();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:'buscar');
-window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(VIEWS.includes(x))show(x)});
+const DESF={incluido:'Paciente incluído no estudo',avaliacao:'Em avaliação / triagem',nao_elegivel:'Não elegível',sem_contato:'Não conseguimos contato com o paciente',recusou:'Paciente recusou participar'};
+async function showRetorno(cod){for(const s of VIEWS)$('#v-'+s).hidden=true;$('#v-retorno').hidden=false;const box=$('#retCard'),api=window.NIAH_API;
+  box.innerHTML='<p class="empty">Carregando…</p>';
+  if(!api||!api.ok){box.innerHTML='<p class="empty">Registro de desfecho indisponível nesta versão do site.</p>';return}
+  let r=null;try{r=(await api.rpc('consultar_encaminhamento',{p_codigo:cod})||[])[0]}catch(e){}
+  if(!r){box.innerHTML=`<p class="qtext">Encaminhamento ${esc(cod)}</p><p class="empty">Código não encontrado. Confira o link recebido no e-mail.</p>`;return}
+  box.innerHTML=`<p class="qtext">Desfecho do encaminhamento ${esc(cod)}</p><p class="help">Estudo: ${esc(r.estudo||'')}<br>Centro: ${esc(r.centro_destino||'')}${r.desfecho?'<br>Desfecho já informado: <b>'+esc(DESF[r.desfecho]||r.desfecho)+'</b> (pode ser atualizado)':''}</p>
+   <p class="note">Nenhum dado do paciente é pedido nem guardado aqui: só o desfecho deste código.</p>
+   <div class="opts">${Object.entries(DESF).map(([k,t])=>`<button class="opt radio" data-d="${k}" aria-pressed="${r.desfecho===k}">${t}</button>`).join('')}</div>
+   <label style="display:block;margin-top:12px">Motivo / comentário (opcional)<textarea id="retMot" rows="3" style="width:100%" maxlength="500"></textarea></label>
+   <div class="row"><button class="btn" id="retEnv" type="button">Enviar</button><span class="note" id="retMsg"></span></div>`;
+  let sel=r.desfecho||'';box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{sel=b.dataset.d;box.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#retEnv').onclick=async()=>{if(!sel){$('#retMsg').textContent='Escolha uma opção.';return}
+    try{const ok=await api.rpc('registrar_desfecho',{p_codigo:cod,p_desfecho:sel,p_motivo:$('#retMot').value.trim()});
+      box.innerHTML=ok===false?'<p class="empty">Não foi possível registrar. Tente de novo.</p>':`<p class="qtext">Obrigado!</p><p class="help">Desfecho registrado para o encaminhamento ${esc(cod)}: <b>${esc(DESF[sel])}</b>.</p>`}
+    catch(e){$('#retMsg').textContent='Não foi possível registrar. Tente de novo.'}};
+}
+const h0=location.hash.slice(1);if(/^retorno-/.test(h0))showRetorno(h0.slice(8));else show(VIEWS.includes(h0)?h0:'buscar');
+window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(/^retorno-/.test(x))showRetorno(x.slice(8));else if(VIEWS.includes(x))show(x)});
 renderAll();
 
 /* ---------- Capacidades ---------- */
 (async()=>{
   try{const u=await claude.use('user');if(u){UID=await u.id();try{OWNER=!!(await u.isOwner())}catch(e){}}}catch(e){}
+  {const sb=document.querySelector('nav button[data-v="stats"]');if(sb)sb.hidden=!OWNER;if(OWNER&&h0==='stats')show('stats')}
   try{AI=await claude.use('sample')}catch(e){AI=null}
   let db=null;try{db=await claude.use('db')}catch(e){}
   try{const r=await fetch('estudos.json');if(r.ok){const j=await r.json();if(Array.isArray(j))STATIC=j.filter(x=>x&&typeof x==='object'&&typeof x.id==='string')}}catch(e){}
