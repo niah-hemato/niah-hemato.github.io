@@ -135,7 +135,6 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
     <button data-v="lista">Estudos em andamento</button>
     <button data-v="encerrados">Estudos encerrados</button>
     <button data-v="stats" hidden>Estatísticas</button>
-    <button data-v="industria" hidden>Indústria</button>
   </nav>
 </div></header>
 
@@ -183,11 +182,6 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
   <p class="empty" id="encEmpty" hidden>Nenhum estudo com esses filtros.</p>
 </div></div></section>
 
-<section id="v-industria" hidden><div class="band"><div class="wrap">
-  <h2>Indústria e patrocinadores (visível só para o administrador)</h2>
-  <p class="note" style="margin:6px 0 0">Patrocinadores dos estudos clínicos recrutando no site, com doenças, estudos e número de centros no Brasil. Fonte: ClinicalTrials.gov e ABHH.</p>
-  <div id="indBody"><p class="empty">Carregando…</p></div>
-</div></div></section>
 <section id="v-stats" hidden><div class="band"><div class="wrap">
   <div class="toolbar">
     <div style="flex:1 1 320px"><h2>Uso do buscador</h2><p class="note" style="margin:6px 0 0">Registro anônimo de cada busca: doença, desfecho e número de estudos clínicos compatíveis. Nenhuma resposta clínica nem dado do paciente é guardado. Busca incompleta é aquela em que a doença foi escolhida, mas o questionário não chegou ao fim (inclui buscas em andamento agora).</p></div>
@@ -888,24 +882,11 @@ $('#locCid').value=LOC.cidade||'';$('#sortSel').value=SORT;
 function locChanged(){LOC={uf:$('#locUf').value,cidade:$('#locCid').value.trim()};try{localStorage.setItem('niah-loc',JSON.stringify(LOC))}catch(e){}if(!$('#resBand').hidden)showResults()}
 $('#locUf').onchange=locChanged;$('#locCid').onchange=locChanged;$('#sortSel').onchange=()=>{SORT=$('#sortSel').value;if(!$('#resBand').hidden)showResults()};
 
-/* ---------- Indústria (só administrador) ---------- */
-const IND_ALIAS=[[/janssen|johnson/i,'Janssen (Johnson & Johnson)'],[/roche|genentech/i,'Roche'],[/bristol|juno|celgene/i,'Bristol-Myers Squibb'],[/novartis/i,'Novartis'],[/regeneron/i,'Regeneron'],[/merck sharp|^msd\b/i,'MSD'],[/beone|beigene/i,'BeOne Medicines (BeiGene)'],[/loxo|lilly/i,'Eli Lilly (Loxo)'],[/glaxo|^gsk/i,'GSK'],[/servier/i,'Servier'],[/ono pharm/i,'Ono Pharmaceutical'],[/astrazeneca/i,'AstraZeneca'],[/pfizer/i,'Pfizer'],[/takeda/i,'Takeda'],[/sanofi/i,'Sanofi']];
-function indNome(n){n=(n||'').trim();for(const [r,v] of IND_ALIAS)if(r.test(n))return v;return n||'Não informado'}
-function indTipo(p){const n=p.patrocinador||'';if(/servier|ltda|pharma|therapeutics|\binc\b|corporation|medicines|biotech|\bab\b|\bsas\b|behring|nordisk|sankyo/i.test(n))return 'INDUSTRY';return p.patrocinadorTipo||'INDUSTRY'}
-function renderInd(){const box=$('#indBody');if(!box)return;if(!OWNER){box.innerHTML='';return}
-  const G={};for(const p of PROT.filter(recruiting)){const k=indNome(p.patrocinador),t=indTipo(p)==='INDUSTRY'?'ind':'acad';const g=G[k]=G[k]||{t,ps:[]};g.ps.push(p)}
-  const nomeDz=id=>(disById(id)||{}).n||id;
-  const tab=(t)=>{const L=Object.entries(G).filter(([,g])=>g.t===t).sort((a,b)=>b[1].ps.length-a[1].ps.length);
-    return `<table class="tbl"><tr><th>Patrocinador</th><th>Estudos</th><th>Doenças</th><th>Centros no Brasil</th><th>Estudos clínicos</th></tr>${L.map(([k,g])=>`<tr><td><b>${esc(k)}</b>${[...new Set(g.ps.map(p=>p.patrocinador))].filter(x=>x!==k).length?`<br><small>${esc([...new Set(g.ps.map(p=>p.patrocinador))].join('; '))}</small>`:''}</td><td>${g.ps.length}</td><td>${esc([...new Set(g.ps.map(p=>nomeDz(p.doenca)))].join(', '))}</td><td>${new Set(g.ps.flatMap(p=>(p.centros||[]).map(c=>c.nome))).size}</td><td>${g.ps.map(p=>esc((p.sigla||p.titulo.slice(0,50))+(p.registro?' ('+p.registro+')':''))).join('<br>')}</td></tr>`).join('')}</table>`};
-  const ni=Object.values(G).filter(g=>g.t==='ind'),na=Object.values(G).filter(g=>g.t==='acad');
-  box.innerHTML=`<p class="note">${ni.length} empresa(s) com ${ni.reduce((a,g)=>a+g.ps.length,0)} estudo(s); ${na.length} patrocinador(es) acadêmico(s) ou governamental(is) com ${na.reduce((a,g)=>a+g.ps.length,0)} estudo(s).</p>
-   <h3 style="margin-top:20px">Indústria</h3>${tab('ind')}<h3 style="margin-top:28px">Acadêmicos e governamentais</h3>${tab('acad')}`;
-}
 /* ---------- Navegação ---------- */
-const VIEWS=['buscar','lista','encerrados','stats','industria'];
-function show(v){if((v==='stats'||v==='industria')&&!OWNER)v='buscar';for(const s of VIEWS)$('#v-'+s).hidden=s!==v;{const r=$('#v-retorno');if(r)r.hidden=true}
+const VIEWS=['buscar','lista','encerrados','stats'];
+function show(v){if(v==='stats'&&!OWNER)v='buscar';for(const s of VIEWS)$('#v-'+s).hidden=s!==v;{const r=$('#v-retorno');if(r)r.hidden=true}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
-  if(v==='lista')renderList();if(v==='encerrados')renderEnc();if(v==='stats')openStats();if(v==='industria')renderInd();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+  if(v==='lista')renderList();if(v==='encerrados')renderEnc();if(v==='stats')openStats();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 const DESF={incluido:'Paciente incluído no estudo',avaliacao:'Em avaliação / triagem',nao_elegivel:'Não elegível',sem_contato:'Não conseguimos contato com o paciente',recusou:'Paciente recusou participar'};
 async function showRetorno(cod){for(const s of VIEWS)$('#v-'+s).hidden=true;$('#v-retorno').hidden=false;const box=$('#retCard'),api=window.NIAH_API;
@@ -931,7 +912,7 @@ renderAll();
 /* ---------- Capacidades ---------- */
 (async()=>{
   try{const u=await claude.use('user');if(u){UID=await u.id();try{OWNER=!!(await u.isOwner())}catch(e){}}}catch(e){}
-  {for(const k of ['stats','industria']){const sb=document.querySelector(`nav button[data-v="${k}"]`);if(sb)sb.hidden=!OWNER}if(OWNER&&(h0==='stats'||h0==='industria'))show(h0)}
+  {const sb=document.querySelector('nav button[data-v="stats"]');if(sb)sb.hidden=!OWNER;if(OWNER&&h0==='stats')show('stats')}
   try{AI=await claude.use('sample')}catch(e){AI=null}
   let db=null;try{db=await claude.use('db')}catch(e){}
   try{const r=await fetch('estudos.json');if(r.ok){const j=await r.json();if(Array.isArray(j))STATIC=j.filter(x=>x&&typeof x==='object'&&typeof x.id==='string')}}catch(e){}
@@ -939,7 +920,7 @@ renderAll();
   try{const r2=await fetch('encerrados.json');if(r2.ok){const j=await r2.json();if(Array.isArray(j))ENC=j.filter(x=>x&&typeof x==='object'&&typeof x.id==='string')}}catch(e){}
   PROT=[...STATIC];if(!$('#v-encerrados').hidden)renderEnc();
   DB=db;
-  loaded=true;renderAll();if(!$('#v-lista').hidden)renderList();if(!$('#v-industria').hidden)renderInd();
+  loaded=true;renderAll();if(!$('#v-lista').hidden)renderList();
 })();
 }
 </script>
