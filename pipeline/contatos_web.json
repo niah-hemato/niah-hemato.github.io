@@ -164,7 +164,9 @@
    "NCT06499285"
   ],
   "paginaEstudos": "https://accamargo.org.br/pacientes/estudos-clinicos/lista-de-estudos-clinicos",
-  "fonte": "Site da instituição (2026-12-28): https://accamargo.org.br/pacientes/estudos-clinicos/lista-de-estudos-clinicos"
+  "fonte": "Informado pelo usuário (2026-12-28): telefone de recrutamento para protocolo clínico do A.C.Camargo",
+  "tel": "(11) 98952-7978",
+  "substitui": true
  },
  "hemocentro_rp": {
   "estudos": {
