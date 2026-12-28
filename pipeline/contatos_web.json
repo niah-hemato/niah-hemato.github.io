@@ -1,7 +1,8 @@
 {
  "hemoes": {
   "tel": "(27) 3636-7947",
-  "fonte": "Internet — Centro de Pesquisa do Hemoes, divulgado em notícia de mai/2026 (eshoje.com.br)"
+  "fonte": "Site da instituição (2026-12-28): https://hemoes.es.gov.br/ensino-e-pesquisa",
+  "substitui": true
  },
  "ufg": {
   "tel": "(62) 3644-8038",
@@ -22,5 +23,157 @@
    "NCT06852222"
   ],
   "paginaEstudos": "https://www.bp.org.br/educacao-e-pesquisa/pesquisa/pesquisa-clinica-hematologia"
+ },
+ "inca": {
+  "email": "recrutamento.pesqclin@inca.gov.br",
+  "tel": "(21) 3207-6564 / 3207-6567",
+  "fonte": "Site da instituição (2026-12-28): https://www.gov.br/inca/pt-br/assuntos/pesquisa/ensaios-clinicos/estudos-clinicos-com-inscricoes-abertas-no-inca/protocolos-de-hematologia",
+  "substitui": true,
+  "listados": [
+   "NCT06824168",
+   "NCT04811560",
+   "NCT06852222"
+  ],
+  "paginaEstudos": "https://www.gov.br/inca/pt-br/assuntos/pesquisa/ensaios-clinicos/estudos-clinicos-com-inscricoes-abertas-no-inca/protocolos-de-hematologia"
+ },
+ "erasto": {
+  "email": "pesquisa@erastogaertner.com.br",
+  "tel": "(41) 3361-5195",
+  "fonte": "Site da instituição (2026-12-28): https://cepep.erastogaertner.com.br/pesquisa-clinica/",
+  "substitui": true,
+  "listados": [
+   "NCT06465953",
+   "NCT06846671",
+   "NCT06499285",
+   "NCT06852222",
+   "NCT05952024"
+  ],
+  "paginaEstudos": "https://cepep.erastogaertner.com.br/categorias-pesquisas/hematologia/"
+ },
+ "unicamp": {
+  "tel": "(19) 3521-8630",
+  "fonte": "Site da instituição (2026-12-28): https://www.hemocentro.unicamp.br/carta-de-servico/pesquisa-clinica/",
+  "substitui": true
+ },
+ "famerp": {
+  "tel": "(17) 3201-5054",
+  "fonte": "Site da instituição (2026-12-28): https://legado.hospitaldebase.com.br/cip",
+  "substitui": true,
+  "listados": [],
+  "paginaEstudos": "https://www.centrodepesquisacip.com.br/estudos"
+ },
+ "hcpa": {
+  "email": "l-cpc-recepcao@hcpa.edu.br",
+  "tel": "(51) 3359-8943 / 3359-7604",
+  "fonte": "Site da instituição (2026-12-28): https://sites.google.com/hcpa.edu.br/area-do-pesquisador/servi%C3%A7os/cpc",
+  "substitui": true,
+  "listados": [],
+  "paginaEstudos": "https://www.hcpa.edu.br/en/pesquisa/participantes-de-pesquisa/recrutamento-de-participantes"
+ },
+ "amaral": {
+  "tel": "(14) 3602-1383 / 3602-1397",
+  "fonte": "Site da instituição (2026-12-28): https://www.amaralcarvalho.org.br/pesquisas-clinicas",
+  "substitui": true,
+  "listados": [
+   "NCT06149286",
+   "NCT07422480",
+   "NCT05623020",
+   "NCT05429632",
+   "NCT06091865",
+   "NCT06499285",
+   "NCT07211958"
+  ],
+  "paginaEstudos": "https://www.amaralcarvalho.org.br/pesquisas-clinicas"
+ },
+ "hc_fmrp": {
+  "tel": "(16) 3963-6500, opção 7",
+  "fonte": "Site da instituição (2026-12-28): https://upc.hcrp.usp.br/",
+  "substitui": true
+ },
+ "americas_rj": {
+  "tel": "(21) 96845-7879",
+  "fonte": "Site da instituição (2026-12-28): https://www.institutoamericas.org/estudos-abertos/",
+  "substitui": true,
+  "listados": [
+   "NCT06852222",
+   "NCT05623020",
+   "NCT07518186",
+   "NCT06091865",
+   "NCT06499285"
+  ],
+  "paginaEstudos": "https://www.institutoamericas.org/estudos-abertos/",
+  "estudos": {
+   "NCT06852222": {
+    "tel": "(21) 96845-7879",
+    "contato": "Juliana Miguel (equipe de recrutamento); PI Dr. Paulo Quaresma",
+    "fonte": "Site da instituição (2026-12-28): https://www.institutoamericas.org/estudo/camelot-2/"
+   }
+  }
+ },
+ "hemorio": {
+  "email": "upc@hemorio.rj.gov.br",
+  "tel": "(21) 2332-8611, ramal 2141",
+  "fonte": "Site da instituição (2026-12-28): https://www.hemorio.rj.gov.br/Html/Ensino_pesquisa_pesquisa.htm",
+  "substitui": true
+ },
+ "etica_ba": {
+  "tel": "(71) 3021-8735",
+  "fonte": "Site da instituição (2026-12-28): https://eticapesquisa.com.br/",
+  "substitui": true
+ },
+ "cetus oncologia|belo horizonte": {
+  "email": "pesquisaclinica@cetusoncologia.com.br",
+  "tel": "(31) 3519-1686",
+  "fonte": "Site da instituição (2026-12-28): https://cetusoncologia.com.br/PESQUISA_CLINICA",
+  "substitui": true
+ },
+ "imip": {
+  "email": "pesquisaclinica@imip.org.br",
+  "tel": "(81) 2122-4792",
+  "fonte": "Site da instituição (2026-12-28): https://imip.org.br/wp-content/uploads/2024/03/programa_ensino_pesquisa_imip_2024-VF.pdf",
+  "substitui": true
+ },
+ "idor_sp": {
+  "listados": [
+   "NCT06846671",
+   "NCT06500884",
+   "NCT06980480",
+   "NCT06852222",
+   "NCT06934967",
+   "NCT07277231",
+   "NCT07518186"
+  ],
+  "paginaEstudos": "https://www.rededorsaoluiz.com.br/instituto/idor/pesquisa/ensaiosclinicos/",
+  "fonte": "Site da instituição (2026-12-28): https://www.rededorsaoluiz.com.br/instituto/idor/pesquisa/ensaiosclinicos/"
+ },
+ "idor_df": {
+  "listados": [
+   "NCT05952024",
+   "NCT06852222",
+   "NCT07277231"
+  ],
+  "paginaEstudos": "https://www.rededorsaoluiz.com.br/instituto/idor/pesquisa/ensaiosclinicos/",
+  "fonte": "Site da instituição (2026-12-28): https://www.rededorsaoluiz.com.br/instituto/idor/pesquisa/ensaiosclinicos/"
+ },
+ "accamargo": {
+  "listados": [
+   "NCT07391657",
+   "NCT07222761",
+   "NCT07258511",
+   "NCT06091865",
+   "NCT06499285"
+  ],
+  "paginaEstudos": "https://accamargo.org.br/pacientes/estudos-clinicos/lista-de-estudos-clinicos",
+  "fonte": "Site da instituição (2026-12-28): https://accamargo.org.br/pacientes/estudos-clinicos/lista-de-estudos-clinicos"
+ },
+ "hemocentro_rp": {
+  "estudos": {
+   "NCT06101381": {
+    "email": "terapia@hemocentro.fmrp.usp.br",
+    "contato": "Terapia celular (CARTHEDRALL): encaminhamento só por e-mail do médico responsável, com relatório do paciente",
+    "fonte": "Site da instituição (2026-12-28): https://www.hemocentro.fmrp.usp.br/terapia/"
+   }
+  },
+  "fonte": "Site da instituição (2026-12-28): https://www.hemocentro.fmrp.usp.br/terapia/"
  }
 }
