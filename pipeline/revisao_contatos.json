@@ -648,7 +648,7 @@
    "status": "feito",
    "url": "https://accamargo.org.br/pacientes/estudos-clinicos/lista-de-estudos-clinicos",
    "contato_encontrado": "só contato geral do hospital",
-   "obs": "Lista pública com 17 estudos; 5 são de hematologia (DURGA-4, Trylogy-4, LINKER-MM5, OLYMPIA-3, RENEW). Só a página do DURGA-4 mostra NCT. Contato publicado: só a Central de relacionamento +55 11 2189-5000 / centralderelacionamento@accamargo.org.br e o formulário 'Inscreva-se em um Estudo', que são contato geral e foram recusados. Não achei no site o recrutamento_PC@accamargo.org.br do NIAH (nem por busca). Páginas de detalhe bloqueadas (permissão não respondida): Trylogy-4, OLYMPIA-3, LINKER-MM5, RENEW. Há também a página de um 'Olympia 2' (LF não tratado), que saiu na busca mas não está na lista atual.",
+   "obs": "Lista pública com 17 estudos; 5 são de hematologia (DURGA-4, Trylogy-4, LINKER-MM5, OLYMPIA-3, RENEW). Só a página do DURGA-4 mostra NCT. Contato publicado: só a Central de relacionamento +55 11 2189-5000 / centralderelacionamento@accamargo.org.br e o formulário 'Inscreva-se em um Estudo', que são contato geral e foram recusados. Não achei no site o recrutamento_PC@accamargo.org.br do NIAH (nem por busca). Páginas de detalhe bloqueadas (permissão não respondida): Trylogy-4, OLYMPIA-3, LINKER-MM5, RENEW. Há também a página de um 'Olympia 2' (LF não tratado), que saiu na busca mas não está na lista atual. Usuário confirmou a página de estudos; nela só há central de relacionamento e formulário \"Inscreva-se em um Estudo\": sem contato do centro de pesquisa.",
    "revisado_em": "2026-12-28"
   },
   {
@@ -2004,8 +2004,8 @@
    ],
    "status": "feito",
    "url": "https://www.maededeus.com.br/inovacao--ensino-e-pesquisa/pesquisa/pesquisa-clinica",
-   "contato_encontrado": "contato.pesquisaclinica@aesc.org.br; (51) 99835-7151 (Centro de Pesquisa Clínica Mãe de Deus)",
-   "obs": "Página oficial do Centro de Pesquisa Clínica do Hospital Mãe de Deus (também em /pesquisa/centro-de-pesquisa-clinica-mae-de-deus) traz e-mail institucional (aesc.org.br = mantenedora) e celular/WhatsApp oficial do centro; fica no 5º andar do Centro Integrado de Oncologia. Lista de 'estudos com recrutamento aberto' só mostra o Pandora (acne); nenhum estudo de hematologia. Atenção: os estudos hematológicos do NIAH são do Centro Gaúcho Integrado (Marcelo Capra), que pode ter equipe própria — o site não cita o CGI. E-mails gmail do NIAH (cgi.pesquisa@, alerico.pesquisa@, marcelocapra.pesquisa@) não aceitos; telefone (51) 3307-2943 não encontrado no site. Contato do CPC Mãe de Deus (contato.pesquisaclinica@aesc.org.br; (51) 99835-7151) não gravado: o site não cita o Centro Gaúcho Integrado (Capra), que é quem conduz os estudos — conferir.",
+   "contato_encontrado": "contato.pesquisaclinica@aesc.org.br; (51) 99835-7151",
+   "obs": "Página oficial do Centro de Pesquisa Clínica do Hospital Mãe de Deus (também em /pesquisa/centro-de-pesquisa-clinica-mae-de-deus) traz e-mail institucional (aesc.org.br = mantenedora) e celular/WhatsApp oficial do centro; fica no 5º andar do Centro Integrado de Oncologia. Lista de 'estudos com recrutamento aberto' só mostra o Pandora (acne); nenhum estudo de hematologia. Atenção: os estudos hematológicos do NIAH são do Centro Gaúcho Integrado (Marcelo Capra), que pode ter equipe própria — o site não cita o CGI. E-mails gmail do NIAH (cgi.pesquisa@, alerico.pesquisa@, marcelocapra.pesquisa@) não aceitos; telefone (51) 3307-2943 não encontrado no site. Contato do CPC Mãe de Deus (contato.pesquisaclinica@aesc.org.br; (51) 99835-7151) não gravado: o site não cita o Centro Gaúcho Integrado (Capra), que é quem conduz os estudos — conferir. Contato do CPC Mãe de Deus gravado após confirmação do usuário.",
    "revisado_em": "2026-12-28"
   },
   {
@@ -2073,7 +2073,7 @@
    "status": "pendente",
    "url": "https://www.americasmed.com.br/area-medica/estudos-clinicos",
    "contato_encontrado": "nenhum contato encontrado",
-   "obs": "2026-12-28: site não pôde ser lido por inteiro; tentar de novo. Não achei página própria de pesquisa clínica do Hospital Paulistano. A rede Américas tem página 'Estudos Clínicos' (americasmed.com.br/area-medica/estudos-clinicos) e newsletter sobre o CTEB, mas ambas falharam ao carregar (erro do site); americasoncologia.com.br inacessível (robots.txt). Nada verificado; telefones do NIAH (3141-1083, celular +55 11 99292-6463) não confirmados.",
+   "obs": "2026-12-28: site não pôde ser lido por inteiro; tentar de novo. Não achei página própria de pesquisa clínica do Hospital Paulistano. A rede Américas tem página 'Estudos Clínicos' (americasmed.com.br/area-medica/estudos-clinicos) e newsletter sobre o CTEB, mas ambas falharam ao carregar (erro do site); americasoncologia.com.br inacessível (robots.txt). Nada verificado; telefones do NIAH (3141-1083, celular +55 11 99292-6463) não confirmados. Usuário pediu incluir a unidade SP do Instituto Américas: ACRUE acrescentado; MK-1026-011 já tem Hospital Paulistano-Americas Oncologia (SP).",
    "tentativas": 1
   },
   {
@@ -2351,7 +2351,7 @@
    "status": "feito",
    "url": "https://www.institutoamericas.org/pesquisa-clinica/",
    "contato_encontrado": "(21) 96845-7879",
-   "obs": "O Instituto Américas (institutoamericas.org) tem a página 'Estudos abertos' com 20 estudos, filtro de hematologia e página por estudo (PI, critérios). As unidades são RJ (Av. Jorge Curi 550, Barra, prédio do Americas Medical City) e SP. O único contato de pesquisa publicado é o número oficial da Equipe de Recrutamento de Pacientes para Estudos Clínicos (RJ (21) 96845-7879, WhatsApp, atendido por Juliana Miguel; SP (11) 99894-1274), aceito no mesmo critério do celular da BP. A Central de Atendimento (21) 3385-2000 foi recusada por ser geral. Os e-mails das páginas estão ofuscados (Cloudflare) e não foram lidos. Do lote, só CAMeLot-2 está listado. ACRUE e MK-1026-011 são da unidade de SP (ver evidência). O MK-1026-003 (NCT04728893, SP) não está no NIAH. A página americasmed.com.br/area-medica/estudos-clinicos não abriu.",
+   "obs": "O Instituto Américas (institutoamericas.org) tem a página 'Estudos abertos' com 20 estudos, filtro de hematologia e página por estudo (PI, critérios). As unidades são RJ (Av. Jorge Curi 550, Barra, prédio do Americas Medical City) e SP. O único contato de pesquisa publicado é o número oficial da Equipe de Recrutamento de Pacientes para Estudos Clínicos (RJ (21) 96845-7879, WhatsApp, atendido por Juliana Miguel; SP (11) 99894-1274), aceito no mesmo critério do celular da BP. A Central de Atendimento (21) 3385-2000 foi recusada por ser geral. Os e-mails das páginas estão ofuscados (Cloudflare) e não foram lidos. Do lote, só CAMeLot-2 está listado. ACRUE e MK-1026-011 são da unidade de SP (ver evidência). O MK-1026-003 (NCT04728893, SP) não está no NIAH. A página americasmed.com.br/area-medica/estudos-clinicos não abriu. Usuário pediu incluir a unidade SP do Instituto Américas: ACRUE acrescentado; MK-1026-011 já tem Hospital Paulistano-Americas Oncologia (SP).",
    "revisado_em": "2026-12-28"
   },
   {
@@ -2588,8 +2588,8 @@
    ],
    "status": "feito",
    "url": "https://www.maededeus.com.br/inovacao--ensino-e-pesquisa/pesquisa/centro-de-pesquisa-clinica-mae-de-deus",
-   "contato_encontrado": "nenhum contato próprio do CGI encontrado (candidato: Centro de Pesquisa Clínica Mãe de Deus, contato.pesquisaclinica@aesc.org.br; (51) 998357151)",
-   "obs": "Não achei site próprio do Centro Gaúcho Integrado (CGI). O Hospital Mãe de Deus tem um Centro de Pesquisa Clínica: 'E-mail: contato.pesquisaclinica@aesc.org.br', 'Telefone: (51) 998357151', endereço 'Rua José de Alencar, 286 – subsolo e Rua Costa 30, 5o andar do Centro Integrado de Oncologia'. Não há página oficial que diga que esse é o centro do CGI (o site não cita o CGI). Por isso não gravei como contato do CGI: fica como candidato forte, a confirmar. Notícia de 2017 cita Marcelo Capra como responsável por estudo de mieloma no 'Centro de Pesquisa em Oncologia do Hospital do Câncer Mãe de Deus'. O telefone atual do NIAH (+55 51 33072943) veio do ClinicalTrials.gov e não foi confirmado no site. Sem site próprio; não gravado o contato do CPC Mãe de Deus (site não cita o CGI).",
+   "contato_encontrado": "contato.pesquisaclinica@aesc.org.br; (51) 99835-7151",
+   "obs": "Não achei site próprio do Centro Gaúcho Integrado (CGI). O Hospital Mãe de Deus tem um Centro de Pesquisa Clínica: 'E-mail: contato.pesquisaclinica@aesc.org.br', 'Telefone: (51) 998357151', endereço 'Rua José de Alencar, 286 – subsolo e Rua Costa 30, 5o andar do Centro Integrado de Oncologia'. Não há página oficial que diga que esse é o centro do CGI (o site não cita o CGI). Por isso não gravei como contato do CGI: fica como candidato forte, a confirmar. Notícia de 2017 cita Marcelo Capra como responsável por estudo de mieloma no 'Centro de Pesquisa em Oncologia do Hospital do Câncer Mãe de Deus'. O telefone atual do NIAH (+55 51 33072943) veio do ClinicalTrials.gov e não foi confirmado no site. Sem site próprio; não gravado o contato do CPC Mãe de Deus (site não cita o CGI). Contato do CPC Mãe de Deus gravado após confirmação do usuário.",
    "revisado_em": "2026-12-28"
   },
   {
@@ -3001,20 +3001,20 @@
      "i": 3,
      "estudo": "TRIlogy-7",
      "registro": "NCT07665450",
-     "site": "sem lista pública de estudos"
+     "site": "não listado"
     },
     {
      "id": "ct-NCT06500884",
      "i": 5,
      "estudo": "Talisman",
      "registro": "NCT06500884",
-     "site": "sem lista pública de estudos"
+     "site": "não listado"
     }
    ],
-   "status": "sem site",
-   "url": null,
-   "contato_encontrado": "nenhum contato encontrado",
-   "obs": "Não achei site oficial. Só aparece em agregadores (Un Ensayo para Mí, endereço R. Comendador Miguel Calfat 217, Vila Nova Conceição; CRIS-FAU), que não valem como fonte de contato. Nenhum contato registrado.",
+   "status": "feito",
+   "url": "https://www.clinicasaogermano.com.br/estudos-recrutando",
+   "contato_encontrado": "só contato geral do hospital",
+   "obs": "Informado pelo usuário: site lista estudos em recrutamento; hematologia só o TRIlogy-5 (79635322MMY3002), centro acrescentado. Só contato geral (contato@, (11) 3841-9377) e agendamento: não gravado.",
    "revisado_em": "2026-12-28"
   },
   {

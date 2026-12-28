@@ -175,5 +175,34 @@
    }
   },
   "fonte": "Site da instituição (2026-12-28): https://www.hemocentro.fmrp.usp.br/terapia/"
+ },
+ "mae_de_deus": {
+  "email": "contato.pesquisaclinica@aesc.org.br",
+  "tel": "(51) 99835-7151",
+  "fonte": "Site da instituição (2026-12-28): https://www.maededeus.com.br/inovacao--ensino-e-pesquisa/pesquisa/pesquisa-clinica (Centro de Pesquisa Clínica Mãe de Deus; uso confirmado pelo hematologista responsável)",
+  "substitui": true
+ },
+ "cgi_poa": {
+  "email": "contato.pesquisaclinica@aesc.org.br",
+  "tel": "(51) 99835-7151",
+  "fonte": "Site da instituição (2026-12-28): https://www.maededeus.com.br/inovacao--ensino-e-pesquisa/pesquisa/pesquisa-clinica (Centro de Pesquisa Clínica Mãe de Deus; uso confirmado pelo hematologista responsável)",
+  "substitui": true
+ },
+ "clinica medica sao germano ltda|sao paulo": {
+  "fonte": "Site da instituição (2026-12-28): https://www.clinicasaogermano.com.br/estudos-recrutando",
+  "paginaEstudos": "https://www.clinicasaogermano.com.br/estudos-recrutando",
+  "listados": [
+   "NCT07518186"
+  ]
+ },
+ "instituto americas unidade sao paulo|sao paulo": {
+  "tel": "(11) 99894-1274",
+  "fonte": "Site da instituição (2026-12-28): https://www.institutoamericas.org/estudos-abertos/ (equipe de recrutamento de pacientes para estudos clínicos, São Paulo)",
+  "substitui": true,
+  "paginaEstudos": "https://www.institutoamericas.org/estudos-abertos/",
+  "listados": [
+   "NCT05952024",
+   "NCT06136559"
+  ]
  }
 }
