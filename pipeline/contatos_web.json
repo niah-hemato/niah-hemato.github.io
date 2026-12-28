@@ -208,9 +208,12 @@
   ]
  },
  "icesp": {
-  "email": "wellington.fernandes@hc.fm.usp.br",
-  "tel": "(11) 3894-4677",
-  "fonte": "Informado pelo usuário (2026-12-28): contato do ICESP (ClinicalTrials.gov) aceito para todos os estudos do centro",
-  "substitui": true
+  "fonte": "Informado pelo usuário (2026-12-28)",
+  "estudos": {
+   "NCT06824168": {
+    "email": "icesp.direx@hc.fm.usp.br",
+    "fonte": "ABHH; domínio do e-mail corrigido (.br) a pedido do usuário (2026-12-28)"
+   }
+  }
  }
 }
