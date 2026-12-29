@@ -124,6 +124,8 @@ i.k-com{background:var(--ok)}i.k-sem{background:var(--red)}i.k-inc{background:va
 @media(max-width:600px){.br{grid-template-columns:minmax(0,1fr) 36px}.br .bt{grid-column:1/3;grid-row:2}}
 .tb{border-collapse:collapse;width:100%;font-size:14px}.tb th,.tb td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}.tb .num{text-align:right;font-variant-numeric:tabular-nums}
 .levar{margin:0;padding-left:20px;font-size:14px}
+#printSheet{display:none}
+@media print{body>*:not(#printSheet){display:none!important}#printSheet{display:block;font-size:15pt;line-height:1.5;color:#000}#printSheet h1{font-size:22pt;margin:0 0 14pt}#printSheet h2{font-size:18pt;margin:18pt 0 8pt}#printSheet li{margin-bottom:6pt}#printSheet .ps-note{font-size:12pt}}
 .opt small{font-weight:400;color:var(--mut);margin-left:auto;white-space:nowrap}
 </style>
 </head>
@@ -746,6 +748,20 @@ Para nos ajudar a avaliar esta ferramenta, informe o desfecho deste encaminhamen
     if(to){acts.push(reg(link('Abrir no Gmail',`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)));
       acts.push(reg(link('Abrir no Outlook',`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,'ghost')))}
     acts.push(reg(cbtn('Copiar e-mail',`Para: ${to}\nAssunto: ${subject}\n\n${body}`)));
+    if((p.levar||[]).length){const pb=document.createElement('button');pb.type='button';pb.className='btn ghost sm';pb.textContent='Imprimir orientações ao paciente';
+      pb.onclick=()=>{let ps=document.getElementById('printSheet');if(!ps){ps=document.createElement('div');ps.id='printSheet';document.body.append(ps)}
+        const loc=[c.cidade,c.uf].filter(Boolean).join('/');
+        ps.innerHTML=`<h1>Orientações para o paciente</h1>
+<p><b>Paciente:</b> ${esc(pn)}</p>
+<p>Você foi encaminhado(a) para avaliação no estudo clínico <b>${esc(p.sigla?p.sigla+' – ':'')}${esc(p.titulo)}</b>${p.registro?' ('+esc(p.registro)+')':''}.</p>
+<p><b>Centro de pesquisa:</b> ${esc(c.nome)}${loc?' – '+esc(loc):''}</p>
+<p>A equipe do centro de pesquisa vai entrar em contato pelo telefone que você informou: <b>${esc(pt)}</b>.</p>
+<h2>O que levar ao primeiro contato</h2>
+<ul>${(p.levar||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+<p class="ps-note">Leve os originais ou cópias. O centro de pesquisa pode pedir outros documentos ou exames.</p>
+<p class="ps-note">Emitido em ${new Date().toLocaleDateString('pt-BR')} · NIAH</p>`;
+        window.print()};
+      acts.push(pb)}
     show(`E-mail para ${c.nome}`,subject,`Para: ${to||'(sem e-mail; use o telefone '+(c.tel||c.whats)+')'}\n\n${body}`,acts,'O site não envia o e-mail: ele abre já preenchido no Gmail ou no Outlook (na conta em que você estiver conectado neste navegador), ou você copia e cola no seu programa de e-mail. O envio sai da sua caixa de e-mail. Revise antes de enviar.');
   };
 }
