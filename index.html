@@ -692,13 +692,14 @@ function panelHTML(p){
    <label>E-mail<input data-f="me" type="email" value="${esc(MED.email)}"></label><label>Telefone<input data-f="mt" value="${esc(MED.tel)}"></label>
    <label>Centro que encaminha<input data-f="ms" value="${esc(MED.serv||'')}" placeholder="ex.: Hematologia – HC-FMUSP"></label></div><p class="note" style="margin:6px 0 0">Seu nome, CRM e centro ficam registrados para a coordenação do NIAH acompanhar os encaminhamentos. Os dados do paciente não são guardados.</p></fieldset>
   <fieldset><legend>Paciente</legend><div class="f2">
-   <label>Nome do paciente<input data-f="pn" autocomplete="off"></label><label>Telefone do paciente<input data-f="pt" autocomplete="off" placeholder="(11) 90000-0000"></label></div>
+   <label>Nome do paciente<input data-f="pn" autocomplete="off"></label><label>Telefone do paciente<input data-f="pt" autocomplete="off" placeholder="(11) 90000-0000"></label><label>E-mail do paciente <small>(opcional, só para enviar as orientações a ele)</small><input data-f="pe" type="email" autocomplete="off"></label></div>
    <label class="chk"><input type="checkbox" data-f="ok"> O paciente autorizou o envio do nome e do telefone ao centro de pesquisa</label>
    <p class="note" style="margin:6px 0 0">Esses dados não são salvos no site; vão apenas no e-mail que você enviar.</p></fieldset>
   <p class="pmsg status" hidden></p>
   <div class="row"><button class="btn sm" data-a="mail" type="button">Preparar e-mail para o centro</button></div>
   <div class="out" hidden></div>`;
 }
+let PDFL;function pdfLib(){return PDFL||(PDFL=new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';t.onload=ok;t.onerror=()=>{PDFL=null;no()};document.head.append(t)}))}
 function bindPanel(p,box){
   const cs=sortedCenters(p).filter(c=>!/não aceita/i.test(c.obs||''));
   const g=f=>box.querySelector(`[data-f="${f}"]`);
@@ -748,21 +749,33 @@ Para nos ajudar a avaliar esta ferramenta, informe o desfecho deste encaminhamen
     if(to){acts.push(reg(link('Abrir no Gmail',`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)));
       acts.push(reg(link('Abrir no Outlook',`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,'ghost')))}
     acts.push(reg(cbtn('Copiar e-mail',`Para: ${to}\nAssunto: ${subject}\n\n${body}`)));
-    if((p.levar||[]).length){const pb=document.createElement('button');pb.type='button';pb.className='btn ghost sm';pb.textContent='Imprimir orientações ao paciente';
-      pb.onclick=()=>{let ps=document.getElementById('printSheet');if(!ps){ps=document.createElement('div');ps.id='printSheet';document.body.append(ps)}
-        const loc=[c.cidade,c.uf].filter(Boolean).join('/');
-        ps.innerHTML=`<h1>Orientações para o paciente</h1>
-<p><b>Paciente:</b> ${esc(pn)}</p>
-<p>Você foi encaminhado(a) para avaliação no estudo clínico <b>${esc(p.sigla?p.sigla+' – ':'')}${esc(p.titulo)}</b>${p.registro?' ('+esc(p.registro)+')':''}.</p>
-<p><b>Centro de pesquisa:</b> ${esc(c.nome)}${loc?' – '+esc(loc):''}</p>
-<p>A equipe do centro de pesquisa vai entrar em contato pelo telefone que você informou: <b>${esc(pt)}</b>.</p>
-<h2>O que levar ao primeiro contato</h2>
-<ul>${(p.levar||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
-<p class="ps-note">Leve os originais ou cópias. O centro de pesquisa pode pedir outros documentos ou exames.</p>
-<p class="ps-note">Emitido em ${new Date().toLocaleDateString('pt-BR')} · NIAH</p>`;
-        window.print()};
-      acts.push(pb)}
     show(`E-mail para ${c.nome}`,subject,`Para: ${to||'(sem e-mail; use o telefone '+(c.tel||c.whats)+')'}\n\n${body}`,acts,'O site não envia o e-mail: ele abre já preenchido no Gmail ou no Outlook (na conta em que você estiver conectado neste navegador), ou você copia e cola no seu programa de e-mail. O envio sai da sua caixa de e-mail. Revise antes de enviar.');
+    if((p.levar||[]).length){
+      const pe=g('pe').value.trim(),loc=[c.cidade,c.uf].filter(Boolean).join('/'),hoje=new Date().toLocaleDateString('pt-BR');
+      const est=(p.sigla?p.sigla+' – ':'')+p.titulo+(p.registro?' ('+p.registro+')':'');
+      const P={tit:'Orientações para o paciente',linhas:['Paciente: '+pn,'Você foi encaminhado(a) para avaliação no estudo clínico '+est+'.','Centro de pesquisa: '+c.nome+(loc?' – '+loc:''),'A equipe do centro de pesquisa vai entrar em contato pelo telefone que você informou: '+pt+'.'],
+        sub:'O que levar ao primeiro contato',itens:p.levar,notas:['Leve os originais ou cópias. O centro de pesquisa pode pedir outros documentos ou exames.','Emitido em '+hoje+' · NIAH']};
+      const txt=[P.tit,'',...P.linhas,'',P.sub+':',...P.itens.map(x=>'• '+x),'',...P.notas].join('\n');
+      const h=document.createElement('h4');h.style.marginTop='18px';h.textContent='Orientações para o paciente';out.append(h);
+      const r=document.createElement('div');r.className='row';
+      const pb=document.createElement('button');pb.type='button';pb.className='btn ghost sm';pb.textContent='Imprimir';
+      pb.onclick=()=>{let ps=document.getElementById('printSheet');if(!ps){ps=document.createElement('div');ps.id='printSheet';document.body.append(ps)}
+        ps.innerHTML=`<h1>${esc(P.tit)}</h1>${P.linhas.map(x=>'<p>'+esc(x)+'</p>').join('')}<h2>${esc(P.sub)}</h2><ul>${P.itens.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>${P.notas.map(x=>'<p class="ps-note">'+esc(x)+'</p>').join('')}`;
+        window.print()};
+      const db=document.createElement('button');db.type='button';db.className='btn ghost sm';db.textContent='Baixar PDF';
+      db.onclick=async()=>{const o=db.textContent;db.textContent='Gerando PDF…';db.disabled=true;
+        try{await pdfLib();const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=170;let y=22;
+          const put=(t,sz,b,gap)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz);for(const l of doc.splitTextToSize(t,W)){if(y>280){doc.addPage();y=20}doc.text(l,20,y);y+=sz*0.5}y+=gap||0};
+          put(P.tit,20,1,5);P.linhas.forEach(x=>put(x,13,0,3));y+=3;put(P.sub,16,1,3);P.itens.forEach(x=>put('•  '+x,13,0,2));y+=4;P.notas.forEach(x=>put(x,11,0,1));
+          doc.save('orientacoes-'+(p.sigla||p.id).replace(/[^\w-]+/g,'_')+'.pdf')}
+        catch(e){msgP('Não foi possível gerar o PDF. Use "Imprimir" e escolha "Salvar como PDF".')}
+        db.textContent=o;db.disabled=false};
+      r.append(pb,db);
+      if(pe){const su='Orientações para a sua avaliação no estudo '+(p.sigla||p.titulo);
+        r.append(link('E-mail ao paciente (Gmail)',`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(pe)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(txt)}`,'ghost'),
+          link('E-mail ao paciente (Outlook)',`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(pe)}&subject=${encodeURIComponent(su)}&body=${encodeURIComponent(txt)}`,'ghost'))}
+      r.append(cbtn('Copiar orientações',txt));out.append(r);
+      const n=document.createElement('p');n.className='note';n.textContent=(pe?'O e-mail ao paciente sai da sua caixa de e-mail, e o paciente verá seu endereço. ':'Para enviar por e-mail, preencha o e-mail do paciente e prepare de novo. ')+'A folha não traz seus contatos.';out.append(n)}
   };
 }
 
