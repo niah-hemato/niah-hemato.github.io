@@ -1,10 +1,10 @@
-# Mantém o projeto Supabase do NIAH ativo (o plano gratuito pausa após 7 dias sem atividade).
-# Faz uma leitura simples na tabela "buscas" a cada 3 dias, com a chave pública do config.js.
+# Mantém o projeto Supabase do NIAH ativo (o plano gratuito pausa com pouca atividade em 7 dias).
+# Faz 5 leituras simples na tabela "buscas" a cada 4 horas, com a chave pública do config.js.
 name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: '17 12 */3 * *'   # 12h17 UTC (9h17 em São Paulo), a cada 3 dias
+    - cron: '17 */4 * * *'   # a cada 4 horas, no minuto 17
   workflow_dispatch:
 
 jobs:
@@ -16,8 +16,13 @@ jobs:
         run: |
           URL=$(grep -oP "SUPABASE_URL:'\K[^']+" config.js)
           KEY=$(grep -oP "SUPABASE_ANON_KEY:'\K[^']+" config.js)
-          code=$(curl -s -o /dev/null -w '%{http_code}' \
-            -H "apikey: $KEY" \
-            "$URL/rest/v1/buscas?select=id&limit=1")
-          echo "HTTP $code"
-          test "$code" = "200"
+          falhas=0
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -m 30 -o /dev/null -w '%{http_code}' \
+              -H "apikey: $KEY" \
+              "$URL/rest/v1/buscas?select=id&limit=$i" || true)
+            echo "Leitura $i: HTTP $code"
+            test "$code" = "200" || falhas=$((falhas+1))
+            sleep 5
+          done
+          test "$falhas" -eq 0
